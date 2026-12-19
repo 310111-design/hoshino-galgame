@@ -10,6 +10,7 @@
 | EXP-0004 | engine_ui | GitHub Pages 輸出目錄每次乾淨重建並驗必需素材 | active | 2026-12-20 | `experience/engine_ui/EXP-0004-static-pages-build-integrity.json` |
 | EXP-0005 | research | 工具/SDK 頁面可用性不等於素材發布權利已確認 | needs_recheck | 2026-12-20 | `experience/research_snapshots/EXP-0005-terms-snapshot-caveats.json` |
 | EXP-0006 | engine_ui | 設定顯示值沿用實際單位，不套用百分比轉換 | active | 2026-12-20 | `src/settings.js`、`tests/settings-format.test.mjs` |
+| EXP-0007 | engine_ui | 短螢幕橫向首頁採緊湊雙欄並移除最小高度溢出 | active | 2026-12-20 | `src/styles.css`、844x390/390x844 手動驗收 |
 
 ## 修改前快速檢索
 

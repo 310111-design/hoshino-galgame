@@ -18,7 +18,7 @@
 | 3. 網頁遊戲核心 | 已實作 | 原生 HTML/CSS/JS；閱讀、選項、回憶、章節重玩、歷史、設定、存讀檔 | 需在正式部署 URL 做冒煙驗收 |
 | 4. 知識庫與驗證 | 本輪完成 | 結構化 EXP 卡、索引、劇本/素材/語音校驗、Node 測試 | 後續修 bug 時持續回流經驗 |
 | 5. Pages 建置與 CI | 已實作 | workflow 自動驗證並由 `src/` 乾淨建置 `site/` | 尚待推送 main 與確認 Actions 成功 |
-| 6. 跨尺寸介面驗收 | 瀏覽器視窗冒煙通過 | CSS 桌機、手機直向/橫向和平板；390x844/844x390 smoke check | iPhone Safari、Android Chrome、iPad 真機尚待設備 |
+| 6. 跨尺寸介面驗收 | 瀏覽器視窗冒煙通過 | 桌機、390x844 直向、844x390 橫向已驗；短螢幕首頁已修正 | iPhone Safari、Android Chrome、iPad 真機尚待設備 |
 | 7. 美術、Live2D、正式語音 | 外部待補 | 原創 SVG/CSS fallback、PixAI/Gemini 工單、盲測包及 manifest | 正式插畫、Live2D 綁定、授權錄音均未提供/未驗收 |
 
 ## 已完成項目
@@ -33,6 +33,7 @@
 - [x] 建立 GitHub Actions Pages workflow、乾淨輸出建置、靜態路徑及劇本/經驗驗證。
 - [x] 建立結構化經驗庫、PixAI/Gemini 工單、15 句合法聲音盲測文案及外部素材匯入門檻。
 - [x] 手機直向/橫向基本遊玩、存檔後重新整理續讀和設定頁已在隔離測試 origin 驗證；修正自動播放秒數錯顯示為百分比的問題。
+- [x] Pages 公開站橫向首頁版型修正已本機視窗驗收；844x390 五顆選單按鈕全部在首屏可見、無頁面溢出。
 
 ## 下一階段路線圖
 
@@ -42,6 +43,7 @@
 - [ ] 確認 GitHub Actions 的測試、Pages artifact 和部署工作成功。
 - [ ] 開啟 Pages 公開 URL；驗證首頁、圖片/模組載入、重新整理/深連結 fallback 和 localStorage 續讀。
 - [x] 以 390x844、844x390 視窗檢查對話、選項、存檔、設定與控制列；無水平溢出，console 無錯誤。
+- [x] 以 844x390 landscape 確認主選單開始、繼續、章節、回憶和設定按鈕完整可見；390x844 portrait 回歸正常。
 - [x] 確認桌機本機瀏覽器的開始/續玩、對話、選項與手動存讀流程（前輪冒煙檢查；正式 URL 待重測）。
 - [ ] 有真機可用時，另驗 iPhone Safari、Android Chrome、iPad；未實機不得標為真機通過。
 

@@ -15,3 +15,10 @@
 - 設定面板將自動播放預設 4 秒顯示成 400 秒；根因是秒數共用百分比乘 100 格式化。已新增 `src/settings.js` 純格式函式和 `tests/settings-format.test.mjs`，並把 `settings.js` 加入 build 必需檔檢查。
 - 驗證：`node --test`、story/experience/asset/voice validators、Pages build；正式 URL 尚待首次部署。
 - 經驗卡：EXP-0006。適用於多種量綱共存的遊戲設定欄位。
+
+## 2026-12-20｜正式站檢查後修正橫向首頁
+
+- 首次 Pages 成功後檢查 844x390，發現首頁仍採桌面雙欄但第一欄太窄、卡片超高，選單按鈕落到畫面外；app-shell 的 420px min-height 也造成頁面垂直溢出。
+- 新增短 landscape media block，改為更均衡的雙欄、縮小卡片間距/字級，並將 app-shell 的最小高度限制回視窗高度。
+- 本機 844x390 實測開始/繼續/章節/回憶/設定五顆按鈕皆在首屏內，document scrollWidth/scrollHeight 為 844/390；390x844 portrait 沒有水平溢出。
+- 新增經驗卡 EXP-0007；完成本輪後會再次推送並重驗 Pages。

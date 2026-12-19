@@ -1,0 +1,13 @@
+{
+  "id": "EXP-0007",
+  "domain": "engine_ui",
+  "title": "短螢幕橫向首頁採緊湊雙欄並移除最小高度溢出",
+  "date_verified": "2026-12-20",
+  "status": "active",
+  "context": "手機橫向可用高度約 390 CSS px，桌面首頁的兩欄比例、長標題、間距及 app-shell 最小高度會同時作用。",
+  "symptom_or_risk": "首頁卡片過窄且高度超過視窗，標題逐字換行，開始/章節/回憶/設定按鈕被裁在畫面下方。",
+  "root_cause": "max-width:760px 手機 breakpoint 無法套用在 844px 寬的橫向手機；通用 app-shell 420px 最小高度又超過 390px 視窗。",
+  "solution_and_guardrail": "增加 max-width:900px 且 landscape 的專屬版型：雙欄、縮小卡片內距與字級、提高主插圖可用寬度，並讓 app-shell 高度不低於但也不超過視窗。測 844x390 時五個選單按鈕均須在視窗內；同時回歸 390x844 直向。",
+  "verification": "瀏覽器視窗實測 844x390：五顆按鈕 bottom 都小於 390px、document scrollWidth/scrollHeight 均為 844/390；390x844 直向沒有水平溢出。CSS 在 src/styles.css 的 landscape media block。",
+  "reusable_scope": ["手機 landscape 首頁", "低高度平板/分割視窗", "需要同時處理 CSS media breakpoint 與 shell min-height 的自適應頁面"]
+}

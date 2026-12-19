@@ -5,8 +5,9 @@
 - 本機原生 HTML/CSS/JS 遊戲來源在 `src/`；GitHub Pages 的 `site/` 由建置步驟產生且已加入 `.gitignore`。
 - 15 章/373 個節點的劇本以 `src/story.js` 為準；劇情對話演出維持傳統 Galgame 名稱列和對話框。
 - GitHub Actions workflow 位於 `.github/workflows/deploy-pages.yml`，對 `main` push 及手動觸發執行驗證、建置及 Pages 發布。
-- 瀏覽器視窗冒煙：390x844 和 844x390 已完成選項、存檔/續讀、設定頁檢查，沒有水平溢出或 console error；真機 Safari/Chrome 仍待設備。
-- 下一步：將專案推到 `https://github.com/310111-design/hoshino-galgame` 的 `main`，再驗證正式 URL `https://310111-design.github.io/hoshino-galgame/`。
+- 瀏覽器視窗冒煙：390x844 和 844x390 已完成選項、存檔/續讀、設定頁和首頁檢查；橫向首頁修正後選單按鈕皆在首屏，真機 Safari/Chrome 仍待設備。
+- Pages 已啟用 GitHub Actions source，首次部署成功；Landscape 修正待 commit/push 和正式 URL 回歸。
+- 下一步：推送 landscape 修正至 `main`，再驗證正式 URL `https://310111-design.github.io/hoshino-galgame/`。
 
 ## 常用指令
 

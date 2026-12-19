@@ -215,6 +215,32 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex="0"]:
   .home-illustration { height: 42vh; opacity: .34; }
 }
 
+@media (max-width: 900px) and (orientation: landscape) {
+  .app-shell { min-height: 100svh; }
+  .home-screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(12px, 3vw, 28px);
+    padding: clamp(10px, 3vh, 20px) clamp(14px, 4vw, 32px);
+  }
+  .home-content {
+    width: 100%;
+    max-width: 460px;
+    max-height: calc(100svh - 20px);
+    margin: 0 auto;
+    padding: clamp(14px, 2.5vh, 24px);
+    overflow-y: auto;
+  }
+  .home-content .eyebrow { margin-bottom: 6px; font-size: .72rem; }
+  .home-content h1 { font-size: clamp(1.55rem, 5.5vh, 2.5rem); }
+  .home-subtitle { font-size: .9rem; }
+  .home-intro { margin: 8px 0 12px; line-height: 1.55; }
+  .home-actions { gap: 6px; }
+  .home-actions .button { min-height: 42px; }
+  .home-illustration { width: min(50vw, 340px); height: 85vh; right: 0; bottom: -8%; opacity: .68; }
+  .home-footer { right: 14px; bottom: 8px; font-size: .7rem; }
+}
+
 @media (max-height: 560px) and (orientation: landscape) {
   .game-screen { grid-template-rows: auto minmax(90px, 1fr) auto; }
   .game-topbar { min-height: 42px; }
