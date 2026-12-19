@@ -1,0 +1,13 @@
+{
+  "id": "EXP-0006",
+  "domain": "engine_ui",
+  "title": "設定顯示值沿用實際單位，不套用百分比轉換",
+  "date_verified": "2026-12-20",
+  "status": "active",
+  "context": "同一個設定面板同時顯示音量百分比、文字速度和以秒為單位的自動播放間隔。",
+  "symptom_or_risk": "共用百分比格式化邏輯會把 4 秒顯示為 400 秒，讓玩家誤解實際自動播放節奏。",
+  "root_cause": "不同設定單位在 UI 顯示時套用同一個 value 乘 100 的轉換，單位差異只改了後綴。",
+  "solution_and_guardrail": "以純格式函式分開處理文字速度、秒數和百分比；為每種單位加固定輸出測試，不以 UI 後綴代替數值轉換。",
+  "verification": "`node --test tests/settings-format.test.mjs` 需確認 autoDelay 4 顯示 4 秒、0.22 音量顯示 22%、文字速度保持整數。",
+  "reusable_scope": ["Galgame 設定面板", "帶多種量綱的 sliders", "以純格式函式顯示音訊/時間/速度設定"]
+}

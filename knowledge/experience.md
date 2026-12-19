@@ -1,0 +1,50 @@
+# 經驗庫總覽｜小鳥遊星野篇 Galgame
+
+經驗庫版本：1.1  
+機器索引：`experience/index.json`  
+驗證指令：`npm run validate:experience`
+
+## 運作規則
+
+修改引擎、劇情契約、素材匯入或權利標記之前，先按領域檢索對應 `EXP-*` 卡；修復或完成研究後，新增/更新卡片和索引，再更新本文件與 `knowledge/plan.md`。只收錄附驗證證據、限制和未來可用範圍的可重用結論。
+
+卡片必填 `id`、`domain`、`title`、`date_verified`、`status`、`context`、`symptom_or_risk`、`root_cause`、`solution_and_guardrail`、`verification`、`reusable_scope`。`superseded` 條目必須有 `superseded_by`。機器資料格式見 `schemas/experience-card.schema.json`。
+
+## 快速檢索
+
+| ID | 領域 | 標題 | 狀態 | 驗證日期 | 關聯檔案 |
+|---|---|---|---|---|---|
+| EXP-0001 | story_consistency | 純線性主線與章節重玩存檔隔離 | active | 2026-12-20 | `knowledge/system.md`、`src/main.js` |
+| EXP-0002 | engine_ui | 續讀時由已消耗場景還原目前背景 | active | 2026-12-20 | `src/main.js`、`tests/story-validation.test.mjs` |
+| EXP-0003 | engine_ui | 窄螢幕閱讀列採雙列排版並避免日期重複 | active | 2026-12-20 | `src/styles.css`、手機手動驗收待重跑 |
+| EXP-0004 | engine_ui | Pages 輸出目錄每次乾淨重建並驗必需素材 | active | 2026-12-20 | `tools/build-site.mjs`、workflow |
+| EXP-0005 | research | 工具/SDK 頁面可用性不等於素材發布權利已確認 | needs_recheck | 2026-12-20 | `experience/research_snapshots/2026-12-20-platform-and-licensing.md` |
+| EXP-0006 | engine_ui | 設定顯示值沿用實際單位，不套用百分比轉換 | active | 2026-12-20 | `src/settings.js`、`tests/settings-format.test.mjs` |
+
+卡片位於 `experience/engine_ui/`、`experience/story_consistency/` 和 `experience/research_snapshots/`；預留 `experience/art_live2d/`、`experience/audio_vo/`。驗證器檢查索引內卡片檔案、唯一 ID、欄位、日期、狀態和 reusable scope。
+
+本輪實測設定頁時發現 4 秒被錯標為 400 秒，已把百分比、秒數與文字速度拆成純格式函式，並以測試鎖定輸出（EXP-0006）。
+
+## 最新研究快照
+
+2026-12-20 已查 GitHub Pages、MDN localStorage、Live2D Cubism SDK、Google Generative AI Terms、ElevenLabs Terms 及 PixAI 頁面。PixAI 本次只回傳產品 shell；所查 Azure 文件是 Speech-to-text 而非 TTS 授權頁，所以這些權利仍待重查，不據此判定可發布。詳見 `experience/research_snapshots/2026-12-20-platform-and-licensing.md`。來源頁面和服務方案可能變更，公開/商用前需再次確認。
+
+## 既有製作觀察
+
+### E-001：全年時間線需要可追蹤錨點
+
+- 日期：2026-12-20。星野 1 月 23 日生日、春季初識、夏初熟悉序幕和生日後日常須在同一時間線排列。
+- 採用做法：序幕回溯後，主線自 2027-04-08 依序前進至 2028-04-07；生日固定 2028-01-23，生日後只安排日常收尾。
+- 驗證/限制：`npm run validate:story` 檢查 14 個主線章節日期遞增及生日日期；日本實際校曆與假期仍需人工查核。
+- 適用範圍：章節大綱、CG 排程、服裝季節、生日事件及片尾演出。
+
+### E-002：序幕保留熟悉感，同時完整交代初識
+
+- 日期：2026-12-20。直接由初識開始會延後熟悉感；只從熟悉期開始則漏掉初識。
+- 採用做法：先以夏初熟悉場景開場，再回到春季初識，之後按時序前進。
+- 驗證/限制：`src/story.js` 的序幕和主線順序已由資料校驗；轉場節奏與避免劇透仍需人工文案驗收。
+- 適用範圍：序章、開場短片及玩家對角色關係的第一印象。
+
+## 新增經驗卡模板
+
+複製 `experience/` 下符合領域的 JSON 卡，分配下一個不重複的 `EXP-XXXX`；寫清適用範圍與可重跑驗證指令，執行 `npm run validate:experience` 後才更新本索引。

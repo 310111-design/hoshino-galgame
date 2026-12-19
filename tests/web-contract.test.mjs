@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { access, readFile } from "node:fs/promises";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+test("web entrypoint keeps all critical runtime resources local and present", async () => {
+  const html = await readFile(path.join(root, "src/index.html"), "utf8");
+  for (const localPath of ["./styles.css", "./main.js", "./assets/hoshino.svg", "./assets/favicon.svg"]) {
+    assert.ok(html.includes(localPath), `missing local reference ${localPath}`);
+    await access(path.join(root, "src", localPath.slice(2)));
+  }
+  const main = await readFile(path.join(root, "src/main.js"), "utf8");
+  assert.match(main, /from ["']\.\/story\.js["']/);
+  assert.match(main, /from ["']\.\/settings\.js["']/);
+  await access(path.join(root, "src/story.js"));
+  await access(path.join(root, "src/settings.js"));
+  assert.doesNotMatch(html, /<(?:script|link|img)[^>]+(?:src|href)=["']https?:\/\//i);
+});

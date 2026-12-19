@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hoshino visual novel chapter",
+  "type": "object",
+  "required": ["id", "title", "season", "date", "summary", "nodes"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "season": { "enum": ["春", "夏", "秋", "冬"] },
+    "date": { "type": "string", "format": "date" },
+    "summary": { "type": "string", "minLength": 1 },
+    "nodes": {
+      "type": "array", "minItems": 2,
+      "items": { "oneOf": [
+        { "type": "object", "required": ["type", "background", "location", "time", "weather"], "properties": { "type": { "const": "scene" }, "background": { "type": "string" }, "location": { "type": "string" }, "time": { "type": "string" }, "weather": { "type": "string" }, "effect": { "type": "string" } }, "additionalProperties": false },
+        { "type": "object", "required": ["type", "speaker", "text"], "properties": { "type": { "const": "line" }, "speaker": { "enum": ["星野", "主角", "主角・內心", "旁白"] }, "text": { "type": "string", "minLength": 1 }, "expression": { "type": "string" } }, "additionalProperties": false },
+        { "type": "object", "required": ["type", "from", "text"], "properties": { "type": { "const": "message" }, "from": { "type": "string" }, "text": { "type": "string", "minLength": 1 } }, "additionalProperties": false },
+        { "type": "object", "required": ["type", "prompt", "options"], "properties": { "type": { "const": "choice" }, "prompt": { "type": "string" }, "options": { "type": "array", "minItems": 2, "items": { "type": "object", "required": ["label", "speaker", "text"], "properties": { "label": { "type": "string" }, "speaker": { "type": "string" }, "text": { "type": "string" }, "expression": { "type": "string" } }, "additionalProperties": false } } }, "additionalProperties": false },
+        { "type": "object", "required": ["type", "id", "title", "background", "caption"], "properties": { "type": { "const": "memory" }, "id": { "type": "string" }, "title": { "type": "string" }, "background": { "type": "string" }, "caption": { "type": "string" } }, "additionalProperties": false }
+      ] }
+    }
+  },
+  "additionalProperties": false
+}

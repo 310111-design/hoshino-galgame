@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Art import manifest",
+  "type": "object",
+  "required": ["version", "assets"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "assets": { "type": "array", "items": { "type": "object", "required": ["asset_id", "tool", "file_name", "target_path", "asset_type", "min_width", "min_height", "min_aspect", "max_aspect", "seed_or_ref", "license_notes", "status", "fallback_path"], "properties": { "asset_id": { "type": "string" }, "tool": { "enum": ["pixai", "gemini", "live2d_external"] }, "file_name": { "type": "string" }, "target_path": { "type": "string" }, "asset_type": { "enum": ["portrait", "background", "cg", "live2d"] }, "min_width": { "type": "integer" }, "min_height": { "type": "integer" }, "min_aspect": { "type": "number" }, "max_aspect": { "type": "number" }, "seed_or_ref": { "type": "string" }, "license_notes": { "type": "string" }, "status": { "enum": ["planned", "external_pending", "staged", "verified"] }, "fallback_path": { "type": ["string", "null"] } }, "additionalProperties": false } }
+  },
+  "additionalProperties": false
+}

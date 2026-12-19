@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#24334a">
+    <meta name="description" content="和小鳥遊星野一起走過四季的繁體中文網頁 Galgame。">
+    <title>小鳥遊星野篇｜一起走過四季</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <section id="home-screen" class="home-screen">
+        <div class="home-sky" aria-hidden="true">
+          <div class="home-sun"></div>
+          <div class="home-cloud home-cloud-a"></div>
+          <div class="home-cloud home-cloud-b"></div>
+          <div class="home-hill home-hill-a"></div>
+          <div class="home-hill home-hill-b"></div>
+          <div class="home-petals">✦　·　✧　　·　✦</div>
+        </div>
+        <div class="home-illustration" aria-hidden="true">
+          <img src="./assets/hoshino.svg" alt="">
+        </div>
+        <div class="home-content">
+          <p class="eyebrow">汐見丘高校 · 二年 B 班</p>
+          <h1>小鳥遊星野篇</h1>
+          <p class="home-subtitle">一起走過四季</p>
+          <p class="home-intro">從一個放學後的下午開始，<br>把春夏秋冬，慢慢走成我們的日常。</p>
+          <div class="home-actions">
+            <button id="new-game" class="button button-primary">開始遊戲</button>
+            <button id="continue-game" class="button button-quiet">繼續遊戲</button>
+            <button id="chapter-menu" class="button button-quiet">章節選擇</button>
+            <button id="memory-menu" class="button button-quiet">回憶鑑賞</button>
+            <button id="settings-menu" class="button button-quiet">設定</button>
+          </div>
+          <p class="home-footnote">原創 AU 劇情 · 瀏覽器自動保存進度</p>
+        </div>
+        <footer class="home-footer">汐見市 · 春日午後</footer>
+      </section>
+
+      <section id="game-screen" class="game-screen" hidden>
+        <header class="game-topbar">
+          <div class="story-stamp">
+            <span id="story-date">日期</span>
+            <span class="stamp-dot">·</span>
+            <span id="story-weekday">星期</span>
+            <span class="stamp-dot">·</span>
+            <span id="story-time">時段</span>
+            <span class="stamp-dot">·</span>
+            <span id="story-season">季節</span>
+            <span class="stamp-dot">·</span>
+            <span id="story-weather">晴</span>
+          </div>
+          <nav class="reading-controls" aria-label="閱讀控制">
+            <button id="auto-control" class="icon-button" aria-pressed="false" title="自動播放">自動</button>
+            <button id="skip-control" class="icon-button" title="跳過已讀">跳過</button>
+            <button id="history-control" class="icon-button" title="對話歷史">歷史</button>
+            <button id="save-control" class="icon-button" title="存檔">存檔</button>
+            <button id="pause-control" class="icon-button" title="暫停選單">選單</button>
+          </nav>
+        </header>
+
+        <div id="stage" class="stage scene-classroom" role="button" tabindex="0" aria-label="點擊推進對話">
+          <div class="stage-sky" aria-hidden="true"></div>
+          <div class="stage-scenery scenery-window" aria-hidden="true"></div>
+          <div class="stage-scenery scenery-ground" aria-hidden="true"></div>
+          <div class="scene-label"><span id="scene-location">二年 B 班教室</span><span id="scene-period">春日黃昏</span></div>
+          <div id="portrait-wrap" class="portrait-wrap">
+            <img id="hoshino-portrait" class="hoshino-portrait" src="./assets/hoshino.svg" alt="星野，睡眼惺忪地望向你">
+            <div id="portrait-glow" class="portrait-glow"></div>
+          </div>
+          <div id="scene-effect" class="scene-effect" aria-hidden="true"></div>
+          <div id="toast" class="phone-toast" hidden>
+            <span class="toast-avatar">星</span>
+            <span><strong>星野</strong><small id="toast-message"></small></span>
+          </div>
+        </div>
+
+        <div class="reading-area">
+          <div id="dialog-box" class="dialog-box" aria-live="polite" aria-atomic="true">
+            <div class="speaker-row"><span id="speaker-name" class="speaker-name"></span><span id="chapter-name" class="chapter-name"></span></div>
+            <div id="dialog-text" class="dialog-text"></div>
+            <div class="dialog-hint"><span>點擊畫面或按 Enter 繼續</span><span id="read-progress"></span></div>
+          </div>
+          <div id="choice-panel" class="choice-panel" hidden></div>
+        </div>
+      </section>
+      <div id="modal-host"></div>
+      <div id="live-region" class="sr-only" aria-live="polite"></div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

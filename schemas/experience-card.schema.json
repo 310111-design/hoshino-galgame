@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Luna experience card",
+  "type": "object",
+  "required": ["id", "domain", "title", "date_verified", "status", "context", "symptom_or_risk", "root_cause", "solution_and_guardrail", "verification", "reusable_scope"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^EXP-[0-9]{4}$" },
+    "domain": { "enum": ["story_consistency", "engine_ui", "art_live2d", "audio_vo", "research"] },
+    "title": { "type": "string", "minLength": 5 },
+    "date_verified": { "type": "string", "format": "date" },
+    "status": { "enum": ["active", "superseded", "needs_recheck"] },
+    "context": { "type": "string", "minLength": 10 },
+    "symptom_or_risk": { "type": "string", "minLength": 10 },
+    "root_cause": { "type": "string", "minLength": 10 },
+    "solution_and_guardrail": { "type": "string", "minLength": 10 },
+    "verification": { "type": "string", "minLength": 5 },
+    "reusable_scope": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 3 } },
+    "superseded_by": { "type": "string", "pattern": "^EXP-[0-9]{4}$" }
+  },
+  "additionalProperties": false
+}

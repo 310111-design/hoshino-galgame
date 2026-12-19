@@ -1,0 +1,13 @@
+{
+  "id": "EXP-0001",
+  "domain": "story_consistency",
+  "title": "純線性主線與章節重玩存檔隔離",
+  "date_verified": "2026-12-20",
+  "status": "active",
+  "context": "小鳥遊星野篇以單一主線和瀏覽器 localStorage 存檔，提供章節重玩與回憶解鎖。",
+  "symptom_or_risk": "章節重玩若共用主線游標，退出或重整可能把主線存檔改到重玩章節，破壞年度閱讀進度。",
+  "root_cause": "重玩流程與主線流程若只用同一進度物件，沒有明確界定哪些欄位可在重玩時更新。",
+  "solution_and_guardrail": "重玩建立獨立 activeRun 並設 replayMode；persistProgress 在重玩時不寫主線游標，只有必要的已讀紀錄可寫回。任何新增的重玩功能都須保留此隔離。",
+  "verification": "人工：主線存檔後啟動章節重玩，再重新載入並續玩；檢查主線章節與節點仍保持原值。對照 tests/story-validation.test.mjs 的線性章節與資料不變檢查。",
+  "reusable_scope": ["章節重玩", "回憶鑑賞", "視覺小說多周目存檔", "任何把支線進度與主線進度分開保存的遊戲"]
+}

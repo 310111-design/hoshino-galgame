@@ -1,0 +1,21 @@
+{
+  "brief": "用於比較有合法授權的原創繁中女聲音色與情緒表演。不得模仿任何既有聲優或作品角色聲線。",
+  "provenance_log": { "provider": null, "plan_or_license_tier": null, "voice_model_id": null, "generated_date": null, "terms_checked_url": null, "operator_notes": null },
+  "lines": [
+    { "id": "daily-01", "emotion": "慵懶日常", "text": "再五分鐘就好……嗯？你已經等很久了嗎？" },
+    { "id": "daily-02", "emotion": "慵懶日常", "text": "今天不用趕時間吧？那我想慢慢走回去。" },
+    { "id": "daily-03", "emotion": "慵懶日常", "text": "你在旁邊的話，我好像可以再休息一下。" },
+    { "id": "shy-01", "emotion": "被稱讚害羞", "text": "你突然這麼直接，我會不知道要看哪裡啦。" },
+    { "id": "shy-02", "emotion": "被稱讚害羞", "text": "你真的覺得我可愛？那我今天就先相信你。" },
+    { "id": "shy-03", "emotion": "被稱讚害羞", "text": "不要一直看著我……我會以為你在等我回答。" },
+    { "id": "jealous-01", "emotion": "吃醋撒嬌", "text": "我只有一點點在意。剩下的等你哄我。" },
+    { "id": "jealous-02", "emotion": "吃醋撒嬌", "text": "我知道你們只是在聊天，可是我也想先聽你說話。" },
+    { "id": "jealous-03", "emotion": "吃醋撒嬌", "text": "那你下次要先走到我旁邊，好不好？" },
+    { "id": "love-01", "emotion": "夕陽告白", "text": "我喜歡你。以後放學的路，也想一直和你一起走。" },
+    { "id": "love-02", "emotion": "夕陽告白", "text": "我本來以為只是習慣等你，後來才發現我是在期待見到你。" },
+    { "id": "love-03", "emotion": "夕陽告白", "text": "如果你願意，明天開始也讓我陪在你身邊吧。" },
+    { "id": "tender-01", "emotion": "生日感動", "text": "你記得那天的小事……我真的很開心。" },
+    { "id": "tender-02", "emotion": "生日感動", "text": "只要是和你一起，普通的日子也值得記下來。" },
+    { "id": "tender-03", "emotion": "幸福收尾", "text": "那明天也一起走。後天也是，之後也是。" }
+  ]
+}

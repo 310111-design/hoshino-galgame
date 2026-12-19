@@ -1,0 +1,13 @@
+{
+  "id": "EXP-0002",
+  "domain": "engine_ui",
+  "title": "續讀時由已消耗場景還原目前背景",
+  "date_verified": "2026-12-20",
+  "status": "active",
+  "context": "原生 JavaScript 劇情引擎以 scene 節點改變場景，並把章節和節點索引存入 localStorage。",
+  "symptom_or_risk": "重新整理後對話可續讀，但場景背景可能重置成預設教室，造成文字與畫面不一致。",
+  "root_cause": "進入對話前的 scene 節點已被游標略過，因此只查找目前節點會找不到最近場景。",
+  "solution_and_guardrail": "renderGame 續讀時從目前章節節點切片中向前尋找最後一個 scene，並在套用對話前還原背景、地點和日期；新增持久化場景狀態時仍以劇情節點為來源，避免資料漂移。",
+  "verification": "人工：前進至第二場景、重新整理、按繼續，確認背景/地點/日期與存檔對話一致；在 tests 中檢查每章至少有場景節點。",
+  "reusable_scope": ["存檔續讀", "網頁視覺小說場景還原", "依劇情節點推導呈現狀態的 UI"]
+}

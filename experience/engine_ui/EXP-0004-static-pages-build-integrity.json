@@ -1,0 +1,13 @@
+{
+  "id": "EXP-0004",
+  "domain": "engine_ui",
+  "title": "GitHub Pages 輸出目錄每次乾淨重建並驗必需素材",
+  "date_verified": "2026-12-20",
+  "status": "active",
+  "context": "純 HTML/CSS/JS 遊戲以 GitHub Actions 建置後，部署靜態輸出目錄 site/。",
+  "symptom_or_risk": "舊建置留下的過期檔可能掩蓋缺少的來源檔；漏帶 SVG 或主程式會造成部署首頁可開但無法遊玩。",
+  "root_cause": "只複製來源、不清空輸出目錄，且工作流程缺少輸出內容驗證。",
+  "solution_and_guardrail": "建置前限定安全刪除專案根目錄下生成用 site/，從 src/ 完整複製並檢查 index、JS、CSS 和本機圖片後才產出部署 artifact；workflow 先執行劇本與經驗校驗。",
+  "verification": "npm test、npm run validate:story、npm run validate:experience、npm run build；再用瀏覽器確認首頁和一輪基本互動。",
+  "reusable_scope": ["GitHub Pages 靜態網站", "無 bundler 原生模組遊戲", "需避免 stale build files 的單頁應用"]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Licensed voice asset manifest",
+  "type": "object",
+  "required": ["version", "entries"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "entries": { "type": "array", "items": { "type": "object", "required": ["vo_id", "line_ref", "provider", "license_tier", "voice_model_id", "generated_date", "purpose", "status", "notes", "target_path"], "properties": { "vo_id": { "type": "string", "pattern": "^vo-[a-z0-9-]+$" }, "line_ref": { "type": "string" }, "provider": { "type": "string" }, "license_tier": { "type": "string" }, "voice_model_id": { "type": ["string", "null"] }, "generated_date": { "type": ["string", "null"], "format": "date" }, "purpose": { "enum": ["blind_test", "placeholder", "final"] }, "status": { "enum": ["planned", "placeholder", "verified"] }, "notes": { "type": "string" }, "target_path": { "type": "string" } }, "additionalProperties": false } }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "asset_id": "hoshino_portrait",
+      "tool": "pixai",
+      "file_name": "hoshino_portrait.png",
+      "target_path": "src/assets/imported/hoshino/portrait.png",
+      "asset_type": "portrait",
+      "min_width": 1024,
+      "min_height": 1536,
+      "min_aspect": 0.45,
+      "max_aspect": 0.9,
+      "seed_or_ref": "Record model, LoRA, seed and lawful reference provenance before import.",
+      "license_notes": "external_pending; verify model/LoRA and output-use terms before public distribution.",
+      "status": "external_pending",
+      "fallback_path": "src/assets/hoshino.svg"
+    },
+    {
+      "asset_id": "bg_classroom_spring",
+      "tool": "gemini",
+      "file_name": "bg_classroom_spring.png",
+      "target_path": "src/assets/imported/backgrounds/classroom-spring.png",
+      "asset_type": "background",
+      "min_width": 1600,
+      "min_height": 900,
+      "min_aspect": 1.6,
+      "max_aspect": 2,
+      "seed_or_ref": "Use only original AU location references; log source, generation date and edit history.",
+      "license_notes": "external_pending; verify applicable account and output terms before distribution.",
+      "status": "external_pending",
+      "fallback_path": null
+    },
+    {
+      "asset_id": "bg_yuuei_slope_summer",
+      "tool": "gemini",
+      "file_name": "bg_yuuei_slope_summer.png",
+      "target_path": "src/assets/imported/backgrounds/yuuei-slope-summer.png",
+      "asset_type": "background",
+      "min_width": 1600,
+      "min_height": 900,
+      "min_aspect": 1.6,
+      "max_aspect": 2,
+      "seed_or_ref": "Keep the original fictional Yuuei slope geography consistent; record lighting and camera notes.",
+      "license_notes": "external_pending; verify applicable account and output terms before distribution.",
+      "status": "external_pending",
+      "fallback_path": null
+    },
+    {
+      "asset_id": "cg_hoshino_birthday_book",
+      "tool": "gemini",
+      "file_name": "cg_hoshino_birthday_book.png",
+      "target_path": "src/assets/imported/cg/hoshino-birthday-book.png",
+      "asset_type": "cg",
+      "min_width": 1600,
+      "min_height": 900,
+      "min_aspect": 1.6,
+      "max_aspect": 2,
+      "seed_or_ref": "Original AU birthday scene composition; do not copy existing copyrighted illustrations or logos.",
+      "license_notes": "external_pending; verify applicable account and output terms before distribution.",
+      "status": "external_pending",
+      "fallback_path": null
+    }
+  ]
+}

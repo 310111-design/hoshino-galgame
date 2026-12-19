@@ -1,0 +1,13 @@
+{
+  "id": "EXP-0005",
+  "domain": "research",
+  "title": "工具/SDK 頁面可用性不等於素材發布權利已確認",
+  "date_verified": "2026-12-20",
+  "status": "needs_recheck",
+  "context": "規劃 GitHub Pages、Live2D、AI 插畫和 AI 語音時查閱供應商官方頁面；部分法務頁可讀，部分只回傳產品 shell 或非目標服務說明。",
+  "symptom_or_risk": "把某頁可存取、付費方案或 AI 生成能力誤當成某模型/聲線/作品可公開或商用的完整授權。",
+  "root_cause": "平台服務條款、個別模型/LoRA、聲線克隆、方案等級及商業用途分屬不同授權範圍，而且網頁內容會更新。",
+  "solution_and_guardrail": "紀錄查詢日期與精確官方網址，只記錄頁面明確支持的結論；PixAI 條款 shell 及 Azure TTS 專屬條款未核實的項目保持 external_pending。發布前逐素材重查條款、來源、使用權與保留證據，技術匯入狀態不得自動升為 verified。",
+  "verification": "依 `experience/research_snapshots/2026-12-20-platform-and-licensing.md` 的來源與限制逐項重查；腳本只校驗 manifest 完整性，不作法律審核。",
+  "reusable_scope": ["PixAI/Gemini 生成素材", "ElevenLabs/Azure/日系 TTS", "Live2D SDK 發布", "依第三方服務生成或匯入媒體的網頁遊戲"]
+}

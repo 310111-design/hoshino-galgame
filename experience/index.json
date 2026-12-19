@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "cards": [
+    "story_consistency/EXP-0001-pure-linear-save-guardrail.json",
+    "engine_ui/EXP-0002-resume-scene-state.json",
+    "engine_ui/EXP-0003-mobile-reading-controls.json",
+    "engine_ui/EXP-0004-static-pages-build-integrity.json",
+    "research_snapshots/EXP-0005-terms-snapshot-caveats.json",
+    "engine_ui/EXP-0006-setting-unit-labels.json"
+  ]
+}
