@@ -1,6 +1,29 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createSaveSlot, persistMainRun, restoreSaveSlot } from "../src/progress-state.js";
+import { createSaveSlot, persistMainRun, readStoredState, restoreSaveSlot, writeStoredState } from "../src/progress-state.js";
+
+test("storage read returns cloned defaults and overlays saved settings", () => {
+  const fallback = { music: 0.22, textSize: 1 };
+  const missing = readStoredState(() => ({ getItem: () => null }), "settings", fallback);
+  const saved = readStoredState(() => ({ getItem: () => JSON.stringify({ textSize: 2 }) }), "settings", fallback);
+
+  assert.equal(missing.ok, true);
+  assert.notStrictEqual(missing.value, fallback);
+  assert.deepEqual(saved.value, { music: 0.22, textSize: 2 });
+  assert.deepEqual(fallback, { music: 0.22, textSize: 1 });
+});
+
+test("storage errors return fallback state and report unsuccessful writes", () => {
+  const fallback = { chapterIndex: 0 };
+  const read = readStoredState(() => { throw new Error("storage disabled"); }, "progress", fallback);
+  const malformed = readStoredState(() => ({ getItem: () => "{" }), "progress", fallback);
+  const failedWrite = writeStoredState(() => ({ setItem: () => { throw new Error("quota"); } }), "progress", {});
+
+  assert.equal(read.ok, false);
+  assert.deepEqual(read.value, fallback);
+  assert.equal(malformed.ok, false);
+  assert.equal(failedWrite, false);
+});
 
 test("chapter replay cannot replace or persist the mainline cursor", () => {
   const mainRun = { chapterIndex: 4, nodeIndex: 12 };

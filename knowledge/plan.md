@@ -11,7 +11,7 @@
 - GitHub Pages：[正式遊玩網址](https://310111-design.github.io/hoshino-galgame/)
 - 最新遊戲程式部署提交：`4273c8f94b1f87c59f6a0ec3af817966347e84f3`（`main`）；[GitHub Actions run #17 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50586646860)。
 - 正式站冒煙：首頁、新遊戲、對話推進、手動存檔、重新整理後顯示「繼續遊戲」並恢復進度均已在桌面瀏覽器確認。
-- 本輪工作樹驗證：`npm test` 17/17、劇本 15 章/374 節點、經驗庫 14 卡、素材 0 ready/4 `external_pending`、語音 15 項待授權審查、Pages build 8 個必要檔案、`git diff --check` 通過。run #17 對 `4273c8f` 部署成功；2026-12-20 05:35 UTC 正式首頁 HTTP 200（`Last-Modified` 05:35:11 UTC）。
+- 本輪工作樹驗證：`npm test` 19/19、劇本 15 章/374 節點、經驗庫 15 卡、素材 0 ready/4 `external_pending`、語音 15 項待授權審查、Pages build 8 個必要檔案、`git diff --check` 通過。此前 run #17 對 `4273c8f` 部署成功；正式首頁 HTTP 200（`Last-Modified` 05:35:11 UTC）。
 - 手機 390x844 直向與 844x390 橫向視窗的本機版型已驗收；iPhone Safari、Android Chrome、iPad 真機仍待設備實測。
 
 ## 核心目標
@@ -64,6 +64,8 @@
 
 - [ ] 逐章人工重玩全年主線，記錄台詞、日期、地點、服裝和情緒連續性修正。
 - [ ] 測試存檔/讀檔/快存快讀、自動存檔、重新載入、章節重玩隔離及回憶解鎖。
+- [x] 抽出可注入的安全 storage 讀寫 wrapper；失敗時回退預設值、提醒使用者且不阻斷遊戲，單元測試覆蓋配額、損壞 JSON 和不可用 API。
+- [ ] 手動驗收瀏覽器儲存被拒絕時提醒可見且可關閉，再完成完整存檔矩陣；瀏覽器互動工具本輪無法重新連線。
 - [x] 逐章核對全部 scene 節點與相鄰台詞的位置/時段/天候；修正三月收尾的背景不一致，其他章節轉場吻合。
 - [x] 抽核 15 章日期、季節及 scene location 序列；將已鎖定日期錨點同步到 `knowledge/story.md`，真實校曆仍待查。
 - [x] 驗證本輪劇本索引文件同步：`npm test` 16/16、`validate:story` 374 節點、`validate:experience` 12 卡；全部通過。

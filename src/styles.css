@@ -85,6 +85,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex="0"]:
 .phone-toast strong,.phone-toast small { display: block; }
 .phone-toast strong { font-size: .82rem; }
 .phone-toast small { margin-top: 2px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .78rem; color: #617183; }
+.storage-warning { position: fixed; z-index: 30; top: calc(12px + var(--safe-top)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; width: min(560px, calc(100vw - 24px)); padding: 13px 15px; border: 1px solid rgba(122,87,44,.2); border-radius: 13px; color: #584735; background: rgba(255,247,229,.98); box-shadow: 0 12px 32px rgba(18,29,40,.24); line-height: 1.5; }
+.storage-warning-close { flex: 0 0 auto; min-height: 40px; padding: 7px 12px; border: 0; border-radius: 9px; color: #fff; background: #866843; cursor: pointer; }
 
 .reading-area { position: relative; z-index: 3; padding: 0 clamp(10px, 3.4vw, 58px) max(10px, var(--safe-bottom)); background: linear-gradient(0deg, rgba(19,30,44,.96), rgba(19,30,44,.84)); }
 .dialog-box { position: relative; max-width: 1480px; margin: -5px auto 0; min-height: 150px; padding: 18px clamp(18px, 4vw, 56px) 13px; border: 1px solid rgba(255,255,255,.2); border-radius: 18px 18px 13px 13px; color: #fffaf7; background: var(--panel); box-shadow: 0 9px 32px rgba(6,14,24,.25); cursor: pointer; }

@@ -1,0 +1,17 @@
+{
+  "id": "EXP-0015",
+  "domain": "engine_ui",
+  "title": "localStorage 失敗時回退並給出非阻塞提醒",
+  "date_verified": "2026-12-20",
+  "status": "active",
+  "context": "GitHub Pages 遊戲用 localStorage 保存主線進度、手動存檔及設定。",
+  "symptom_or_risk": "瀏覽器拒絕網站儲存、配額耗盡或資料格式損壞時，舊 wrapper 靜默吞掉錯誤，玩家可能誤以為進度已保存。",
+  "root_cause": "讀寫錯誤只回傳預設值/失敗旗標，沒有統一的用戶可見提示，也難以用單元測試模擬瀏覽器儲存異常。",
+  "solution_and_guardrail": "抽出可注入 storage getter 的安全讀寫函式；失敗時讀取回退至複本預設值、寫入回傳 false，主程式顯示一次可關閉的 aria-live 提醒，遊戲繼續可讀。保留手動存檔專用失敗訊息，不把失敗標成成功。",
+  "verification": "`npm test` 覆蓋空 key、部分保存值合併、拋錯 getter、損壞 JSON 和 setItem 配額錯誤；瀏覽器禁用儲存時的提醒外觀與可關閉操作仍待手動視窗驗收。",
+  "reusable_scope": [
+    "依賴 localStorage 的靜態 Web Game 存檔與設定",
+    "模擬私密模式、儲存配額不足和損壞 JSON 的故障測試",
+    "不阻斷主要閱讀/瀏覽流程的狀態提醒"
+  ]
+}

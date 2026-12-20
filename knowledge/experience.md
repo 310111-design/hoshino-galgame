@@ -28,6 +28,7 @@
 | EXP-0012 | story_consistency | 劇本鎖定日期後同步世界觀大綱 | active | 2026-12-20 | `knowledge/story.md`、`src/story.js` |
 | EXP-0013 | art_live2d | 原作圖作身份主錨點並設相似度驗收 | active | 2026-12-20 | `prompts/gemini_jobs.md`、`knowledge/art.md` |
 | EXP-0014 | engine_ui | 對話字級提供可保存的三段縮放 | active | 2026-12-20 | `src/main.js`、`src/settings.js`、`src/styles.css`、`tests/settings-format.test.mjs` |
+| EXP-0015 | engine_ui | localStorage 失敗時回退並給出非阻塞提醒 | active | 2026-12-20 | `src/main.js`、`src/progress-state.js`、`tests/progress-state.test.mjs` |
 
 卡片位於 `experience/engine_ui/`、`experience/story_consistency/` 和 `experience/research_snapshots/`；預留 `experience/art_live2d/`、`experience/audio_vo/`。驗證器檢查索引內卡片檔案、唯一 ID、欄位、日期、狀態和 reusable scope。
 
@@ -52,6 +53,8 @@
 Gemini 圖片在對話中可見，燈箱也有下載選項，但下載事件和自動化 UI 操作均逾時，素材檢查仍為 0 ready/4 pending。每次都要確認檔案實際到達收件匣後才能記錄尺寸或匯入；逾時時保留對話讓使用者手動匯出，不能從隱藏下載區繞行（EXP-0011）。
 
 桌機/手機的對話 CSS 字級原本是固定的響應值，不受遊戲設定控制。本輪加入小/標準/大三段檔位，normalize 函式把值約束在 0–2，輸入標籤與 `aria-valuetext` 使用同一中文名稱；遊戲對話與 LINE 訊息分別設定桌機/窄螢幕字級。單元測試已通過，觸控視窗和長文字版面仍需真瀏覽器驗收（EXP-0014）。
+
+進度與設定讀寫錯誤原先都只靜默回退，可能讓玩家不知道本輪資料無法保存。現在安全讀寫 wrapper 可注入失效 storage 作單元測試；遇到錯誤回傳預設狀態並顯示一次可關閉的無障礙提醒，遊戲仍可繼續閱讀。錯誤模式單元測試已補；禁用儲存的瀏覽器介面驗收待後續（EXP-0015）。
 
 主線日期鎖定後，早期世界觀文件中的「年份待定」會變成錯誤依據。本輪逐項對照 `src/story.js` 的 15 章日期與場景順序，將 2027-07-02 序幕、2027-04-08 至 2028-04-07 主線和 2028-01-23 生日日期回填 `knowledge/story.md`；真實日本校曆和星期仍另列待查（EXP-0012）。
 

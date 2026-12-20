@@ -1,10 +1,11 @@
 import { STORY, MEMORIES, GAME_COPY } from "./story.js";
 import { formatSettingValue, normalizeTextSize } from "./settings.js";
-import { createSaveSlot, persistMainRun, restoreSaveSlot } from "./progress-state.js";
+import { createSaveSlot, persistMainRun, readStoredState, restoreSaveSlot, writeStoredState } from "./progress-state.js";
 
 const PROGRESS_KEY = "hoshino-galgame-progress-v1";
 const SETTINGS_KEY = "hoshino-galgame-settings-v1";
 const $ = (id) => document.getElementById(id);
+let storageWarningShown = false;
 
 const defaults = {
   started: false,
@@ -44,21 +45,26 @@ let musicStep = 0;
 let liveAudio = [];
 
 function readStorage(key, fallback) {
-  try {
-    const value = localStorage.getItem(key);
-    return value ? { ...structuredClone(fallback), ...JSON.parse(value) } : structuredClone(fallback);
-  } catch {
-    return structuredClone(fallback);
-  }
+  const result = readStoredState(() => localStorage, key, fallback);
+  if (!result.ok) showStorageWarning();
+  return result.value;
 }
 
 function writeStorage(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch {
-    return false;
-  }
+  const saved = writeStoredState(() => localStorage, key, value);
+  if (!saved) showStorageWarning();
+  return saved;
+}
+
+function showStorageWarning() {
+  if (storageWarningShown) return;
+  storageWarningShown = true;
+  const warning = el("aside", "storage-warning");
+  warning.setAttribute("role", "status");
+  warning.setAttribute("aria-live", "polite");
+  warning.append(el("span", "", "瀏覽器儲存空間無法讀取或寫入，進度與設定可能無法保留。請確認網站儲存空間可用。"));
+  warning.append(makeButton("知道了", () => warning.remove(), "storage-warning-close"));
+  $("app")?.prepend(warning);
 }
 
 function persistProgress() {

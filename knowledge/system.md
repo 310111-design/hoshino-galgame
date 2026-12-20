@@ -45,6 +45,7 @@ CG 鑑賞、語音列表、文字回顧及完整音訊／畫面／閱讀／操�
 - `.github/workflows/deploy-pages.yml` 對 main push 和手動執行先校驗資料，再建置並部署 Pages artifact。
 - 使用相對資產 URL，無伺服器路由框架；一般深層 URL 由靜態預覽伺服器回落首頁，部署端需驗收重新整理結果。
 - GitHub Pages 為靜態主機，不可放供應商 API Key。遊戲存檔和設定只存在該瀏覽器 origin 的 localStorage。
+- localStorage 讀寫失敗時以預設資料回退、顯示可關閉提醒，主線保持可讀；不得把未寫入資料回報為保存成功。
 - Live2D SDK/模型目前未整合；正式權利、SDK 版本、分發與效能驗收完成前使用靜態 SVG fallback。
 
 ## 內容架構原則

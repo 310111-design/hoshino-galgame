@@ -14,6 +14,7 @@
     "art_live2d/EXP-0011-gemini-image-export-handoff.json",
     "story_consistency/EXP-0012-story-timeline-doc-sync.json",
     "art_live2d/EXP-0013-reference-first-character-acceptance.json",
-    "engine_ui/EXP-0014-dialogue-text-size-control.json"
+    "engine_ui/EXP-0014-dialogue-text-size-control.json",
+    "engine_ui/EXP-0015-local-storage-failure-warning.json"
   ]
 }
