@@ -3,15 +3,15 @@
 企劃版本：1.0  
 知識庫版本：1.1  
 更新日期：2026-12-20  
-更新狀態：正式站最新 Pages 工作流程 run #10 成功；本輪固定星野角色參考流程、重查 Google 條款並記錄 Gemini 匯出限制，素材發布權仍待確認。
+更新狀態：正式站最新 Pages 工作流程 run #11 成功；本輪固定星野角色參考流程、重查 Google 條款並記錄 Gemini 匯出限制，素材發布權仍待確認。
 
 ## 最近發布
 
 - Repository：[310111-design/hoshino-galgame](https://github.com/310111-design/hoshino-galgame)
 - GitHub Pages：[正式遊玩網址](https://310111-design.github.io/hoshino-galgame/)
-- 最新已部署提交：`13d7825f902e1d41f0106c45b5f95fa47be19712`（`main`）；[GitHub Actions run #10 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50581146751)。最近的遊戲程式變更 `1a23274`（線性存檔防護及三月回家路場景）已包含在此部署版本中。
+- 最新已部署提交：`9bb6ec9bf8eca121ca88907d243208965487a3c4`（`main`）；[GitHub Actions run #11 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50582044481)。最近的遊戲程式變更 `1a23274`（線性存檔防護及三月回家路場景）已包含在此部署版本中。
 - 正式站冒煙：首頁、新遊戲、對話推進、手動存檔、重新整理後顯示「繼續遊戲」並恢復進度均已在桌面瀏覽器確認。
-- 本輪工作樹驗證：`npm test` 16/16、劇本 15 章/374 節點、經驗庫 11 卡、素材 manifest 4 項皆如預期待匯出、語音 manifest 15 項待授權審查、Pages build 8 個必要檔案。Actions run #10 在 `13d7825` 上成功部署；2026-12-20 04:38 UTC 正式首頁 HTTP 200（`Last-Modified` 04:31:25 UTC）。
+- 本輪工作樹驗證：`npm test` 16/16、劇本 15 章/374 節點、經驗庫 11 卡、素材 manifest 4 項皆如預期待匯出、語音 manifest 15 項待授權審查、Pages build 8 個必要檔案。Actions run #11 在 `9bb6ec9` 上成功部署；2026-12-20 04:42 UTC 正式首頁 HTTP 200（`Last-Modified` 04:41:52 UTC）。
 - 手機 390x844 直向與 844x390 橫向視窗的本機版型已驗收；iPhone Safari、Android Chrome、iPad 真機仍待設備實測。
 
 ## 核心目標
@@ -26,7 +26,7 @@
 | 2. 全年主線劇本 | 完成初版 | 15 章（含序幕）、14 章順時序主線、374 個場景/對話/訊息/選項/回憶節點 | 仍可做台詞潤稿；不等於正式編輯驗收 |
 | 3. 網頁遊戲核心 | 已實作並完成正式站冒煙 | 原生 HTML/CSS/JS；閱讀、選項、回憶、章節重玩、歷史、設定、存讀檔 | 完整長流程和各項邊界情況仍需逐項重玩 |
 | 4. 知識庫與驗證 | 本輪完成 | 結構化 EXP 卡、索引、劇本/素材/語音校驗、Node 測試 | 後續修 bug 時持續回流經驗 |
-| 5. Pages 建置與 CI | 已發布 | workflow 自動驗證、由 `src/` 乾淨建置 `site/`；`13d7825` 的 Actions run #10 成功 | 後續每次 push 仍需檢查部署結果 |
+| 5. Pages 建置與 CI | 已發布 | workflow 自動驗證、由 `src/` 乾淨建置 `site/`；`9bb6ec9` 的 Actions run #11 成功 | 後續每次 push 仍需檢查部署結果 |
 | 6. 跨尺寸介面驗收 | 瀏覽器視窗冒煙通過 | 桌機、390x844 直向、844x390 橫向已驗；短螢幕首頁已修正 | iPhone Safari、Android Chrome、iPad 真機尚待設備 |
 | 7. 美術、Live2D、正式語音 | Gemini 四張圖已生成及目視；匯出/授權待補 | 原創 SVG/CSS fallback、角色參考工單與 Gemini 產圖紀錄 | 生成 PNG 尚未進 Repository；CG 1344×756 未達目標；Live2D 綁定與授權語音未提供 |
 
@@ -43,7 +43,7 @@
 - [x] 建立結構化經驗庫、PixAI/Gemini 工單、15 句合法聲音盲測文案及外部素材匯入門檻。
 - [x] 手機直向/橫向基本遊玩、存檔後重新整理續讀和設定頁已在隔離測試 origin 驗證；修正自動播放秒數錯顯示為百分比的問題。
 - [x] Pages 公開站橫向首頁版型修正已本機視窗驗收；844x390 五顆選單按鈕全部在首屏可見、無頁面溢出。
-- [x] 確認 main 的 GitHub Actions run #10 對提交 `13d7825` 完整成功，正式 Pages 首頁於部署後回應 HTTP 200。
+- [x] 確認 main 的 GitHub Actions run #11 對提交 `9bb6ec9` 完整成功，正式 Pages 首頁於部署後回應 HTTP 200。
 - [x] 本輪執行 `npm test`（16/16）、`validate:story`（374 節點）、`validate:experience`（11 卡）、`assets:check`、`audio:check` 及 `build`；全部成功。
 
 ## 下一階段路線圖

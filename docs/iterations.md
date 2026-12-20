@@ -7,6 +7,7 @@
 - 重查 Google 台灣版 Terms（2026-07-30 生效）、Gemini Apps 專屬條款清單和 2024-12-17 的 Prohibited Use Policy。Google 不主張原創生成輸出所有權，但輸入參考及既有角色的公開權利未因此解決；新增 EXP-0010，四張圖維持 `external_pending`。
 - GitHub Actions run #9 在 `25fac48216411d89d3921eba8370a8984aed0980` 完整成功，Pages 正式首頁 HTTP 200。完整產品校驗與本輪推送結果列於本次迭代提交記錄。
 - 本輪首個知識提交 `13d7825f902e1d41f0106c45b5f95fa47be19712` 已推送；Actions run #10 成功，Pages 正式首頁 2026-12-20 04:38 UTC 回應 HTTP 200，`Last-Modified` 為 04:31:25 UTC。
+- 驗收回流提交 `9bb6ec9bf8eca121ca88907d243208965487a3c4` 已推送；Actions run #11 成功，Pages 正式首頁 2026-12-20 04:42 UTC 回應 HTTP 200，`Last-Modified` 為 04:41:52 UTC。
 - 本輪本機驗證：`npm test` 16/16；`validate:story` 15 章/374 節點；`validate:experience` 11 卡；`assets:check` 4 項待匯出；`audio:check` 15 項待人工授權審查；`build` 成功產生 8 個必要檔案；`git diff --check` 無格式錯誤。
 - 嘗試以 Gemini 燈箱正式「下載」選項匯出生成圖時，頁面下載事件及 UI 操作分別逾時，沒有取得本機檔案；保留 Gemini 對話供手動匯出並新增 EXP-0011。沒有把任何原作參考圖或隱藏瀏覽器下載資料放進 Repository。
 - 適用範圍：既有動畫/遊戲角色的圖像一致性、Gemini 生成素材匯入，以及公開發布前的來源權利檢查。
