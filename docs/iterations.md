@@ -6,7 +6,7 @@
 - 新增 EXP-0014，更新系統需求、README、經驗索引和路線圖；沒有更動劇本或既定角色設定。
 - 驗證：`npm test` 17/17、`validate:experience` 14 卡、`validate:story` 15 章/374 節點、build 8 個必要檔案、`git diff --check` 通過。
 - 實際瀏覽器調整/重整保存、長對話的三種字級、手機旋轉版面仍待手動驗收；本輪 Gemini 分頁重連失敗後，沒有宣稱互動驗收通過。
-- 程式變更尚待 commit/push；push 前的最新已部署基線為 run #16（`750d666`），Pages HTTP 200。
+- commit `4273c8f94b1f87c59f6a0ec3af817966347e84f3` 已推送，Actions run #17 成功，Pages HTTP 200，`Last-Modified` 為 2026-12-20 05:35:11 UTC。
 - 適用範圍：長篇對話、需要閱讀字級調整的桌機/手機/平板 VN 介面。
 
 ## 2026-12-20｜強化角色參考圖驗收並重試 Pages

@@ -3,15 +3,15 @@
 企劃版本：1.0  
 知識庫版本：1.1  
 更新日期：2026-12-20  
-更新狀態：run #16 已成功部署提交 `750d6667570420b3a8907d55d95cf3e5cc5647ea`；正式站回應 HTTP 200。run #13 的暫時 Publish 失敗已由 run #14 重試解除。
+更新狀態：run #17 已成功部署遊戲程式提交 `4273c8f94b1f87c59f6a0ec3af817966347e84f3`；正式站回應 HTTP 200。run #13 的暫時 Publish 失敗已由 run #14 重試解除。
 
 ## 最近發布
 
 - Repository：[310111-design/hoshino-galgame](https://github.com/310111-design/hoshino-galgame)
 - GitHub Pages：[正式遊玩網址](https://310111-design.github.io/hoshino-galgame/)
-- 最新已部署提交：`750d6667570420b3a8907d55d95cf3e5cc5647ea`（`main`）；[GitHub Actions run #16 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50585922149)。
+- 最新遊戲程式部署提交：`4273c8f94b1f87c59f6a0ec3af817966347e84f3`（`main`）；[GitHub Actions run #17 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50586646860)。
 - 正式站冒煙：首頁、新遊戲、對話推進、手動存檔、重新整理後顯示「繼續遊戲」並恢復進度均已在桌面瀏覽器確認。
-- 本輪工作樹驗證：`npm test` 17/17、劇本 15 章/374 節點、經驗庫 14 卡、素材 0 ready/4 `external_pending`、語音 15 項待授權審查、Pages build 8 個必要檔案、`git diff --check` 通過。run #16 對 `750d666` 部署成功；2026-12-20 05:26 UTC 正式首頁 HTTP 200（`Last-Modified` 05:26:43 UTC）。
+- 本輪工作樹驗證：`npm test` 17/17、劇本 15 章/374 節點、經驗庫 14 卡、素材 0 ready/4 `external_pending`、語音 15 項待授權審查、Pages build 8 個必要檔案、`git diff --check` 通過。run #17 對 `4273c8f` 部署成功；2026-12-20 05:35 UTC 正式首頁 HTTP 200（`Last-Modified` 05:35:11 UTC）。
 - 手機 390x844 直向與 844x390 橫向視窗的本機版型已驗收；iPhone Safari、Android Chrome、iPad 真機仍待設備實測。
 
 ## 核心目標
@@ -72,6 +72,7 @@
 - [x] 修正三月收尾「沿路回家」仍顯示公園的場景不一致，並以回歸測試鎖定路段背景與回憶圖一致。
 - [x] 正式站單次冒煙已確認新遊戲、對話推進、手動存檔及重新整理後續玩；完整存檔矩陣仍待逐項驗收。
 - [x] 設定新增小/標準/大三段對話字級，可保存於 localStorage；文字/訊息依裝置使用不同 CSS 尺寸並提供 `aria-valuetext`。
+- [x] 以 commit `4273c8f` 發布字級設定；Pages run #17 成功，正式首頁 HTTP 200。
 - [ ] 在瀏覽器手動驗收較長對話在三種字級下的版面、直橫屏切換與語音不可用 fallback；互動式瀏覽器工具本輪重連逾時，未宣稱完成。
 
 ### C. 外部素材及正式整合（不阻塞主線）
