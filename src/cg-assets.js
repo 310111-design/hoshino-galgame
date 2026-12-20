@@ -2,6 +2,14 @@
 // fromText/throughText constrain the illustration to its matching story moment;
 // galleryOnly keeps an illustration out of the story when its details differ.
 export const CG_ASSETS = {
+  rain: [{
+    id: "umbrella",
+    label: "雨天共傘",
+    src: "./assets/cg/rain-umbrella.webp",
+    alt: "雨中的夕映坂，星野與主角共撐一把透明傘",
+    fromText: "雨聲落在傘面上，隔出一小塊只聽得見彼此腳步的安靜。",
+    throughText: "被你發現了。那下次也一起慢慢走吧。"
+  }],
   sea: [{
     id: "shore",
     label: "海灣沙灘",
@@ -11,8 +19,15 @@ export const CG_ASSETS = {
     throughText: "那我先把這句話記下來。"
   }],
   birthday: [{
+    id: "sunny-memory-book",
+    label: "生日回憶冊・晴天",
+    src: "./assets/cg/birthday-sunny-memory-book.webp",
+    alt: "晴天的公園裡，星野打開貼著花瓣的生日回憶冊",
+    fromText: "她打開禮物，是一本空白的回憶冊。第一頁貼著春天的花瓣，旁邊寫著初識那天的日期。",
+    throughText: "謝謝你。這個禮物我會慢慢填滿。"
+  }, {
     id: "memory-book",
-    label: "生日回憶冊",
+    label: "生日回憶冊・雪夜",
     src: "./assets/cg/birthday-memory-book.webp",
     alt: "冬日公園裡，星野打開貼著花瓣的生日回憶冊",
     galleryOnly: true

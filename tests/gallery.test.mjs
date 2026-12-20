@@ -63,14 +63,47 @@ test("the supplied beach CG exists and ends before the seaside walkway scene", a
   assert.equal(createHash("sha256").update(data).digest("hex"), "5f5b07dc7fab22dd68169be73d71553ef3dd4c6a8150757c68a3b7333e193909");
 });
 
-test("the supplied birthday picture is in the gallery but not the different-weather story scene", async () => {
+test("the umbrella CG appears only during the rainy walk and in its unlocked memory", async () => {
+  const chapter = STORY.find((item) => item.id === "rain");
+  const image = artworkForMemory("rain")[0];
+  const start = byText(chapter, image.fromText), end = byText(chapter, image.throughText);
+  assert.equal(image.id, "umbrella");
+  assert.ok(start >= 0 && end >= start);
+  const scene = chapter.nodes.slice(0, start).filter((node) => node.type === "scene").at(-1);
+  assert.equal(scene.location, "夕映坂");
+  assert.equal(scene.time, "傍晚");
+  assert.equal(scene.weather, "雨");
+  assert.equal(getCGForNode(chapter, start - 1), null);
+  for (let index = start; index <= end; index += 1) assert.equal(getCGForNode(chapter, index)?.variant.id, "umbrella");
+  assert.equal(chapter.nodes[end + 1].type, "message");
+  assert.equal(getCGForNode(chapter, end + 1), null);
+  const data = await readFile(new URL("../src/" + image.src.slice(2), import.meta.url));
+  assert.equal(data.toString("ascii", 0, 4), "RIFF");
+  assert.equal(data.toString("ascii", 8, 12), "WEBP");
+  assert.equal(createHash("sha256").update(data).digest("hex"), "efd2009257ec39d5970d538586ad1de94604aabf94a27dc16b3b1661f88f24a9");
+});
+
+test("the sunny birthday CG follows the memory book scene; the snowy variant is gallery only", async () => {
   const chapter = STORY.find((item) => item.id === "birthday");
-  const image = artworkForMemory("birthday")[0];
+  const variants = artworkForMemory("birthday");
+  const sunny = variants.find((item) => item.id === "sunny-memory-book");
+  const image = variants.find((item) => item.id === "memory-book");
+  assert.ok(sunny);
   assert.equal(image.id, "memory-book");
   assert.equal(image.galleryOnly, true);
-  chapter.nodes.forEach((_, index) => assert.equal(getCGForNode(chapter, index), null));
+  const start = byText(chapter, sunny.fromText), end = byText(chapter, sunny.throughText);
+  assert.ok(start >= 0 && end >= start);
+  const scene = chapter.nodes.slice(0, start).filter((node) => node.type === "scene").at(-1);
+  assert.equal(scene.location, "朝凪公園");
+  assert.equal(scene.time, "午後");
+  assert.equal(scene.weather, "晴");
+  assert.equal(getCGForNode(chapter, start - 1), null);
+  for (let index = start; index <= end; index += 1) assert.equal(getCGForNode(chapter, index)?.variant.id, "sunny-memory-book");
+  assert.equal(getCGForNode(chapter, end + 1), null);
   const data = await readFile(new URL("../src/" + image.src.slice(2), import.meta.url));
   assert.equal(data.toString("ascii", 0, 4), "RIFF");
   assert.equal(data.toString("ascii", 8, 12), "WEBP");
   assert.equal(createHash("sha256").update(data).digest("hex"), "57c2b03d15a56ad0692c22f45e22bbd3831c1d1b227acc91ca60aea104cc0e11");
+  const sunnyData = await readFile(new URL("../src/" + sunny.src.slice(2), import.meta.url));
+  assert.equal(createHash("sha256").update(sunnyData).digest("hex"), "4c6e792aadef5746892e00b7d467f124392c8c48766128f85a7241a1b1a28f9e");
 });

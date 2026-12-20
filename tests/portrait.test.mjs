@@ -28,10 +28,11 @@ test('以章節及游標重建服裝，缺合適圖時回退；不需要改存�
     assert.equal(portraitForNode(chapter(id),index)?.outfit,outfit);
     assert.deepEqual(portraitForNode(chapter(id),index),portraitForNode(chapter(id),index));
   }
-  for (const id of ['first-date','movie-date','march']) assert.equal(portraitForNode(chapter(id),2),null);
+  for (const id of ['first-date','movie-date']) assert.equal(portraitForNode(chapter(id),2)?.outfit,'autumn-casual');
+  assert.equal(portraitForNode(chapter('march'),2),null);
   assert.equal(portraitForNode(chapter('classroom'),-1)?.outfit,'school');
   assert.equal(portraitForNode(chapter('sea'),-1)?.outfit,'beach');
-  assert.equal(portraitForNode(chapter('first-date'),-1),null);
+  assert.equal(portraitForNode(chapter('first-date'),-1)?.outfit,'autumn-casual');
   assert.equal(portraitForNode(chapter('classroom'),-2),null);
 });
 
@@ -68,6 +69,29 @@ test('圖檔尺寸與透明通道符合共同座標', async () => {
     assert.equal(bytes.toString('ascii',12,16),'VP8X');
     assert.ok((bytes[20] & 0x10)!==0,group+'/'+id+' must have an alpha channel');
   }
+});
+
+test('秋日私服完整立繪使用自己的座標且不套用其他表情', async () => {
+  const look = portraitForNode(chapter('first-date'),2,'shy');
+  assert.equal(look.standalone,true);
+  assert.equal(look.faceSrc,null);
+  const bytes = await readFile(new URL('../src/assets/portraits/outfits/autumn-casual.webp',import.meta.url));
+  assert.deepEqual(imageDimensions(bytes,'.webp'),{width:832,height:1248});
+  assert.equal(bytes.toString('ascii',12,16),'VP8X');
+  assert.ok((bytes[20] & 0x10)!==0,'autumn outfit must have alpha');
+  const wrap = createWrap();
+  const requests = [];
+  const loadImage = async src => { requests.push(src); return true; };
+  assert.equal(await renderPortrait(wrap,chapter('first-date'),2,{expression:'shy',loadImage}),true);
+  const first = layer(wrap);
+  assert.equal(first.attrs.viewBox,'0 0 832 1248');
+  assert.equal(first.children.length,1);
+  assert.match(first.children[0].attrs.href,/autumn-casual\.webp$/);
+  assert.equal(await renderPortrait(wrap,chapter('first-date'),2,{expression:'happy',loadImage}),true);
+  assert.equal(layer(wrap),first);
+  assert.deepEqual(requests,['./assets/portraits/outfits/autumn-casual.webp']);
+  assert.equal(await renderPortrait(wrap,chapter('movie-date'),2,{loadImage}),true);
+  assert.equal(layer(wrap),first);
 });
 
 test('載入完成後顯示立繪，表情更新不會重建身體', async () => {
@@ -127,7 +151,7 @@ test('較早的非同步載入不能覆寫較晚的場景或 fallback', async ()
   let resolveBody;
   const slowBody = new Promise(resolve => { resolveBody = resolve; });
   const pending = renderPortrait(wrap,chapter('classroom'),1,{loadImage:src=>src.includes('/outfits/')?slowBody:ready()});
-  await renderPortrait(wrap,chapter('first-date'),1,{loadImage:ready});
+  await renderPortrait(wrap,chapter('march'),1,{loadImage:ready});
   resolveBody(true);
   assert.equal(await pending,false);
   assert.equal(wrap.fallback.hidden,false);
@@ -156,7 +180,7 @@ test('章節標題依服裝顯示，缺少合適服裝時立即退回 SVG', asyn
   assert.equal(await renderPortrait(wrap,chapter('classroom'),-1,{loadImage:ready}),true);
   assert.match(layer(wrap).children[0].attrs.href,/school\.webp$/);
   assert.equal(wrap.fallback.hidden,true);
-  assert.equal(await renderPortrait(wrap,chapter('first-date'),-1,{loadImage:ready}),false);
+  assert.equal(await renderPortrait(wrap,chapter('march'),-1,{loadImage:ready}),false);
   assert.equal(wrap.fallback.hidden,false);
   assert.equal(layer(wrap),undefined);
 });

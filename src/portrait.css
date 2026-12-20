@@ -1,5 +1,5 @@
-/* The viewBox keeps the 256×250 face registered to its 1024×2020 body
-   under desktop and mobile contain scaling. */
+/* Layered outfits retain face registration; standalone portraits use their
+   own viewBox under the same desktop and mobile contain scaling. */
 .layered-portrait {
   position: relative;
   z-index: 1;

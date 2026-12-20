@@ -78,6 +78,31 @@
       "review_status": "not_verified"
     },
     {
+      "id": "background-murame-cafe-sunset",
+      "type": "background",
+      "path": "src/assets/backgrounds/murame-cafe-sunset.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的晴朗傍晚無人物咖啡店內景；來源及使用範圍見 docs/background-art.md",
+        "file": "abba3f033b25ff37",
+        "sha256": "ddf2ef65a3415a99fe282784b0188634f794934844c923d783928091c1561d87",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "4a6560f5b882f4a11aad92bbc11e73ebb7575ca9bd57ff84c8755b42db4408e3",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
       "id": "background-school-gate-spring",
       "type": "background",
       "path": "src/assets/backgrounds/school-gate-spring.webp",
@@ -198,6 +223,56 @@
       "processing": "原始 WebP 直接複製，未裁切或放大",
       "usage": "gallery_only",
       "output_sha256": "57c2b03d15a56ad0692c22f45e22bbd3831c1d1b227acc91ca60aea104cc0e11",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "cg-birthday-sunny-memory-book",
+      "type": "cg",
+      "path": "src/assets/cg/birthday-sunny-memory-book.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成；原作星野圖作身份參考，見 docs/cg-assets.md",
+        "file": "6824fb5cfd9376d6",
+        "sha256": "4c6e792aadef5746892e00b7d467f124392c8c48766128f85a7241a1b1a28f9e",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "原始 WebP 直接複製，未裁切或放大",
+      "usage": "story_and_gallery",
+      "output_sha256": "4c6e792aadef5746892e00b7d467f124392c8c48766128f85a7241a1b1a28f9e",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "cg-rain-umbrella",
+      "type": "cg",
+      "path": "src/assets/cg/rain-umbrella.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成；原作星野圖作身份參考，見 docs/cg-assets.md",
+        "file": "7836f1145fd517a1",
+        "sha256": "efd2009257ec39d5970d538586ad1de94604aabf94a27dc16b3b1661f88f24a9",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "原始 WebP 直接複製，未裁切或放大",
+      "usage": "story_and_gallery",
+      "output_sha256": "efd2009257ec39d5970d538586ad1de94604aabf94a27dc16b3b1661f88f24a9",
       "use_decision": "user_requested",
       "rights_status": "pending",
       "review_status": "not_verified"
@@ -673,6 +748,31 @@
       "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
       "usage": "portrait_expression",
       "output_sha256": "e3a64e1a9e4fc51daa69b65ca8cd70d7012f98c91b2bbf1bba45c9b40bc71ec5",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "portrait-autumn-casual",
+      "type": "portrait",
+      "path": "src/assets/portraits/outfits/autumn-casual.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的秋日私服單人立繪，附原作角色圖作身份參考；見 docs/portrait-provenance.md",
+        "file": "1320d41de6a77328",
+        "sha256": "54afb0bd64ec80df446b901777c442cb553c2212fd1b9684b7eb192fdb1ec674",
+        "native_dimensions": {
+          "width": 832,
+          "height": 1248
+        }
+      },
+      "output_dimensions": {
+        "width": 832,
+        "height": 1248
+      },
+      "processing": "保留構圖與原生尺寸，將透明度不高於 4/255 的零星雜點清為透明，再以 WebP 品質 90 重存",
+      "usage": "story_portrait",
+      "output_sha256": "44ebee7d29090583fe5a23a1d3ac6336dbd411fe243f3302a96ed9a08034000a",
       "use_decision": "user_requested",
       "rights_status": "pending",
       "review_status": "not_verified"

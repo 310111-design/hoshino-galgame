@@ -6,6 +6,10 @@ export function selectBackgroundArt(scene, chapter) {
   const season = chapter.season;
   const month = chapter.date?.slice(5, 7);
 
+  if (scene.background === "cafe" && location === "暮雨咖啡" &&
+      season === "秋" && scene.time === "傍晚") {
+    return "murame-cafe-sunset";
+  }
   if (scene.background === "classroom" && season === "春" &&
       (location.includes("班") || location.includes("教室"))) {
     return "classroom-spring";
@@ -31,7 +35,7 @@ export function selectBackgroundArt(scene, chapter) {
 
 const BACKGROUNDS = new Set([
   "classroom-spring", "school-gate-spring", "yuuei-slope-summer", "sea-summer",
-  "school-hallway-spring", "asanagi-park-spring", "asanagi-park-winter"
+  "school-hallway-spring", "asanagi-park-spring", "asanagi-park-winter", "murame-cafe-sunset"
 ]);
 const stageStates = new WeakMap();
 const imageCache = new Map();

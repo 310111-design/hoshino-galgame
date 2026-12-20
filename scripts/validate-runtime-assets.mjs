@@ -81,7 +81,7 @@ export async function validateRuntimeAssets({ root = DEFAULT_ROOT, manifest } = 
     }
   }
   const requireReference = (relative, context) => {
-    if (!relative.startsWith("./assets/")) { errors.push(`${context}: invalid image reference ${relative}`); return; }
+    if (typeof relative !== "string" || !relative.startsWith("./assets/")) { errors.push(`${context}: invalid image reference ${relative}`); return; }
     const file = "src/" + relative.slice(2);
     if (!paths.has(file)) errors.push(`${context}: image reference missing from runtime manifest: ${file}`);
   };
@@ -99,7 +99,7 @@ export async function validateRuntimeAssets({ root = DEFAULT_ROOT, manifest } = 
     const look = portraitForNode(chapter, index);
     if (!look) continue;
     requireReference(look.bodySrc, `portrait ${chapter.id}`);
-    requireReference(look.faceSrc, `expression ${chapter.id}`);
+    if (!(look.standalone === true && look.faceSrc === null)) requireReference(look.faceSrc, `expression ${chapter.id}`);
   }
   return [...new Set(errors)];
 }

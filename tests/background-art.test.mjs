@@ -112,6 +112,11 @@ test("background illustrations follow the real story's place, season and weather
   assert.equal(selectBackgroundArt(...sceneAt("habit", "朝凪公園・長椅")), "asanagi-park-spring");
   assert.equal(selectBackgroundArt(...sceneAt("birthday", "朝凪公園")), "asanagi-park-winter");
   assert.equal(selectBackgroundArt(...sceneAt("sea", "海灣沙灘")), "sea-summer");
+  assert.equal(selectBackgroundArt(...sceneAt("first-date", "暮雨咖啡")), "murame-cafe-sunset");
+  assert.equal(selectBackgroundArt(...sceneAt("first-date", "汐見中央站・約定地點")), "");
+  assert.equal(selectBackgroundArt(...sceneAt("movie-date", "暮雨咖啡・靠窗座位")), "");
+  assert.equal(selectBackgroundArt(...sceneAt("ordinary", "暮雨咖啡")), "");
+  assert.equal(selectBackgroundArt(...sceneAt("christmas", "暮雨咖啡")), "");
   assert.equal(selectBackgroundArt(...sceneAt("rain", "夕映坂")), "");
   assert.equal(selectBackgroundArt(...sceneAt("sea", "汐見海濱步道")), "");
   assert.equal(selectBackgroundArt(...sceneAt("sea", "海濱步道")), "");
@@ -125,7 +130,7 @@ test("scene backgrounds are local WebP images of the expected output size", asyn
     .filter((node) => node.type === "scene")
     .map((node) => selectBackgroundArt(node, chapter))
     .filter(Boolean)));
-  assert.equal(ids.size, 6);
+  assert.equal(ids.size, 7);
   // A hallway image is also available for a future matching scene, but none
   // exists in the current story, so it must not be selected arbitrarily.
   ids.add("school-hallway-spring");

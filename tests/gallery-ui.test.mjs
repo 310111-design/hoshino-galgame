@@ -232,10 +232,12 @@ test("the supplied beach CG appears in the unlocked gallery and the matching sto
   assert.equal(byClass(stage, "story-cg"), undefined);
 });
 
-test("the existing birthday image is visible in its unlocked memory", () => {
+test("both birthday images are available in the unlocked memory", () => {
   const container = setup();
   mountGallery(container, { memories: MEMORIES, story: STORY, unlockedIds: ["birthday"] });
-  assert.equal(byClass(container, "gallery-thumb").src, "./assets/cg/birthday-memory-book.webp");
+  assert.equal(byClass(container, "gallery-thumb").src, "./assets/cg/birthday-sunny-memory-book.webp");
   byClass(container, "gallery-card").click();
+  assert.equal(byClass(container, "gallery-detail-image").src, "./assets/cg/birthday-sunny-memory-book.webp");
+  byText(container, "生日回憶冊・雪夜").click();
   assert.equal(byClass(container, "gallery-detail-image").src, "./assets/cg/birthday-memory-book.webp");
 });
