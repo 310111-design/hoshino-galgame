@@ -1,0 +1,47 @@
+.story-cg { position: absolute; z-index: 4; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #1c2938; pointer-events: none; }
+.story-cg[hidden] { display: none; }
+.gallery-summary { margin: 0 0 12px; color: #5f6f80; }
+.gallery-filters, .gallery-variants { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.gallery-filter, .gallery-button, .gallery-back, .gallery-fullscreen-close { min-height: 44px; padding: 9px 15px; border: 1px solid #d9c8c8; border-radius: 10px; background: #fff; color: #43566b; font: inherit; cursor: pointer; }
+.gallery-button:disabled { opacity: .5; cursor: default; }
+.gallery-filter[aria-pressed="true"], .gallery-button[aria-pressed="true"] { border-color: #a4536b; background: #a4536b; color: #fff; }
+.gallery-filter:focus-visible, .gallery-button:focus-visible, .gallery-back:focus-visible, .gallery-card:focus-visible, .gallery-fullscreen-close:focus-visible { outline: 3px solid #9e4962; outline-offset: 3px; }
+.gallery-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; }
+.gallery-card { display: flex; min-width: 0; flex-direction: column; gap: 5px; padding: 0 0 13px; overflow: hidden; border: 1px solid #e9dcd8; border-radius: 14px; background: #fff; color: #33485c; text-align: left; cursor: pointer; }
+.gallery-card-art { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #e8e4e4; }
+.gallery-thumb { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gallery-card-placeholder { color: #5f6f80; font-size: .85rem; }
+.gallery-card-season, .gallery-card-title, .gallery-card-caption { margin: 0 12px; }
+.gallery-card-season { margin-top: 5px; color: #855467; font-size: .75rem; }
+.gallery-card-caption { color: #5f6f80; font-size: .82rem; line-height: 1.5; }
+.gallery-empty, .gallery-missing { color: #5f6f80; line-height: 1.6; text-align: center; }
+.gallery-empty { padding: 22px 10px; }
+.gallery-back { background: #f7efeb; }
+.gallery-detail-title { margin: 16px 0 4px; font-size: 1.25rem; }
+.gallery-detail-caption { margin: 0 0 14px; color: #5f6f80; line-height: 1.65; }
+.gallery-detail-art { display: grid; place-items: center; overflow: hidden; min-height: 170px; aspect-ratio: 16 / 9; border-radius: 12px; background: #e8e4e4; }
+.gallery-detail-art.is-empty { min-height: 0; aspect-ratio: auto; padding: 12px 16px; }
+.gallery-detail-art.is-empty .gallery-missing { margin: 0; }
+.gallery-detail-image { display: block; width: 100%; height: 100%; max-height: 58svh; object-fit: contain; background: #1c2938; }
+.gallery-quotes { margin-top: 20px; padding: 16px; border-radius: 12px; background: #f6eeeb; }
+.gallery-quotes h4 { margin: 0 0 12px; }
+.gallery-quote { display: grid; grid-template-columns: minmax(4em, auto) 1fr; gap: 10px; margin: 8px 0; line-height: 1.65; }
+.gallery-quote strong { color: #92526a; }
+.gallery-fullscreen { position: fixed; z-index: 100; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overflow: auto; background: rgba(11, 19, 30, .97); color: #fff; }
+.gallery-fullscreen-close { align-self: flex-end; flex: 0 0 auto; }
+.gallery-fullscreen-figure { display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 0; text-align: center; }
+.gallery-fullscreen-image { display: block; max-width: 100%; max-height: min(78svh, 900px); min-height: 0; object-fit: contain; }
+.gallery-fullscreen .gallery-variants { justify-content: center; flex: 0 0 auto; margin: 0; }
+.gallery-fullscreen .gallery-missing { color: #fff; }
+@media (max-width: 480px) {
+  .gallery-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .gallery-card-season, .gallery-card-title, .gallery-card-caption { margin-left: 9px; margin-right: 9px; }
+  .gallery-card-caption { font-size: .78rem; }
+  .gallery-quote { grid-template-columns: 1fr; gap: 1px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .gallery-fullscreen { flex-direction: row; }
+  .gallery-fullscreen-close { align-self: flex-start; order: 2; }
+  .gallery-fullscreen-image { max-height: 72svh; }
+  .gallery-fullscreen .gallery-variants { flex-direction: column; }
+}

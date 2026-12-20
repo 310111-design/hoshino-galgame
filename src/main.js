@@ -1,6 +1,7 @@
 import { STORY, MEMORIES, GAME_COPY } from "./story.js";
 import { formatSettingValue, normalizeTextSize } from "./settings.js";
 import { createSaveSlot, persistMainRun, readStoredState, restoreSaveSlot, writeStoredState } from "./progress-state.js";
+import { manageGalleryDialog, mountGallery, renderStoryCG } from "./gallery.js";
 
 const PROGRESS_KEY = "hoshino-galgame-progress-v1";
 const SETTINGS_KEY = "hoshino-galgame-settings-v1";
@@ -402,6 +403,7 @@ function renderGame() {
       .filter((node) => node.type === "scene").pop();
     if (previousScene) setScene(previousScene);
   }
+  renderStoryCG($("stage"), chapterData, activeRun.nodeIndex);
   if (activeRun.nodeIndex === -1) {
     renderChapterTitle(chapterData);
     return;
@@ -689,41 +691,12 @@ function openChapterMenu() {
 }
 
 function openMemoryMenu() {
-  const body = makeModal("回憶鑑賞", "隨著故事解鎖的插畫片段會保存在這個瀏覽器中。");
-  const unlocked = MEMORIES.filter((item) => progress.unlockedMemories.includes(item.id));
-  if (!unlocked.length) {
-    body.append(el("div", "empty-state", "故事中解鎖的回憶會收錄在這裡。先從春日放學後開始吧。"));
-    return;
-  }
-  const grid = el("div", "gallery-grid");
-  unlocked.forEach((item) => {
-    const card = el("button", "memory-card");
-    card.type = "button";
-    const preview = el("span", "memory-preview");
-    preview.classList.add("scene-" + item.background);
-    card.append(preview);
-    const portrait = document.createElement("img");
-    portrait.src = "./assets/hoshino.svg";
-    portrait.alt = "";
-    card.append(portrait);
-    card.append(el("strong", "", item.title));
-    card.append(el("small", "", item.caption));
-    card.addEventListener("click", () => openMemory(item));
-    grid.append(card);
-  });
-  body.append(grid);
-}
-
-function openMemory(item) {
-  const body = makeModal(item.title, "");
-  body.classList.add("memory-view");
-  const frame = el("div", "memory-art scene-" + item.background);
-  const portrait = document.createElement("img");
-  portrait.src = "./assets/hoshino.svg";
-  portrait.alt = "星野的回憶插畫";
-  frame.append(portrait);
-  frame.append(el("span", "memory-art-caption", item.caption));
-  body.append(frame);
+  const previousFocus = document.activeElement;
+  const body = makeModal("回憶鑑賞", "重溫旅途中解鎖的片段與台詞。");
+  mountGallery(body, { memories: MEMORIES, story: STORY, unlockedIds: progress.unlockedMemories });
+  const panel = body.parentElement;
+  manageGalleryDialog(panel, { backdrop: panel.parentElement, previousFocus, close: closeModal,
+    fallbackFocus: () => ($("home-screen").hidden ? $("stage") : $("memory-menu")).focus() });
 }
 
 function saveSlots() {

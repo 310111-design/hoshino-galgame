@@ -1,0 +1,13 @@
+{
+  "id": "EXP-0016",
+  "domain": "engine_ui",
+  "title": "回憶 CG 依台詞定位並沿用既有解鎖",
+  "date_verified": "2026-12-20",
+  "status": "active",
+  "context": "15 章線性劇本已用 memory ID 存入 localStorage；回憶鑑賞與場景 CG 必須支援既有存檔及章節重玩。",
+  "symptom_or_risk": "以新存檔欄位或固定節點數定位插畫，容易讓舊存檔失去回憶、劇本調整後顯示錯誤地點或續讀時遺失 CG。",
+  "root_cause": "回憶解鎖和視覺呈現狀態若分別維護，或以可能變動的節點序號硬編碼，便可能與實際劇情不同步。",
+  "solution_and_guardrail": "沿用原 memory ID 解鎖，使用章節及真實台詞建立 CG 首尾錨點，再從目前游標推導顯示狀態；只有實際提供的不同素材可登記為差分，缺圖顯示文字回憶而不偽稱插畫。",
+  "verification": "tests/gallery.test.mjs 核對 15 個解鎖 ID、台詞錨點與原文，測試播放範圍、續讀游標推導及差分範圍；實機操作和正式 CG 仍需另行驗收。",
+  "reusable_scope": ["回憶鑑賞", "既有存檔相容", "視覺小說插畫演出", "章節重玩"]
+}
