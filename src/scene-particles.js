@@ -2,6 +2,7 @@
 // effects remain a fallback on devices where WebGL is unavailable.
 export function sceneParticleKind(effect, stage) {
   if (stage.dataset.sceneArt === "asanagi-park-winter") return "";
+  if (stage.dataset.sceneArt === "classroom-winter-overcast" && effect.classList.contains("is-snow")) return "";
   return ["rain", "snow", "petals"].find((kind) => effect.classList.contains(`is-${kind}`)) || "";
 }
 

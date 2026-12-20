@@ -203,6 +203,181 @@
       "review_status": "not_verified"
     },
     {
+      "id": "background-yuuei-slope-spring",
+      "type": "background",
+      "path": "src/assets/backgrounds/yuuei-slope-spring.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的春日黃昏夕映坂；生成對話和使用範圍見 docs/background-art.md",
+        "file": "watermarked_img_11908458989651495557.webp",
+        "sha256": "ebd7d51e62f22640df22f465c5f0a1d0ea7d4b71ce71f83d9260726c6c8d210f",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "a49504bce9833eb5b3828ac6d84eae60da80a1e64c4e8a2c6ec4397ad2807a9e",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-murame-cafe-overcast",
+      "type": "background",
+      "path": "src/assets/backgrounds/murame-cafe-overcast.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的陰天傍晚咖啡店內景；生成對話和使用範圍見 docs/background-art.md",
+        "file": "watermarked_img_9795264127418876196.webp",
+        "sha256": "473016cdedd3d3a1ad977b62fba1561b08530c45bccc369dc9e6143f14f58894",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "26f46467cc2baba1b1b104626217d681ccc53c4eef1adbbbdcad89ed2d54ec01",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-murame-cafe-snow-night",
+      "type": "background",
+      "path": "src/assets/backgrounds/murame-cafe-snow-night.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的聖誕雪夜咖啡店內景；生成對話和使用範圍見 docs/background-art.md",
+        "file": "watermarked_img_16978156432653761409.webp",
+        "sha256": "2a71cd194ea6ccf97a3726012a3d8f9e0113858e061f06e438813ecb2b8f6636",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "486e58ce9569ddd10deda858cce558692264c6f98b04127d2b39fe535848b979",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-shiomi-cinema-lobby-overcast",
+      "type": "background",
+      "path": "src/assets/backgrounds/shiomi-cinema-lobby-overcast.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的陰天電影院售票大廳；生成對話和使用範圍見 docs/background-art.md",
+        "file": "watermarked_img_1705048921814489946.webp",
+        "sha256": "e0e3bcbc50e7364fc2275c3c3afe1321f928d3b19817c4e8bbc61dafe49ca40c",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "032ba14efef5442ad25157a1598055a6af82c4ecc49dd898802840f3e07487ea",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-classroom-festival-autumn",
+      "type": "background",
+      "path": "src/assets/backgrounds/classroom-festival-autumn.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的秋季文化祭教室；生成對話和使用範圍見 docs/background-art.md",
+        "file": "watermarked_img_8761846091533715760.webp",
+        "sha256": "431138154ca39d1eb832b62b9a56f75d830280b90fb0b820978cb4a9915f0a8e",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "c55a54b8fd497e8d6a876edec8104d5e430fe8d1192039704399b9873ceb1922",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-school-courtyard-festival-autumn",
+      "type": "background",
+      "path": "src/assets/backgrounds/school-courtyard-festival-autumn.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的秋季文化祭校園中庭；生成對話和使用範圍見 docs/background-art.md",
+        "file": "watermarked_img_12837615582910952794.webp",
+        "sha256": "8463d2d15e4792e0a5d81769775ce0737b8ab50da632f588e7346a1eb6c1b31c",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "22c79687467c576e1018218bb6003a79dc1c93d50c297e6fcc5b7004ea7f41d9",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-classroom-winter-overcast",
+      "type": "background",
+      "path": "src/assets/backgrounds/classroom-winter-overcast.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的冬季陰天教室；生成對話和使用範圍見 docs/background-art.md",
+        "file": "watermarked_img_5941489409346465734.webp",
+        "sha256": "a9b4e2ad635add1dd72d28af5ce0c02c904fe947440f80aef2ca91cf85889720",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "080e3ee020185665f605d825d8c9d1bb4332a221b1511a2ec827eff6392b755d",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
       "id": "cg-birthday-memory-book",
       "type": "cg",
       "path": "src/assets/cg/birthday-memory-book.webp",
@@ -923,6 +1098,56 @@
       "processing": "取正面、去綠幕並仿射對位；輸出為插值放大的透明畫布",
       "usage": "story_portrait",
       "output_sha256": "8772062f5995e1a25025f41fc0d6ae16872dd74c361d65031f5dab254abb8ca3",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "portrait-spring-casual",
+      "type": "portrait",
+      "path": "src/assets/portraits/outfits/spring-casual.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成春日私服單人立繪，附原作角色圖作身份參考；見 docs/portrait-provenance.md",
+        "file": "watermarked_img_6670829898911221943.webp",
+        "sha256": "fd7ecf1933935812cfd392444cd64ee1a9a13b98be4aaf6ac6da3c10b43338e8",
+        "native_dimensions": {
+          "width": 832,
+          "height": 1248
+        }
+      },
+      "output_dimensions": {
+        "width": 832,
+        "height": 1248
+      },
+      "processing": "白底連通區及髮束、手部與腿部之間背景去除並輕微羽化；保留原始構圖與尺寸，以 WebP 品質 90 輸出",
+      "usage": "story_portrait",
+      "output_sha256": "21838d8aeb1dea94b34d75b2036899282fbc1f43afbd732f6224696cf07126be",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "portrait-beach-barefoot",
+      "type": "portrait",
+      "path": "src/assets/portraits/outfits/beach-barefoot.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的海邊赤腳單人立繪，附原作角色圖作身份參考；見 docs/portrait-provenance.md",
+        "file": "watermarked_img_17568475934232563232.webp",
+        "sha256": "a91d94471ee1161323c5a10ce963e85731c337d3af907fc8b14933b4e4f68b95",
+        "native_dimensions": {
+          "width": 832,
+          "height": 1248
+        }
+      },
+      "output_dimensions": {
+        "width": 832,
+        "height": 1248
+      },
+      "processing": "保留原生透明背景、構圖與尺寸；將透明度不高於 4/255 的零星雜點清為透明後，以 WebP 品質 90 重存",
+      "usage": "story_portrait",
+      "output_sha256": "4c40ae113b99b994075c1c76192bf81221a7ab20933088b146ff4434b0d6994f",
       "use_decision": "user_requested",
       "rights_status": "pending",
       "review_status": "not_verified"

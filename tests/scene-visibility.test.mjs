@@ -41,8 +41,8 @@ async function makeRenderer(chapter) {
   } };
 }
 
-test("電影院對話隱藏立繪，轉到咖啡店後恢復", async () => {
-  for (const id of ["first-date", "movie-date"]) {
+test("電影放映中隱藏立繪，影院入口及咖啡店對話顯示立繪", async () => {
+  for (const [id, hiddenAtCinema] of [["first-date", true], ["movie-date", false]]) {
     const chapter = STORY.find((item) => item.id === id);
     const movie = chapter.nodes.findIndex((node) => node.type === "scene" && node.background === "movie");
     const movieLine = chapter.nodes.findIndex((node, index) => index > movie && node.type === "line" && node.speaker === "星野");
@@ -50,14 +50,25 @@ test("電影院對話隱藏立繪，轉到咖啡店後恢復", async () => {
     const cafeLine = chapter.nodes.findIndex((node, index) => index > cafe && node.type === "line" && node.speaker === "星野");
     assert.ok(movie >= 0 && movieLine > movie && cafe > movieLine && cafeLine > cafe);
     const renderer = await makeRenderer(chapter);
-    assert.equal(renderer.render(movieLine), true, `${id}: cinema`);
+    assert.equal(renderer.render(movieLine), hiddenAtCinema, `${id}: cinema`);
     assert.equal(renderer.render(cafeLine), false, `${id}: cafe`);
   }
 });
 
-test("以電影院開場的章節標題也隱藏立繪", async () => {
+test("以影院入口開場的章節標題顯示立繪", async () => {
   const movieChapter = STORY.find((chapter) => chapter.id === "movie-date");
   const classroomChapter = STORY.find((chapter) => chapter.id === "classroom");
-  assert.equal((await makeRenderer(movieChapter)).render(-1), true);
+  assert.equal((await makeRenderer(movieChapter)).render(-1), false);
   assert.equal((await makeRenderer(classroomChapter)).render(-1), false);
+});
+
+test("影院入口的主角及咖啡店旁白仍不顯示星野立繪", async () => {
+  const chapter = STORY.find((item) => item.id === "movie-date");
+  const renderer = await makeRenderer(chapter);
+  const protagonist = chapter.nodes.findIndex((node) => node.type === "line" && node.speaker === "主角");
+  const narration = chapter.nodes.findIndex((node) => node.type === "line" && node.speaker === "旁白");
+  const cafe = chapter.nodes.findIndex((node) => node.type === "scene" && node.background === "cafe");
+  assert.ok(protagonist > 0 && protagonist < cafe && narration > cafe);
+  assert.equal(renderer.render(protagonist), true);
+  assert.equal(renderer.render(narration), true);
 });

@@ -1,10 +1,16 @@
-// Five compatible outfit bodies share face coordinates. The independent
-// autumn outfit is a complete illustration and does not use the face layers.
+// Five compatible outfit bodies share face coordinates. Independent seasonal
+// outfits are complete illustrations and do not use the old face layers.
 const BASE = './assets/portraits/';
 const OUTFITS = Object.freeze({
   prologue: 'summer', classroom: 'school', line: 'school', habit: 'school', rain: 'school',
   confession: 'yukata', festival: 'school', christmas: 'winter', birthday: 'winter',
-  ordinary: 'school', anniversary: 'school', 'first-date': 'autumn-casual', 'movie-date': 'autumn-casual'
+  ordinary: 'school', anniversary: 'school', 'first-date': 'autumn-casual', 'movie-date': 'autumn-casual',
+  march: 'spring-casual'
+});
+const STANDALONE_DIMENSIONS = Object.freeze({
+  'autumn-casual': { width: 832, height: 1248 },
+  'spring-casual': { width: 832, height: 1248 },
+  'beach-barefoot': { width: 832, height: 1248 }
 });
 const EXPRESSIONS = new Set(['neutral', 'smile', 'happy', 'surprised', 'confused', 'worried', 'angry', 'shy', 'sleepy', 'serious', 'wry', 'plead', 'jealous', 'moved', 'bliss', 'tease', 'blink', 'wink']);
 const BAREFOOT = '海浪一層一層退回去。星野把鞋提在手上，沿著潮線慢慢走。';
@@ -19,15 +25,30 @@ export function portraitForNode(chapter, index, expression) {
   if (chapter.id === 'sea') {
     const sand = chapter.nodes.findIndex(node => node.type === 'scene' && node.location === '海灣沙灘');
     const barefoot = chapter.nodes.findIndex(node => node.text === BAREFOOT);
-    // A title represents the chapter; during the scene, sandals must precede the barefoot cue.
-    outfit = sand >= 0 && barefoot > sand && (index === -1 || index >= sand && index < barefoot) ? 'beach' : null;
+    const nextScene = chapter.nodes.findIndex((node, nodeIndex) => nodeIndex > sand && node.type === 'scene');
+    const end = nextScene >= 0 ? nextScene : chapter.nodes.length;
+    // The title and pre-cue beach use the sandal outfit. Bare feet and shoes in
+    // hand appear only after the cue and before leaving the sandy shore. The
+    // following seaside walkway and return journey use the sandal outfit again.
+    outfit = null;
+    if (sand >= 0 && barefoot > sand && barefoot < end) {
+      if (index === -1 || index >= sand && index < barefoot) outfit = 'beach';
+      else if (index >= barefoot && index < end) outfit = 'beach-barefoot';
+      else if (nextScene >= 0 && chapter.nodes[nextScene].background === 'sea' &&
+               chapter.nodes[nextScene].location === '海濱步道') {
+        const boundary = chapter.nodes.findIndex((node, nodeIndex) =>
+          nodeIndex > nextScene && (node.type === 'scene' || node.type === 'memory'));
+        const walkwayEnd = boundary >= 0 ? boundary : chapter.nodes.length;
+        if (index >= nextScene && index < walkwayEnd) outfit = 'beach';
+      }
+    }
   }
   if (!outfit) return null;
   let face = expression || chapter.nodes[index]?.expression || 'neutral';
   if (face === 'soft') face = 'neutral';
   if (!EXPRESSIONS.has(face)) face = 'neutral';
-  if (outfit === 'autumn-casual') {
-    return { outfit, expression: face, bodySrc: BASE + 'outfits/' + outfit + '.webp', faceSrc: null, standalone: true, width: 832, height: 1248 };
+  if (STANDALONE_DIMENSIONS[outfit]) {
+    return { outfit, expression: face, bodySrc: BASE + 'outfits/' + outfit + '.webp', faceSrc: null, standalone: true, ...STANDALONE_DIMENSIONS[outfit] };
   }
   return { outfit, expression: face, bodySrc: BASE + 'outfits/' + outfit + '.webp', faceSrc: BASE + 'faces/' + face + '.webp' };
 }

@@ -109,20 +109,41 @@ test("background illustrations follow the real story's place, season and weather
   assert.equal(selectBackgroundArt(...sceneAt("classroom", "汐見丘高校・二年 B 班")), "classroom-spring");
   assert.equal(selectBackgroundArt(...sceneAt("line", "校門外")), "school-gate-spring");
   assert.equal(selectBackgroundArt(...sceneAt("prologue", "夕映坂")), "yuuei-slope-summer");
+  assert.equal(selectBackgroundArt(...sceneAt("anniversary", "夕映坂")), "yuuei-slope-spring");
+  const [springRoad, springChapter] = sceneAt("anniversary", "夕映坂");
+  assert.equal(selectBackgroundArt({ ...springRoad, weather: "雨" }, springChapter), "");
+  assert.equal(selectBackgroundArt({ ...springRoad, time: "夜" }, springChapter), "");
   assert.equal(selectBackgroundArt(...sceneAt("habit", "朝凪公園・長椅")), "asanagi-park-spring");
   assert.equal(selectBackgroundArt(...sceneAt("birthday", "朝凪公園")), "asanagi-park-winter");
   assert.equal(selectBackgroundArt(...sceneAt("sea", "海灣沙灘")), "sea-summer");
   assert.equal(selectBackgroundArt(...sceneAt("first-date", "暮雨咖啡")), "murame-cafe-sunset");
   assert.equal(selectBackgroundArt(...sceneAt("first-date", "汐見中央站・約定地點")), "");
-  assert.equal(selectBackgroundArt(...sceneAt("movie-date", "暮雨咖啡・靠窗座位")), "");
-  assert.equal(selectBackgroundArt(...sceneAt("ordinary", "暮雨咖啡")), "");
-  assert.equal(selectBackgroundArt(...sceneAt("christmas", "暮雨咖啡")), "");
+  assert.equal(selectBackgroundArt(...sceneAt("movie-date", "汐見中央站・電影院")), "shiomi-cinema-lobby-overcast");
+  assert.equal(selectBackgroundArt(...sceneAt("first-date", "汐見中央站・電影院")), "");
+  assert.equal(selectBackgroundArt(...sceneAt("movie-date", "暮雨咖啡・靠窗座位")), "murame-cafe-overcast");
+  assert.equal(selectBackgroundArt(...sceneAt("ordinary", "暮雨咖啡")), "murame-cafe-overcast");
+  const [cloudyCafe, cloudyChapter] = sceneAt("movie-date", "暮雨咖啡・靠窗座位");
+  assert.equal(selectBackgroundArt({ ...cloudyCafe, weather: "雪" }, cloudyChapter), "");
+  assert.equal(selectBackgroundArt({ ...cloudyCafe, time: "夜" }, cloudyChapter), "");
+  assert.equal(selectBackgroundArt(...sceneAt("christmas", "暮雨咖啡")), "murame-cafe-snow-night");
+  const [snowCafe, snowChapter] = sceneAt("christmas", "暮雨咖啡");
+  assert.equal(selectBackgroundArt({ ...snowCafe, weather: "陰" }, snowChapter), "");
+  assert.equal(selectBackgroundArt({ ...snowCafe, time: "傍晚" }, snowChapter), "");
   assert.equal(selectBackgroundArt(...sceneAt("rain", "夕映坂")), "");
   assert.equal(selectBackgroundArt(...sceneAt("sea", "汐見海濱步道")), "");
   assert.equal(selectBackgroundArt(...sceneAt("sea", "海濱步道")), "");
-  assert.equal(selectBackgroundArt(...sceneAt("festival", "汐見丘高校・文化祭")), "");
-  assert.equal(selectBackgroundArt(...sceneAt("festival", "校園中庭")), "");
-  assert.equal(selectBackgroundArt(...sceneAt("ordinary", "二年 B 班教室")), "");
+  assert.equal(selectBackgroundArt(...sceneAt("festival", "汐見丘高校・文化祭")), "classroom-festival-autumn");
+  const [festivalClassroom, festivalChapter] = sceneAt("festival", "汐見丘高校・文化祭");
+  assert.equal(selectBackgroundArt({ ...festivalClassroom, weather: "雨" }, festivalChapter), "");
+  assert.equal(selectBackgroundArt({ ...festivalClassroom, time: "夜" }, festivalChapter), "");
+  assert.equal(selectBackgroundArt(...sceneAt("festival", "校園中庭")), "school-courtyard-festival-autumn");
+  const [festivalCourtyard, courtyardChapter] = sceneAt("festival", "校園中庭");
+  assert.equal(selectBackgroundArt({ ...festivalCourtyard, weather: "雨" }, courtyardChapter), "");
+  assert.equal(selectBackgroundArt({ ...festivalCourtyard, time: "夜" }, courtyardChapter), "");
+  assert.equal(selectBackgroundArt(...sceneAt("ordinary", "二年 B 班教室")), "classroom-winter-overcast");
+  const [winterClassroom, winterChapter] = sceneAt("ordinary", "二年 B 班教室");
+  assert.equal(selectBackgroundArt({ ...winterClassroom, weather: "晴" }, winterChapter), "");
+  assert.equal(selectBackgroundArt({ ...winterClassroom, time: "夜" }, winterChapter), "");
 });
 
 test("scene backgrounds are local WebP images of the expected output size", async () => {
@@ -130,7 +151,7 @@ test("scene backgrounds are local WebP images of the expected output size", asyn
     .filter((node) => node.type === "scene")
     .map((node) => selectBackgroundArt(node, chapter))
     .filter(Boolean)));
-  assert.equal(ids.size, 7);
+  assert.equal(ids.size, 14);
   // A hallway image is also available for a future matching scene, but none
   // exists in the current story, so it must not be selected arbitrarily.
   ids.add("school-hallway-spring");

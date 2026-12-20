@@ -29,21 +29,43 @@ test('以章節及游標重建服裝，缺合適圖時回退；不需要改存�
     assert.deepEqual(portraitForNode(chapter(id),index),portraitForNode(chapter(id),index));
   }
   for (const id of ['first-date','movie-date']) assert.equal(portraitForNode(chapter(id),2)?.outfit,'autumn-casual');
-  assert.equal(portraitForNode(chapter('march'),2),null);
+  assert.equal(portraitForNode(chapter('march'),2)?.outfit,'spring-casual');
   assert.equal(portraitForNode(chapter('classroom'),-1)?.outfit,'school');
   assert.equal(portraitForNode(chapter('sea'),-1)?.outfit,'beach');
   assert.equal(portraitForNode(chapter('first-date'),-1)?.outfit,'autumn-casual');
+  assert.equal(portraitForNode(chapter('march'),-1)?.outfit,'spring-casual');
   assert.equal(portraitForNode(chapter('classroom'),-2),null);
 });
 
-test('海邊服只在沙灘且脫鞋之前使用，錨點不存在時回退', () => {
+test('海邊服在沙灘脫鞋後切換赤腳，步道及返程恢復穿鞋', () => {
   const sea = chapter('sea');
   const barefoot = sea.nodes.findIndex(node => node.text?.includes('星野把鞋提在手上'));
+  const leave = sea.nodes.findIndex((node, index) => index > barefoot && node.type === 'scene');
+  assert.ok(barefoot > 0 && leave > barefoot);
   assert.equal(portraitForNode(sea,4),null);
   assert.equal(portraitForNode(sea,5)?.outfit,'beach');
   assert.equal(portraitForNode(sea,barefoot-1)?.outfit,'beach');
-  assert.equal(portraitForNode(sea,barefoot),null);
-  assert.equal(portraitForNode(sea,20),null);
+  assert.equal(portraitForNode(sea,barefoot)?.outfit,'beach-barefoot');
+  assert.equal(portraitForNode(sea,leave-1)?.outfit,'beach-barefoot');
+  assert.equal(sea.nodes[leave].location,'海濱步道');
+  assert.equal(portraitForNode(sea,leave)?.outfit,'beach');
+  for (const text of ['你今天陪我走了很久。','因為海邊很吵，想睡也睡不著。','到了再叫我。']) {
+    const index = sea.nodes.findIndex(node => node.text === text);
+    assert.ok(index > leave, text);
+    assert.equal(portraitForNode(sea,index)?.outfit,'beach',text);
+  }
+  const choice = sea.nodes.findIndex((node, index) => index > leave && node.type === 'choice');
+  assert.ok(choice > leave);
+  for (const option of sea.nodes[choice].options) {
+    assert.equal(portraitForNode(sea,choice,option.expression)?.outfit,'beach',option.label);
+  }
+  const memory = sea.nodes.findIndex((node, index) => index > leave && node.type === 'memory');
+  assert.ok(memory > leave);
+  assert.equal(portraitForNode(sea,memory),null);
+  const elsewhere = {...sea,nodes:sea.nodes.map((node, index) => index === leave ? {...node,location:'其他地點'} : node)};
+  assert.equal(portraitForNode(elsewhere,leave),null);
+  const future = {...sea,nodes:[...sea.nodes.slice(0,leave+2),{type:'scene',background:'classroom',location:'教室'},...sea.nodes.slice(leave+2)]};
+  assert.equal(portraitForNode(future,leave+2),null);
   assert.equal(portraitForNode({...sea,nodes:sea.nodes.filter((_,index) => index!==barefoot)},6),null);
 });
 
@@ -92,6 +114,46 @@ test('秋日私服完整立繪使用自己的座標且不套用其他表情', as
   assert.deepEqual(requests,['./assets/portraits/outfits/autumn-casual.webp']);
   assert.equal(await renderPortrait(wrap,chapter('movie-date'),2,{loadImage}),true);
   assert.equal(layer(wrap),first);
+});
+
+test('春日尾聲使用透明單張私服，表情切換不疊舊臉', async () => {
+  const look = portraitForNode(chapter('march'),2,'happy');
+  assert.equal(look.standalone,true);
+  assert.equal(look.faceSrc,null);
+  const bytes = await readFile(new URL('../src/assets/portraits/outfits/spring-casual.webp',import.meta.url));
+  assert.deepEqual(imageDimensions(bytes,'.webp'),{width:832,height:1248});
+  assert.equal(bytes.toString('ascii',12,16),'VP8X');
+  assert.ok((bytes[20] & 0x10)!==0,'spring outfit must have alpha');
+  const wrap = createWrap();
+  const requests = [];
+  const loadImage = async src => { requests.push(src); return true; };
+  assert.equal(await renderPortrait(wrap,chapter('march'),2,{expression:'happy',loadImage}),true);
+  const first = layer(wrap);
+  assert.equal(first.attrs.viewBox,'0 0 832 1248');
+  assert.equal(first.children.length,1);
+  assert.match(first.children[0].attrs.href,/spring-casual\.webp$/);
+  assert.equal(await renderPortrait(wrap,chapter('march'),2,{expression:'shy',loadImage}),true);
+  assert.equal(layer(wrap),first);
+  assert.deepEqual(requests,['./assets/portraits/outfits/spring-casual.webp']);
+});
+
+test('赤腳海邊立繪使用透明單張圖，並不疊加舊表情', async () => {
+  const sea = chapter('sea');
+  const line = sea.nodes.findIndex(node => node.text === '我有幾個想法。不過如果每天都要出門，就太累了。');
+  const look = portraitForNode(sea,line,'soft');
+  assert.equal(look.outfit,'beach-barefoot');
+  assert.equal(look.standalone,true);
+  assert.equal(look.faceSrc,null);
+  const bytes = await readFile(new URL('../src/assets/portraits/outfits/beach-barefoot.webp',import.meta.url));
+  assert.deepEqual(imageDimensions(bytes,'.webp'),{width:832,height:1248});
+  assert.equal(bytes.toString('ascii',12,16),'VP8X');
+  assert.ok((bytes[20] & 0x10)!==0,'barefoot portrait must have alpha');
+  const wrap = createWrap();
+  const requests = [];
+  assert.equal(await renderPortrait(wrap,sea,line,{loadImage:async src => {requests.push(src);return true;}}),true);
+  assert.equal(layer(wrap).children.length,1);
+  assert.match(layer(wrap).children[0].attrs.href,/beach-barefoot\.webp$/);
+  assert.deepEqual(requests,['./assets/portraits/outfits/beach-barefoot.webp']);
 });
 
 test('載入完成後顯示立繪，表情更新不會重建身體', async () => {
@@ -151,7 +213,7 @@ test('較早的非同步載入不能覆寫較晚的場景或 fallback', async ()
   let resolveBody;
   const slowBody = new Promise(resolve => { resolveBody = resolve; });
   const pending = renderPortrait(wrap,chapter('classroom'),1,{loadImage:src=>src.includes('/outfits/')?slowBody:ready()});
-  await renderPortrait(wrap,chapter('march'),1,{loadImage:ready});
+  await renderPortrait(wrap,chapter('sea'),4,{loadImage:ready});
   resolveBody(true);
   assert.equal(await pending,false);
   assert.equal(wrap.fallback.hidden,false);
@@ -175,12 +237,14 @@ test('首頁使用透明角色原圖，載入失敗時只退回一次 SVG', asyn
 });
 
 
-test('章節標題依服裝顯示，缺少合適服裝時立即退回 SVG', async () => {
+test('章節標題依服裝顯示，未覆蓋的場景立即退回 SVG', async () => {
   const wrap = createWrap();
   assert.equal(await renderPortrait(wrap,chapter('classroom'),-1,{loadImage:ready}),true);
   assert.match(layer(wrap).children[0].attrs.href,/school\.webp$/);
   assert.equal(wrap.fallback.hidden,true);
-  assert.equal(await renderPortrait(wrap,chapter('march'),-1,{loadImage:ready}),false);
+  assert.equal(await renderPortrait(wrap,chapter('march'),-1,{loadImage:ready}),true);
+  assert.match(layer(wrap).children[0].attrs.href,/spring-casual\.webp$/);
+  assert.equal(await renderPortrait(wrap,chapter('sea'),4,{loadImage:ready}),false);
   assert.equal(wrap.fallback.hidden,false);
   assert.equal(layer(wrap),undefined);
 });

@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { STORY, MEMORIES } from "../src/story.js";
 import { CG_ASSETS } from "../src/cg-assets.js";
 import { GALLERY_CUES, artworkForMemory, getCGForNode } from "../src/gallery.js";
+import { portraitForNode } from "../src/portrait.js";
 
 const byText = (chapter, text) => chapter.nodes.findIndex((node) => node.text === text || node.prompt === text);
 
@@ -47,7 +48,7 @@ test("real variations have their own files and activate only within their anchor
   assert.deepEqual(artworkForMemory("confession", { confession: [base, { ...variation, src: base.src }] }), [base]);
 });
 
-test("the supplied beach CG exists and ends before the seaside walkway scene", async () => {
+test("the beach CG gives way to the barefoot portrait before leaving the shore", async () => {
   const chapter = STORY.find((item) => item.id === "sea");
   const image = CG_ASSETS.sea[0];
   const start = byText(chapter, image.fromText), end = byText(chapter, image.throughText);
@@ -55,8 +56,15 @@ test("the supplied beach CG exists and ends before the seaside walkway scene", a
   assert.equal(chapter.nodes.slice(0, start).filter((node) => node.type === "scene").at(-1)?.location, "海灣沙灘");
   assert.equal(getCGForNode(chapter, start - 1), null);
   for (let index = start; index <= end; index += 1) assert.equal(getCGForNode(chapter, index)?.variant.id, "shore");
-  assert.equal(chapter.nodes[end + 1].location, "海濱步道");
+  assert.equal(chapter.nodes[end].text, "你暑假有什麼計畫？");
+  assert.equal(chapter.nodes[end + 1].speaker, "主角");
   assert.equal(getCGForNode(chapter, end + 1), null);
+  const nextHoshino = chapter.nodes.findIndex((node, index) => index > end && node.speaker === "星野");
+  assert.ok(nextHoshino > end);
+  assert.equal(getCGForNode(chapter, nextHoshino), null);
+  assert.equal(portraitForNode(chapter, nextHoshino)?.outfit, "beach-barefoot");
+  assert.equal(chapter.nodes.slice(0, nextHoshino).filter((node) => node.type === "scene").at(-1)?.location, "海灣沙灘");
+  assert.equal(artworkForMemory("sea")[0]?.id, "shore");
   const data = await readFile(new URL("../src/" + image.src.slice(2), import.meta.url));
   assert.equal(data.toString("ascii", 0, 4), "RIFF");
   assert.equal(data.toString("ascii", 8, 12), "WEBP");

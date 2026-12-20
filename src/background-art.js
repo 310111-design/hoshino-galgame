@@ -1,14 +1,41 @@
 // Select an illustration only when its place, season, weather and lighting fit.
 // The story's existing background IDs and save format remain unchanged.
 export function selectBackgroundArt(scene, chapter) {
-  if (!scene || !chapter || scene.weather !== "晴") return "";
+  if (!scene || !chapter) return "";
   const location = scene.location || "";
   const season = chapter.season;
   const month = chapter.date?.slice(5, 7);
 
+  if (scene.background === "cafe" && ["暮雨咖啡", "暮雨咖啡・靠窗座位"].includes(location) &&
+      ["秋", "冬"].includes(season) && scene.time === "傍晚" && scene.weather === "陰") {
+    return "murame-cafe-overcast";
+  }
+  if (scene.background === "cafe" && location === "暮雨咖啡" && season === "冬" &&
+      scene.time === "夜" && scene.weather === "雪") {
+    return "murame-cafe-snow-night";
+  }
+  // The other chapter's same cinema location shows a film screening, not the lobby.
+  if (chapter.id === "movie-date" && scene.background === "movie" &&
+      location === "汐見中央站・電影院" && scene.time === "午後" && scene.weather === "陰") {
+    return "shiomi-cinema-lobby-overcast";
+  }
+  if (chapter.id === "ordinary" && scene.background === "winter" && location === "二年 B 班教室" &&
+      season === "冬" && scene.time === "放學後" && scene.weather === "陰") {
+    return "classroom-winter-overcast";
+  }
+  if (scene.weather !== "晴") return "";
+
   if (scene.background === "cafe" && location === "暮雨咖啡" &&
       season === "秋" && scene.time === "傍晚") {
     return "murame-cafe-sunset";
+  }
+  if (chapter.id === "festival" && scene.background === "classroom" &&
+      location === "汐見丘高校・文化祭" && season === "秋" && scene.time === "上午") {
+    return "classroom-festival-autumn";
+  }
+  if (chapter.id === "festival" && scene.background === "park" &&
+      location === "校園中庭" && season === "秋" && scene.time === "午後") {
+    return "school-courtyard-festival-autumn";
   }
   if (scene.background === "classroom" && season === "春" &&
       (location.includes("班") || location.includes("教室"))) {
@@ -17,6 +44,10 @@ export function selectBackgroundArt(scene, chapter) {
   if (scene.background === "road" && season === "春" && month === "04" &&
       ["校門・夕映坂", "校門外"].includes(location)) {
     return "school-gate-spring";
+  }
+  if (scene.background === "road" && season === "春" && month === "04" &&
+      location === "夕映坂" && ["黃昏", "日落"].includes(scene.time)) {
+    return "yuuei-slope-spring";
   }
   if (scene.background === "road" && season === "夏" && location === "夕映坂" &&
       ["黃昏", "日落"].includes(scene.time)) {
@@ -35,7 +66,10 @@ export function selectBackgroundArt(scene, chapter) {
 
 const BACKGROUNDS = new Set([
   "classroom-spring", "school-gate-spring", "yuuei-slope-summer", "sea-summer",
-  "school-hallway-spring", "asanagi-park-spring", "asanagi-park-winter", "murame-cafe-sunset"
+  "school-hallway-spring", "asanagi-park-spring", "asanagi-park-winter", "murame-cafe-sunset",
+  "yuuei-slope-spring", "murame-cafe-overcast", "murame-cafe-snow-night",
+  "shiomi-cinema-lobby-overcast", "classroom-festival-autumn", "school-courtyard-festival-autumn",
+  "classroom-winter-overcast"
 ]);
 const stageStates = new WeakMap();
 const imageCache = new Map();

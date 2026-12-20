@@ -112,3 +112,13 @@ test("the stopped canvas is hidden so it cannot overlap the CSS fallback", async
   assert.match(css, /\.scene-particle-canvas\s*\{[^}]*display:\s*none/s);
   assert.match(css, /\.scene-effect\[data-pixi-active="true"\]\s+\.scene-particle-canvas\s*\{[^}]*display:\s*block/s);
 });
+
+test("winter classroom artwork keeps snow outside instead of over the interior", async () => {
+  const f = fixture(async () => { throw new Error("should not load Pixi"); });
+  f.classes.add("is-snow");
+  f.stage.dataset.sceneArt = "classroom-winter-overcast";
+  assert.equal(sceneParticleKind(f.effect, f.stage), "");
+  const css = await readFile(new URL("../src/background-art.css", import.meta.url), "utf8");
+  assert.match(css, /classroom-winter-overcast[^}]*\.scene-effect\.is-snow\s*\{[^}]*display:\s*none/s);
+  f.controller.destroy();
+});

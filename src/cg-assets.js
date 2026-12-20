@@ -16,7 +16,7 @@ export const CG_ASSETS = {
     src: "./assets/cg/sea-shore.webp",
     alt: "星野穿著白洋裝，在海灣沙灘提著涼鞋沿潮線行走",
     fromText: "海浪一層一層退回去。星野把鞋提在手上，沿著潮線慢慢走。",
-    throughText: "那我先把這句話記下來。"
+    throughText: "你暑假有什麼計畫？"
   }],
   birthday: [{
     id: "sunny-memory-book",

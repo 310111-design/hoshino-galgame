@@ -248,6 +248,12 @@ function currentBackground() {
   return document.body.dataset.background || "classroom";
 }
 
+function portraitHiddenByScene(background, chapterData) {
+  // The first date takes place during the screening; movie-date opens in the
+  // cinema entrance, where the two characters are talking face to face.
+  return background === "movie" && chapterData?.id !== "movie-date";
+}
+
 function playTone(frequency, duration, volume, wave = "sine", delay = 0, music = false) {
   if (!audioContext || audioContext.state !== "running") return;
   const start = audioContext.currentTime + delay;
@@ -352,7 +358,7 @@ function setScene(sceneNode) {
   $("story-weather").textContent = sceneNode.weather || "";
   const effect = $("scene-effect");
   effect.className = "scene-effect" + (sceneNode.effect ? " is-" + sceneNode.effect : "");
-  $("portrait-wrap").hidden = ["movie"].includes(sceneNode.background);
+  $("portrait-wrap").hidden = portraitHiddenByScene(sceneNode.background, chapterData);
 }
 
 function normalizeRun() {
@@ -409,7 +415,7 @@ function renderChapterTitle(chapterData) {
   content.append(heading);
   $("read-progress").textContent = (activeRun.chapterIndex + 1) + " / " + STORY.length;
   $("live-region").textContent = chapterData.title + "，點擊開始。";
-  $("portrait-wrap").hidden = currentBackground() === "movie";
+  $("portrait-wrap").hidden = portraitHiddenByScene(currentBackground(), chapterData);
 }
 
 function renderGame() {
@@ -445,7 +451,7 @@ function renderGame() {
   $("chapter-name").textContent = chapterData.title;
   $("read-progress").textContent = String(Math.min(activeRun.nodeIndex + 1, chapterData.nodes.length)) +
     " / " + chapterData.nodes.length;
-  $("portrait-wrap").hidden = currentBackground() === "movie" || node.speaker === "旁白" || node.speaker === "主角・內心" ||
+  $("portrait-wrap").hidden = portraitHiddenByScene(currentBackground(), chapterData) || node.speaker === "旁白" || node.speaker === "主角・內心" ||
     (node.type === "line" && node.speaker === "主角" && !activeRun.injected);
   $("hoshino-portrait").dataset.expression = node.expression || "soft";
   renderPortrait($("portrait-wrap"), chapterData, activeRun.nodeIndex, { expression: node.expression });

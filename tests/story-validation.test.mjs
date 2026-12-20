@@ -42,3 +42,12 @@ test("march homecoming memory follows a road scene before its closing line", () 
   assert.ok(roadIndex >= 0 && roadIndex < closingIndex);
   assert.equal(memory.background, "road");
 });
+
+test("autumn culture festival scenes do not use spring petals; spring scenes retain them", () => {
+  const festival = STORY.find((chapter) => chapter.id === "festival");
+  const festivalScenes = festival.nodes.filter((node) => node.type === "scene");
+  assert.deepEqual(festivalScenes.map((node) => node.location), ["汐見丘高校・文化祭", "校園中庭"]);
+  assert.ok(festivalScenes.every((node) => node.effect === ""));
+  const spring = STORY.find((chapter) => chapter.id === "classroom");
+  assert.equal(spring.nodes.find((node) => node.type === "scene").effect, "petals");
+});

@@ -21,11 +21,23 @@
 .stage[data-scene-art="classroom-spring"] .stage-sky {
   background-image: url("./assets/backgrounds/classroom-spring.webp"), linear-gradient(#f5d8c4, #61726e);
 }
+.stage[data-scene-art="classroom-festival-autumn"] .stage-sky {
+  background-image: url("./assets/backgrounds/classroom-festival-autumn.webp"), linear-gradient(#e5d4b8, #82735f);
+}
+.stage[data-scene-art="classroom-winter-overcast"] .stage-sky {
+  background-image: url("./assets/backgrounds/classroom-winter-overcast.webp"), linear-gradient(#cbd2d7, #6c747a);
+}
+.stage[data-scene-art="school-courtyard-festival-autumn"] .stage-sky {
+  background-image: url("./assets/backgrounds/school-courtyard-festival-autumn.webp"), linear-gradient(#e5d4b8, #82735f);
+}
 .stage[data-scene-art="school-gate-spring"] .stage-sky {
   background-image: url("./assets/backgrounds/school-gate-spring.webp"), linear-gradient(#f5d8c4, #61726e);
 }
 .stage[data-scene-art="yuuei-slope-summer"] .stage-sky {
   background-image: url("./assets/backgrounds/yuuei-slope-summer.webp"), linear-gradient(#f5d8c4, #61726e);
+}
+.stage[data-scene-art="yuuei-slope-spring"] .stage-sky {
+  background-image: url("./assets/backgrounds/yuuei-slope-spring.webp"), linear-gradient(#f5d8c4, #61726e);
 }
 .stage[data-scene-art="sea-summer"] .stage-sky {
   background-image: url("./assets/backgrounds/sea-summer.webp"), linear-gradient(#99d2e3, #367f91);
@@ -42,6 +54,15 @@
 .stage[data-scene-art="murame-cafe-sunset"] .stage-sky {
   background-image: url("./assets/backgrounds/murame-cafe-sunset.webp"), linear-gradient(#edd6b8, #705847);
 }
+.stage[data-scene-art="murame-cafe-overcast"] .stage-sky {
+  background-image: url("./assets/backgrounds/murame-cafe-overcast.webp"), linear-gradient(#cbd1d4, #705847);
+}
+.stage[data-scene-art="murame-cafe-snow-night"] .stage-sky {
+  background-image: url("./assets/backgrounds/murame-cafe-snow-night.webp"), linear-gradient(#555f70, #705847);
+}
+.stage[data-scene-art="shiomi-cinema-lobby-overcast"] .stage-sky {
+  background-image: url("./assets/backgrounds/shiomi-cinema-lobby-overcast.webp"), linear-gradient(#c7bca6, #5e554c);
+}
 .stage[data-scene-art]:not([data-scene-art=""])::before,
 .stage[data-scene-art]:not([data-scene-art=""])::after,
 .stage[data-scene-art]:not([data-scene-art=""]) .stage-scenery {
@@ -49,3 +70,5 @@
 }
 /* The birthday scene is in January; don't overlay spring petals on its winter art. */
 .stage[data-scene-art="asanagi-park-winter"] .scene-effect.is-petals { display: none; }
+/* Snow remains outside the classroom; don't animate it over the interior. */
+.stage[data-scene-art="classroom-winter-overcast"] .scene-effect.is-snow { display: none; }
