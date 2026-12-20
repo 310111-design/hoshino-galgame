@@ -15,6 +15,7 @@
 | EXP-0009 | art_live2d | 既有角色參考圖鎖定 Gemini 生成辨識度 | active | 2026-12-20 | `experience/art_live2d/EXP-0009-gemini-character-reference.json` |
 | EXP-0010 | research | 生成內容不主張所有權不等於取得參考圖權利 | active | 2026-12-20 | `experience/research_snapshots/EXP-0010-gemini-output-and-reference-rights.json` |
 | EXP-0011 | art_live2d | Gemini 圖片可見不代表已匯出到專案 | active | 2026-12-20 | `experience/art_live2d/EXP-0011-gemini-image-export-handoff.json` |
+| EXP-0012 | story_consistency | 劇本鎖定日期後同步世界觀大綱 | active | 2026-12-20 | `experience/story_consistency/EXP-0012-story-timeline-doc-sync.json` |
 
 ## 修改前快速檢索
 

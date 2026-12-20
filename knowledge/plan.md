@@ -3,7 +3,7 @@
 企劃版本：1.0  
 知識庫版本：1.1  
 更新日期：2026-12-20  
-更新狀態：正式站最新 Pages 工作流程 run #12 成功；本輪固定星野角色參考流程、重查 Google 條款並記錄 Gemini 匯出限制，素材發布權仍待確認。
+更新狀態：最新成功部署為 run #12；run #13 的驗證、建置及 artifact 上傳成功，但 Pages Publish 回報「Deployment failed, try again later」。正式站仍為 run #12 的可用版本，下一筆 main 推送會重試部署。
 
 ## 最近發布
 
@@ -11,7 +11,7 @@
 - GitHub Pages：[正式遊玩網址](https://310111-design.github.io/hoshino-galgame/)
 - 最新已部署提交：`2e2991415e8504d6aafbe5fbfe5d7ad8f639806a`（`main`）；[GitHub Actions run #12 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50582538022)。最近的遊戲程式變更 `1a23274`（線性存檔防護及三月回家路場景）已包含在此部署版本中。
 - 正式站冒煙：首頁、新遊戲、對話推進、手動存檔、重新整理後顯示「繼續遊戲」並恢復進度均已在桌面瀏覽器確認。
-- 本輪工作樹驗證：`npm test` 16/16、劇本 15 章/374 節點、經驗庫 11 卡、素材 manifest 4 項皆如預期待匯出、語音 manifest 15 項待授權審查、Pages build 8 個必要檔案。Actions run #12 在 `2e29914` 上成功部署；2026-12-20 04:49 UTC 正式首頁 HTTP 200（`Last-Modified` 04:47:55 UTC）。
+- 本輪工作樹驗證：`npm test` 16/16、劇本 15 章/374 節點、經驗庫 12 卡、素材 manifest 4 項皆如預期待匯出、語音 manifest 15 項待授權審查、Pages build 8 個必要檔案。Actions run #12 在 `2e29914` 上成功部署；2026-12-20 04:49 UTC 正式首頁 HTTP 200（`Last-Modified` 04:47:55 UTC）。
 - 手機 390x844 直向與 844x390 橫向視窗的本機版型已驗收；iPhone Safari、Android Chrome、iPad 真機仍待設備實測。
 
 ## 核心目標
@@ -44,6 +44,7 @@
 - [x] 手機直向/橫向基本遊玩、存檔後重新整理續讀和設定頁已在隔離測試 origin 驗證；修正自動播放秒數錯顯示為百分比的問題。
 - [x] Pages 公開站橫向首頁版型修正已本機視窗驗收；844x390 五顆選單按鈕全部在首屏可見、無頁面溢出。
 - [x] 確認 main 的 GitHub Actions run #12 對提交 `2e29914` 完整成功，正式 Pages 首頁於部署後回應 HTTP 200。
+- [x] 查明 run #13 的唯一失敗步驟是 Pages Publish；story/experience 校驗、build 和 artifact 上傳均成功，GitHub 註記為暫時部署失敗訊息；正式站仍 HTTP 200。
 - [x] 本輪執行 `npm test`（16/16）、`validate:story`（374 節點）、`validate:experience`（11 卡）、`assets:check`、`audio:check` 及 `build`；全部成功。
 
 ## 下一階段路線圖
@@ -63,6 +64,8 @@
 - [ ] 逐章人工重玩全年主線，記錄台詞、日期、地點、服裝和情緒連續性修正。
 - [ ] 測試存檔/讀檔/快存快讀、自動存檔、重新載入、章節重玩隔離及回憶解鎖。
 - [x] 逐章核對全部 scene 節點與相鄰台詞的位置/時段/天候；修正三月收尾的背景不一致，其他章節轉場吻合。
+- [x] 抽核 15 章日期、季節及 scene location 序列；將已鎖定日期錨點同步到 `knowledge/story.md`，真實校曆仍待查。
+- [x] 驗證本輪劇本索引文件同步：`npm test` 16/16、`validate:story` 374 節點、`validate:experience` 12 卡；全部通過。
 - [x] 抽出主線游標/存檔狀態操作並新增單元測試：章節重玩不寫主線游標、重玩中禁止手動存檔、讀檔還原游標時使用複本。
 - [x] 強化劇本校驗：選項只能使用文案/表情欄位，分支目標與好感度欄位會讓驗證失敗；現有 22 個選項均符合線性方向。
 - [x] 修正三月收尾「沿路回家」仍顯示公園的場景不一致，並以回歸測試鎖定路段背景與回憶圖一致。

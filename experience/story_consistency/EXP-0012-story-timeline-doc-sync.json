@@ -1,0 +1,17 @@
+{
+  "id": "EXP-0012",
+  "domain": "story_consistency",
+  "title": "劇本鎖定日期後同步世界觀大綱",
+  "date_verified": "2026-12-20",
+  "status": "active",
+  "context": "完整主線已在 `src/story.js` 鎖定 2027–2028 的章節日期，但作為世界觀參照的 `knowledge/story.md` 仍保留早期的待定日期敘述。",
+  "symptom_or_risk": "後續寫章節或規劃素材時，可能依過期大綱再次把已鎖定年份、生日或季節視為未決，造成知識庫互相矛盾。",
+  "root_cause": "正式劇本日期完成後未把同一組日期錨點回流至較早建立的世界觀文件。",
+  "solution_and_guardrail": "每次完成日期校驗後同步記錄序幕日期、主線起迄日、生日及各季章節日期錨點；將仍需查證的真實校曆/星期明確分開，不因同步文件而改動劇本日期。",
+  "verification": "抽核 `src/story.js` 的 15 個章節 metadata 與全部 scene location 序列：序幕 2027-07-02；順時主線 2027-04-08 至 2028-04-07；生日 2028-01-23。更新 `knowledge/story.md` 日期表後執行 `npm run validate:story` 與 `npm run validate:experience`。",
+  "reusable_scope": [
+    "劇本完成後同步早期世界觀、企劃摘要與章節路線圖",
+    "遊戲內日期/生日/季節素材排程的來源一致性",
+    "區分已鎖定虛構日期與尚待人工查核的真實校曆"
+  ]
+}

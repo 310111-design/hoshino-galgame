@@ -11,6 +11,7 @@
     "engine_ui/EXP-0008-pages-live-smoke-verification.json",
     "art_live2d/EXP-0009-gemini-character-reference.json",
     "research_snapshots/EXP-0010-gemini-output-and-reference-rights.json",
-    "art_live2d/EXP-0011-gemini-image-export-handoff.json"
+    "art_live2d/EXP-0011-gemini-image-export-handoff.json",
+    "story_consistency/EXP-0012-story-timeline-doc-sync.json"
   ]
 }
