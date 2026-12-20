@@ -3,15 +3,15 @@
 企劃版本：1.0  
 知識庫版本：1.1  
 更新日期：2026-12-20  
-更新狀態：run #14 已成功部署提交 `0e7f1d4a48f1e759268cb4e26dd6757d53d79d76`；正式站回應 HTTP 200。run #13 的暫時 Publish 失敗已由 run #14 重試解除。
+更新狀態：run #15 已成功部署提交 `582f67cacbd342ed58687edda68c1612c39d589e`；正式站回應 HTTP 200。run #13 的暫時 Publish 失敗已由 run #14 重試解除。
 
 ## 最近發布
 
 - Repository：[310111-design/hoshino-galgame](https://github.com/310111-design/hoshino-galgame)
 - GitHub Pages：[正式遊玩網址](https://310111-design.github.io/hoshino-galgame/)
-- 最新已部署提交：`0e7f1d4a48f1e759268cb4e26dd6757d53d79d76`（`main`）；[GitHub Actions run #14 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50583480458)。
+- 最新已部署提交：`582f67cacbd342ed58687edda68c1612c39d589e`（`main`）；[GitHub Actions run #15 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50585682698)。
 - 正式站冒煙：首頁、新遊戲、對話推進、手動存檔、重新整理後顯示「繼續遊戲」並恢復進度均已在桌面瀏覽器確認。
-- 本輪工作樹驗證：`npm test` 16/16、劇本 15 章/374 節點、經驗庫 13 卡、素材 0 ready/4 `external_pending`、語音 15 項待授權審查、Pages build 8 個必要檔案、`git diff --check` 通過。run #14 對 `0e7f1d4` 部署成功；2026-12-20 04:59 UTC 正式首頁 HTTP 200（`Last-Modified` 04:59:08 UTC）。
+- 本輪工作樹驗證：`npm test` 16/16、劇本 15 章/374 節點、經驗庫 13 卡、素材 0 ready/4 `external_pending`、語音 15 項待授權審查、Pages build 8 個必要檔案、`git diff --check` 通過。run #15 對 `582f67c` 部署成功；2026-12-20 05:24 UTC 正式首頁 HTTP 200（`Last-Modified` 05:23:54 UTC）。
 - 手機 390x844 直向與 844x390 橫向視窗的本機版型已驗收；iPhone Safari、Android Chrome、iPad 真機仍待設備實測。
 
 ## 核心目標
