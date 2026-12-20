@@ -1,21 +1,22 @@
 # 小鳥遊星野篇｜Web Galgame
 
-狀態：全年主線及可遊玩的原生網頁遊戲已實作；GitHub Actions/Pages 工作流程已建，待推送 `main` 並完成公開站驗收。遊戲 runtime 不需要下載或安裝。
+狀態：全年主線及網頁遊戲已發布；本版依使用者要求接入現有美術，部署結果以 GitHub Actions 紀錄為準，裝置驗收仍需進行。遊戲不需要下載或安裝。
 
 ## 遊玩
 
 - GitHub Repository：[310111-design/hoshino-galgame](https://github.com/310111-design/hoshino-galgame)
-- GitHub Pages 正式網址：[部署後直接遊玩](https://310111-design.github.io/hoshino-galgame/)
+- GitHub Pages 正式網址：[線上遊玩](https://310111-design.github.io/hoshino-galgame/)
 - 開啟網址後選「開始遊戲」，輸入姓名即可；點擊/觸控閱讀區或按 Enter 推進。可使用自動、跳過、歷史、存檔和暫停選單。
 
-正式網址須等 main 分支 workflow 首次部署成功後開放。Windows/macOS 桌面瀏覽器、iPhone Safari、Android Chrome 與平板使用同一套內容，CSS 會依螢幕寬高重新排版。
+正式網址提供已部署版本；本版美術的部署結果以 GitHub Actions 紀錄為準。Windows/macOS 桌面瀏覽器、iPhone Safari、Android Chrome 與平板使用同一套內容，CSS 會依螢幕寬高重新排版。
 
 ## 已實作功能
 
-- 15 章、373 節點：含夏初熟悉序幕、春季初識到翌年春季、四季、告白、交往日常、1 月 23 日生日和幸福收尾。
+- 15 章、374 節點：含夏初熟悉序幕、春季初識到翌年春季、四季、告白、交往日常、1 月 23 日生日和幸福收尾。
 - 無分歧互動選項、LINE 訊息、逐字顯示、鍵鼠/觸控推進、自動播放、已讀跳過、對話歷史。
 - 五個手動存檔欄、自動存檔、快速存讀、章節重玩、回憶解鎖及設定（含小/標準/大對話字級）。
-- 本機 SVG 角色圖、CSS 場景、Web Audio 合成提示音；可選用裝置的繁體中文語音朗讀。
+- 本版已有六種場景背景、五套立繪服裝與 18 個表情圖層；未對應的場景或服裝保留 SVG/CSS 備援。Web Audio 提供合成提示音，可選用裝置的繁體中文語音朗讀。
+- 回憶鑑賞支援季節篩選、台詞及現有插畫；海邊 CG 用於相符正文及鑑賞，生日 CG 因天候、時段和眼色不同僅供鑑賞。
 - GitHub Actions 會跑故事/經驗/素材/語音校驗，重建靜態檔後部署至 Pages。
 
 ## 本機預覽與驗證
@@ -41,9 +42,11 @@ npm run build
 
 ## 存檔與外部待補
 
-進度和設定儲存在目前瀏覽器的 `localStorage`，不會跨裝置/瀏覽器同步；清除網站資料會移除本機存檔。正式立繪、CG、Live2D 模型、錄製 BGM/SE 和授權角色配音尚未提供。SVG/CSS 及瀏覽器系統語音是明確標記的 fallback，不代表正式美術或配音完成。
+進度和設定儲存在目前瀏覽器的 `localStorage`，不會跨裝置/瀏覽器同步；清除網站資料會移除本機存檔。接入的生成素材尚待完整美術與權利確認；其餘場景、服裝和回憶插畫仍缺，Live2D、錄製 BGM/SE 與角色配音尚未提供。
 
-PixAI/Gemini 工單在 `prompts/`；收件圖放到 `inbox_art/`，由 `npm run assets:import` 檢查。語音盲測文案及來源 manifest 分別在 `prompts/vo_blind_test.json` 和 `assets/vo_manifest.json`。外部素材需自行確認生成模型、參考來源和授權；通過尺寸檢查不等於權利或美術驗收。
+背景原生 1344×756，等比例放大至 1600×900；兩張 CG 保留原生 1344×756。立繪由 1024×1024 正背面原圖擷取單人後放大，表情由同尺寸九宮格裁切；放大不會增加原生細節。生日圖為雙金眼與雪夜，與金藍眼設定和正文晴朗午後不同。來源及處理詳見 [背景](docs/background-art.md)、[立繪](docs/portrait-provenance.md) 和 [CG](docs/cg-assets.md)。
+
+PixAI/Gemini 工單在 `prompts/`；已接入素材記錄於 `assets/runtime_manifest.json`，原收件工單仍由 `npm run assets:import` 檢查。語音盲測文案及來源 manifest 分別在 `prompts/vo_blind_test.json` 和 `assets/vo_manifest.json`。生成模型、參考來源和權利仍待確認；通過尺寸檢查不等於權利或美術驗收。
 
 ## 專案文件
 

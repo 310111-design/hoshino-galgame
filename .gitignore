@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 site/
+
+# Unpublished input files are local only.
+inbox_art/from_*/*
+!inbox_art/from_*/.gitkeep

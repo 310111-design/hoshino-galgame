@@ -49,7 +49,9 @@ export function getCGForNode(chapter, nodeIndex, assets = CG_ASSETS) {
   const start = anchorIndex(chapter, cue.start);
   const end = anchorIndex(chapter, cue.end);
   if (start < 0 || end < start || nodeIndex < start || nodeIndex > end) return null;
-  const variants = artworkForMemory(cue.id, assets);
+  // Images with conflicting weather or other scene details remain available in
+  // the gallery without changing the story's depicted events.
+  const variants = artworkForMemory(cue.id, assets).filter((item) => item.galleryOnly !== true);
   const timed = variants.find((item) => {
     if (!item.fromText && !item.throughText) return false;
     const from = item.fromText ? anchorIndex(chapter, item.fromText) : start;

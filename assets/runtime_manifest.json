@@ -1,0 +1,831 @@
+{
+  "version": 1,
+  "description": "本清單記錄依使用者要求隨網站提供的實際生成圖片；獨立於 assets/import_manifest.json 的待收件工單。素材權利及品質狀態未標 verified。",
+  "assets": [
+    {
+      "id": "background-asanagi-park-spring",
+      "type": "background",
+      "path": "src/assets/backgrounds/asanagi-park-spring.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "既有 Gemini 生成的無人物場景；來源摘要見 docs/background-art.md",
+        "file": "bg-park.webp",
+        "sha256": "591c1261351f140dc08ec6cfd8182a529c55fe69c8e040a3ce58349f80bd7a5f",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "73be29f8627e598c87be8a0f4fcf644f1fba47cb338a7c8b6fd2601e878b504c",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-asanagi-park-winter",
+      "type": "background",
+      "path": "src/assets/backgrounds/asanagi-park-winter.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "既有 Gemini 生成的無人物場景；來源摘要見 docs/background-art.md",
+        "file": "bg-snowpark.webp",
+        "sha256": "ca550837055e87e48e99cc2e370acc7f3747473563be6a78ea53fa71ee4b3103",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "67b5113b848cf9b258b32039d817b35fdbf04abd6594ff88aed34734f91d0030",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-classroom-spring",
+      "type": "background",
+      "path": "src/assets/backgrounds/classroom-spring.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "既有 Gemini 生成的無人物場景；來源摘要見 docs/background-art.md",
+        "file": "classroom.webp",
+        "sha256": "7241df132b2e9b63524f5a8f36408681aa29e7dfb7ca84b650df5f1bd26510d2",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "b8eb150d12be17b220ec8ab303c53716ad09a9cced6ce471b64aef8190215529",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-school-gate-spring",
+      "type": "background",
+      "path": "src/assets/backgrounds/school-gate-spring.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "既有 Gemini 生成的無人物場景；來源摘要見 docs/background-art.md",
+        "file": "bg-gate.webp",
+        "sha256": "d7c1e19ce256c6e7ab005738f859c4c7c9fd8c809ff6d50bc7eb6a7a502dd4d0",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "e59b0b332053c7a50e60c99b9205ebea304076d953245c609431b6f242ab89cf",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-school-hallway-spring",
+      "type": "background",
+      "path": "src/assets/backgrounds/school-hallway-spring.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "既有 Gemini 生成的無人物場景；來源摘要見 docs/background-art.md",
+        "file": "bg-spring-hallway-3132b432.webp",
+        "sha256": "fcd025ab483cca4299c361d80abad7bde28fd502cbd228ab433422ea7c6e0ba8",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "packaged_unmapped",
+      "output_sha256": "060fa9555dcb9dc1275c7cefa67b41bf318fa9a727e1193919b3bfdf184e1955",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-sea-summer",
+      "type": "background",
+      "path": "src/assets/backgrounds/sea-summer.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "既有 Gemini 生成的無人物場景；來源摘要見 docs/background-art.md",
+        "file": "bg-summer-beach-a45171a3.webp",
+        "sha256": "0b068ae6f1a90f6f557b010c297eb6d777b8f06368a5b47494657f715c69254c",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "4cea1915e91e59514c614d6030aaab88c9fe9c637308fcbeb2b6be9d9519498c",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-yuuei-slope-summer",
+      "type": "background",
+      "path": "src/assets/backgrounds/yuuei-slope-summer.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "既有 Gemini 生成的無人物場景；來源摘要見 docs/background-art.md",
+        "file": "slope.webp",
+        "sha256": "a11b66aa61f4bdbe3f1953fa29f9a6a83d130d0622d24427cb396d36ff4acc24",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "e1ea65373143845801e39c2e5412c9af4a122e6c1fa8a26767fd8d740e92ac92",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "cg-birthday-memory-book",
+      "type": "cg",
+      "path": "src/assets/cg/birthday-memory-book.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "原作角色圖作身份參考；詳細差異見 docs/cg-assets.md",
+        "file": "4cd3ffcd-bb58-4bd8-8236-3c9dccb81f20.webp",
+        "sha256": "57c2b03d15a56ad0692c22f45e22bbd3831c1d1b227acc91ca60aea104cc0e11",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "原始 WebP 直接複製，未裁切或放大",
+      "usage": "gallery_only",
+      "output_sha256": "57c2b03d15a56ad0692c22f45e22bbd3831c1d1b227acc91ca60aea104cc0e11",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "cg-sea-shore",
+      "type": "cg",
+      "path": "src/assets/cg/sea-shore.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "原作角色圖作身份參考；詳細差異見 docs/cg-assets.md",
+        "file": "1c309654-f5b7-40e0-81e9-260417919678.webp",
+        "sha256": "5f5b07dc7fab22dd68169be73d71553ef3dd4c6a8150757c68a3b7333e193909",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "原始 WebP 直接複製，未裁切或放大",
+      "usage": "story_and_gallery",
+      "output_sha256": "5f5b07dc7fab22dd68169be73d71553ef3dd4c6a8150757c68a3b7333e193909",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-angry",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/angry.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces1.webp",
+        "sha256": "b59fef4264abd3e388ab6f3c5f62117cf34ec3f0d0371839dc72223944521228",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "9e04a941a6000f33de50ca6c495a1eb2c28844eeddeb92fe04f15c0b1a3a1b1e",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-blink",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/blink.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces2.webp",
+        "sha256": "2d5b48f474be314918f2dd9143bda85eafaf253041aeb443e54fc07dfbd346e2",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "70f7643f07195343acd693160857b89334401db8de462c9a58f1621acf55d71a",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-bliss",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/bliss.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces2.webp",
+        "sha256": "2d5b48f474be314918f2dd9143bda85eafaf253041aeb443e54fc07dfbd346e2",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "b551cfb4b5fca69ae25e6ae79964fbd8e9453817be2feb5748eb439df8b1a151",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-confused",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/confused.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces1.webp",
+        "sha256": "b59fef4264abd3e388ab6f3c5f62117cf34ec3f0d0371839dc72223944521228",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "9df57890c0f27b4b4cfba17e98b3b5e9cf141e622f6bc1ee008f11038c37f380",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-happy",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/happy.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces1.webp",
+        "sha256": "b59fef4264abd3e388ab6f3c5f62117cf34ec3f0d0371839dc72223944521228",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "87e27e09d6dac050cae17c939b92e65e0ff8605435053dd76394726e00010529",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-jealous",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/jealous.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces2.webp",
+        "sha256": "2d5b48f474be314918f2dd9143bda85eafaf253041aeb443e54fc07dfbd346e2",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "f2df0fdb6389c3aa0e75897ba9a923fcc9d8b09dc860997ba13886c909461d7e",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-moved",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/moved.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces2.webp",
+        "sha256": "2d5b48f474be314918f2dd9143bda85eafaf253041aeb443e54fc07dfbd346e2",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "94b6ba4c00aa4bffd2994755103b3b676a02134ceccb3204c617287701f855a4",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-neutral",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/neutral.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces1.webp",
+        "sha256": "b59fef4264abd3e388ab6f3c5f62117cf34ec3f0d0371839dc72223944521228",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "ad8c3aaf5b648e685add00eeacda73eb61327f1e008bf043dc54c0d626813355",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-plead",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/plead.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces2.webp",
+        "sha256": "2d5b48f474be314918f2dd9143bda85eafaf253041aeb443e54fc07dfbd346e2",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "95a88b6da66dc16b9e78aa3cbb19f002ee8a377b4a79fefcaafead3ec026d10d",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-serious",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/serious.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces2.webp",
+        "sha256": "2d5b48f474be314918f2dd9143bda85eafaf253041aeb443e54fc07dfbd346e2",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "e612d24ac369b1f354a5a92a160aeab97f189e2fae634fe71fee538e545cdb0a",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-shy",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/shy.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces1.webp",
+        "sha256": "b59fef4264abd3e388ab6f3c5f62117cf34ec3f0d0371839dc72223944521228",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "f1e17ada48cdbd6d0e2b83fc6e496051907d917535310a68c7be12f557b872af",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-sleepy",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/sleepy.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces1.webp",
+        "sha256": "b59fef4264abd3e388ab6f3c5f62117cf34ec3f0d0371839dc72223944521228",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "dc41e5e6cd7efda2af69eb398d14a0873b86afc9b10834f38080eec8e4df540f",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-smile",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/smile.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces1.webp",
+        "sha256": "b59fef4264abd3e388ab6f3c5f62117cf34ec3f0d0371839dc72223944521228",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "ef3a9fcc812db57b7364bf781873d184322bfe2f68eb3bd5f2a9bfff9c854865",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-surprised",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/surprised.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces1.webp",
+        "sha256": "b59fef4264abd3e388ab6f3c5f62117cf34ec3f0d0371839dc72223944521228",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "d66ca34e381e59354decc216a8b6bcd7afb4428639229154032acbcdbac3c602",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-tease",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/tease.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces2.webp",
+        "sha256": "2d5b48f474be314918f2dd9143bda85eafaf253041aeb443e54fc07dfbd346e2",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "315e843d2f0c6ca746e02a312a34429ff2612e0f5e5e78ba0a9e4400be6fa166",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-wink",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/wink.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces2.webp",
+        "sha256": "2d5b48f474be314918f2dd9143bda85eafaf253041aeb443e54fc07dfbd346e2",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "0cb7d2b8475497159d7c8ddf547f99bc5586a0fcd9b49788f37eb6bd66aca40e",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-worried",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/worried.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces1.webp",
+        "sha256": "b59fef4264abd3e388ab6f3c5f62117cf34ec3f0d0371839dc72223944521228",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "775f024dade3cab4d3f0bf944e03f2d0f789dc9f7dd9bfacb251b630410db6ee",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "expression-wry",
+      "type": "expression",
+      "path": "src/assets/portraits/faces/wry.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "九宮格表情原圖；裁切單格並羽化對位，見 docs/portrait-provenance.md",
+        "file": "faces2.webp",
+        "sha256": "2d5b48f474be314918f2dd9143bda85eafaf253041aeb443e54fc07dfbd346e2",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 256,
+        "height": 250
+      },
+      "processing": "從九宮格裁切、遮罩、仿射校準與羽化",
+      "usage": "portrait_expression",
+      "output_sha256": "e3a64e1a9e4fc51daa69b65ca8cd70d7012f98c91b2bbf1bba45c9b40bc71ec5",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "portrait-beach",
+      "type": "portrait",
+      "path": "src/assets/portraits/outfits/beach.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "雙視圖綠幕服裝設定，附原作角色身份參考；見 docs/portrait-provenance.md",
+        "file": "look-beach-9bf09bf0.webp",
+        "sha256": "04bb5c9a6397365a4c0dd837409b67578282e80720bee6d53ee79f6c05f3ca25",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 1024,
+        "height": 2020
+      },
+      "processing": "取正面、去綠幕並仿射對位；輸出為插值放大的透明畫布",
+      "usage": "story_portrait",
+      "output_sha256": "ff19ec7583b18321f6e067af70188308fd1929cec54b2c0de662308c5b807737",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "portrait-hero",
+      "type": "portrait",
+      "path": "src/assets/portraits/hero.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "舊工作目錄生成的綠底單人星野原畫；原作角色圖作身份參考，見 docs/portrait-provenance.md",
+        "file": "hero.webp",
+        "sha256": "68bd0484f3e3ff72cc71feb56aeb8625313934ae9e4c237135d82c73275b6030",
+        "native_dimensions": {
+          "width": 832,
+          "height": 1248
+        }
+      },
+      "output_dimensions": {
+        "width": 832,
+        "height": 1248
+      },
+      "processing": "去綠幕與去色溢出，未裁切或放大",
+      "usage": "home_portrait",
+      "output_sha256": "daa7f6cdfc1533e50ec0625e34a6eaeb0194ae09cb2a21ae562d0039992fc809",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "portrait-school",
+      "type": "portrait",
+      "path": "src/assets/portraits/outfits/school.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "雙視圖綠幕服裝設定，附原作角色身份參考；見 docs/portrait-provenance.md",
+        "file": "look-school.webp",
+        "sha256": "a5550dec6025bb353a66a13c73fa81e7e36e69f1b409b036e23229563b453872",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 1024,
+        "height": 2020
+      },
+      "processing": "取正面、去綠幕並仿射對位；輸出為插值放大的透明畫布",
+      "usage": "story_portrait",
+      "output_sha256": "53c67bef68921eb567928645f911905e973e8d7c3a4a63700f47d0e8ccd3fa05",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "portrait-summer",
+      "type": "portrait",
+      "path": "src/assets/portraits/outfits/summer.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "雙視圖綠幕服裝設定，附原作角色身份參考；見 docs/portrait-provenance.md",
+        "file": "look-summer.webp",
+        "sha256": "25b5f134cdfaaa6408460a5803f4e7335ea690268a70ba2066a1e3b8cdeb3867",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 1024,
+        "height": 2020
+      },
+      "processing": "取正面、去綠幕並仿射對位；輸出為插值放大的透明畫布",
+      "usage": "story_portrait",
+      "output_sha256": "2f88e854ce066c6c4c21b17b6c800f188ef18e6311d5113488932f47a58a7460",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "portrait-winter",
+      "type": "portrait",
+      "path": "src/assets/portraits/outfits/winter.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "雙視圖綠幕服裝設定，附原作角色身份參考；見 docs/portrait-provenance.md",
+        "file": "look-birthday.webp",
+        "sha256": "93d20c5c55ba12c9b0c4dcb3d443d34d89843c720bb41cdc6b2be6b5a222bd06",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 1024,
+        "height": 2020
+      },
+      "processing": "取正面、去綠幕並仿射對位；輸出為插值放大的透明畫布",
+      "usage": "story_portrait",
+      "output_sha256": "660714a702b41c0d53fb569d1b9dd50b20f8e848320342873f3b8cb2cf9185d5",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "portrait-yukata",
+      "type": "portrait",
+      "path": "src/assets/portraits/outfits/yukata.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "雙視圖綠幕服裝設定，附原作角色身份參考；見 docs/portrait-provenance.md",
+        "file": "look-yukata.webp",
+        "sha256": "574821f39809276f65a593946a82732e9b6686d1d44f2a53862c6451c642724e",
+        "native_dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "output_dimensions": {
+        "width": 1024,
+        "height": 2020
+      },
+      "processing": "取正面、去綠幕並仿射對位；輸出為插值放大的透明畫布",
+      "usage": "story_portrait",
+      "output_sha256": "8772062f5995e1a25025f41fc0d6ae16872dd74c361d65031f5dab254abb8ca3",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    }
+  ]
+}

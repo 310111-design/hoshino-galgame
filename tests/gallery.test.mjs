@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { STORY, MEMORIES } from "../src/story.js";
+import { CG_ASSETS } from "../src/cg-assets.js";
 import { GALLERY_CUES, artworkForMemory, getCGForNode } from "../src/gallery.js";
 
 const byText = (chapter, text) => chapter.nodes.findIndex((node) => node.text === text || node.prompt === text);
@@ -42,4 +45,32 @@ test("real variations have their own files and activate only within their anchor
   assert.equal(getCGForNode(chapter, byText(chapter, variation.fromText), assets).variant.id, "hands");
   assert.deepEqual(artworkForMemory("confession", { confession: [base, { ...variation, src: "https://example.com/a.webp" }, null] }), [base]);
   assert.deepEqual(artworkForMemory("confession", { confession: [base, { ...variation, src: base.src }] }), [base]);
+});
+
+test("the supplied beach CG exists and ends before the seaside walkway scene", async () => {
+  const chapter = STORY.find((item) => item.id === "sea");
+  const image = CG_ASSETS.sea[0];
+  const start = byText(chapter, image.fromText), end = byText(chapter, image.throughText);
+  assert.ok(start >= 0 && end >= start);
+  assert.equal(chapter.nodes.slice(0, start).filter((node) => node.type === "scene").at(-1)?.location, "海灣沙灘");
+  assert.equal(getCGForNode(chapter, start - 1), null);
+  for (let index = start; index <= end; index += 1) assert.equal(getCGForNode(chapter, index)?.variant.id, "shore");
+  assert.equal(chapter.nodes[end + 1].location, "海濱步道");
+  assert.equal(getCGForNode(chapter, end + 1), null);
+  const data = await readFile(new URL("../src/" + image.src.slice(2), import.meta.url));
+  assert.equal(data.toString("ascii", 0, 4), "RIFF");
+  assert.equal(data.toString("ascii", 8, 12), "WEBP");
+  assert.equal(createHash("sha256").update(data).digest("hex"), "5f5b07dc7fab22dd68169be73d71553ef3dd4c6a8150757c68a3b7333e193909");
+});
+
+test("the supplied birthday picture is in the gallery but not the different-weather story scene", async () => {
+  const chapter = STORY.find((item) => item.id === "birthday");
+  const image = artworkForMemory("birthday")[0];
+  assert.equal(image.id, "memory-book");
+  assert.equal(image.galleryOnly, true);
+  chapter.nodes.forEach((_, index) => assert.equal(getCGForNode(chapter, index), null));
+  const data = await readFile(new URL("../src/" + image.src.slice(2), import.meta.url));
+  assert.equal(data.toString("ascii", 0, 4), "RIFF");
+  assert.equal(data.toString("ascii", 8, 12), "WEBP");
+  assert.equal(createHash("sha256").update(data).digest("hex"), "57c2b03d15a56ad0692c22f45e22bbd3831c1d1b227acc91ca60aea104cc0e11");
 });

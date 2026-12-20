@@ -2,6 +2,8 @@ import { STORY, MEMORIES, GAME_COPY } from "./story.js";
 import { formatSettingValue, normalizeTextSize } from "./settings.js";
 import { createSaveSlot, persistMainRun, readStoredState, restoreSaveSlot, writeStoredState } from "./progress-state.js";
 import { manageGalleryDialog, mountGallery, renderStoryCG } from "./gallery.js";
+import { selectBackgroundArt } from "./background-art.js";
+import { renderPortrait } from "./portrait.js";
 
 const PROGRESS_KEY = "hoshino-galgame-progress-v1";
 const SETTINGS_KEY = "hoshino-galgame-settings-v1";
@@ -315,6 +317,7 @@ function setScene(sceneNode) {
   $("scene-location").textContent = sceneNode.location || "";
   $("scene-period").textContent = sceneNode.time || "";
   const chapterData = STORY[activeRun.chapterIndex];
+  stage.dataset.sceneArt = selectBackgroundArt(sceneNode, chapterData);
   const dateValue = sceneNode.date || chapterData?.date;
   const date = dateValue ? new Date(dateValue + "T12:00:00Z") : null;
   $("story-date").textContent = date && !Number.isNaN(date.valueOf())
@@ -405,6 +408,7 @@ function renderGame() {
   }
   renderStoryCG($("stage"), chapterData, activeRun.nodeIndex);
   if (activeRun.nodeIndex === -1) {
+    renderPortrait($("portrait-wrap"), chapterData, -1);
     renderChapterTitle(chapterData);
     return;
   }
@@ -422,6 +426,7 @@ function renderGame() {
   $("portrait-wrap").hidden = node.speaker === "旁白" || node.speaker === "主角・內心" ||
     (node.type === "line" && node.speaker === "主角" && !activeRun.injected);
   $("hoshino-portrait").dataset.expression = node.expression || "soft";
+  renderPortrait($("portrait-wrap"), chapterData, activeRun.nodeIndex, { expression: node.expression });
 
   if (node.type === "choice") {
     showChoice(node, chapterData);

@@ -1,0 +1,34 @@
+/* The fallback art stays in place when no matching illustration is available. */
+.stage[data-scene-art]:not([data-scene-art=""]) .stage-sky {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.stage[data-scene-art="classroom-spring"] .stage-sky {
+  background-image: url("./assets/backgrounds/classroom-spring.webp"), linear-gradient(#f5d8c4, #61726e);
+}
+.stage[data-scene-art="school-gate-spring"] .stage-sky {
+  background-image: url("./assets/backgrounds/school-gate-spring.webp"), linear-gradient(#f5d8c4, #61726e);
+}
+.stage[data-scene-art="yuuei-slope-summer"] .stage-sky {
+  background-image: url("./assets/backgrounds/yuuei-slope-summer.webp"), linear-gradient(#f5d8c4, #61726e);
+}
+.stage[data-scene-art="sea-summer"] .stage-sky {
+  background-image: url("./assets/backgrounds/sea-summer.webp"), linear-gradient(#99d2e3, #367f91);
+}
+.stage[data-scene-art="school-hallway-spring"] .stage-sky {
+  background-image: url("./assets/backgrounds/school-hallway-spring.webp"), linear-gradient(#f5d8c4, #61726e);
+}
+.stage[data-scene-art="asanagi-park-spring"] .stage-sky {
+  background-image: url("./assets/backgrounds/asanagi-park-spring.webp"), linear-gradient(#f5d8c4, #61726e);
+}
+.stage[data-scene-art="asanagi-park-winter"] .stage-sky {
+  background-image: url("./assets/backgrounds/asanagi-park-winter.webp"), linear-gradient(#e7d9cf, #5f7380);
+}
+.stage[data-scene-art]:not([data-scene-art=""])::before,
+.stage[data-scene-art]:not([data-scene-art=""])::after,
+.stage[data-scene-art]:not([data-scene-art=""]) .stage-scenery {
+  display: none;
+}
+/* The birthday scene is in January; don't overlay spring petals on its winter art. */
+.stage[data-scene-art="asanagi-park-winter"] .scene-effect.is-petals { display: none; }

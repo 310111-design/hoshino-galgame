@@ -7,8 +7,9 @@
 - GitHub Actions workflow 位於 `.github/workflows/deploy-pages.yml`，對 `main` push 及手動觸發執行驗證、建置及 Pages 發布。
 - 瀏覽器視窗冒煙：390x844 和 844x390 已完成選項、存檔/續讀、設定頁和首頁檢查；橫向首頁修正後選單按鈕皆在首屏，真機 Safari/Chrome 仍待設備。
 - Pages 已啟用 GitHub Actions source，正式站可玩且桌面續讀冒煙通過；GitHub Pages 正式 URL：`https://310111-design.github.io/hoshino-galgame/`。
-- 最新遊戲程式部署 SHA 為 `c9328abd23a64e62a39975cf98ef7145e4118ed1`，Actions run #20 成功；正式首頁回應 HTTP 200。
-- Gemini 四張初稿已生成及目視，原作遊戲立繪只作生成參考、不進 Repository。使用者認為星野立繪仍不像同一角色；按 EXP-0013，修訂工單已把原作圖設為主要身份/比例錨點，且只有通過人工相似度驗收的 AU 立繪才可作 CG 第二參考。尚待 Gemini 再生成；本輪 Gemini 分頁 `Page.getFrameTree` 逾時，修訂提示未送出。舊圖匯出自動化也曾逾時；下載後先放入 `inbox_art/from_gemini/`，生日 CG 須達 1600×900，之後才作尺寸、品質及權利審查。詳見 EXP-0011/0013。
+- 已驗證回憶鑑賞提交 `f03e88c66cc02c641263f02a2a1e82ea38ba452a` 的 Actions run #22 成功，正式首頁及鑑賞模組回應 HTTP 200；本版美術的部署結果以對應 Actions 紀錄為準。
+- 依使用者指示，本版接入六種背景場景（另有一張未對應劇本的走廊備用）、五套立繪服裝與 18 個表情圖層。海邊 CG 用於相符的沙灘正文與鑑賞；生日 CG 因雪夜、雙金眼與正文午後晴天及現行金藍眼設定不同，僅供鑑賞。
+- 背景與兩張 CG 的原生尺寸均為 1344×756；背景插值放大至 1600×900，CG 保留原尺寸。立繪原圖為 1024×1024 正背面雙視圖、表情原圖為 1024×1024 九宮格；擷取及放大後不增加原生細節。來源與差異見 `docs/background-art.md`、`docs/portrait-provenance.md`、`docs/cg-assets.md` 及 `assets/runtime_manifest.json`。
 
 ## 常用指令
 
@@ -27,9 +28,9 @@ npm start
 
 ## 外部待補
 
-- PixAI：星野 AU 立繪、表情與服裝；依工單記下生成 provenance，勿使用未授權參考圖。
-- Gemini：星野 AU 立繪、春日教室、夕映坂夏景、生日 CG 已生成並在 Gemini 對話目視。下載檔目前未進工作區；生日 CG 預覽 1344×756 需重生/放大；全部輸出保留 `external_pending`，直到手動匯出、驗圖和權利核查。
-- Live2D：分層源檔、綁定、runtime 和授權尚未交付；維持 SVG fallback。
+- 其他場景、服裝和回憶插畫尚缺；雨天 CG 原檔尚未取得，Gemini 本次回覆額度不足。缺圖情境保留既有 SVG/CSS 與文字回憶。
+- 本輪使用者要求先接入既有圖片；角色相似度、直橫屏裁切、生成服務及原作角色的公開使用權利仍需確認，不因接入或放大而標記 `verified`。
+- Live2D：分層源檔、綁定、runtime 和授權尚未交付；現有角色為靜態立繪與表情圖層。
 - VO：15 筆候選台詞、提供者/方案/模型/生成日期與發布授權尚未核實；目前不配置 API Key。
 
 ## 自動續跑步驟
@@ -42,6 +43,5 @@ npm start
 
 ## 角色參考與生成圖交接
 
-- 所有含星野的 Gemini 立繪/CG 都直接附原作遊戲立繪作主要身份參考；CG 只有在 AU 立繪通過人工相似度檢視後才加附它。按 EXP-0009/0010/0013 記錄來源與提示，不用文字提示或未驗收首稿單獨重生角色。
-- 原作角色參考圖不進 Repository。生成輸出在檔案匯出、解析度/構圖檢查、帳戶與產品條款、參考圖及衍生作品發布權核對完成前都維持 `external_pending`。
-- Gemini 產圖紀錄和四項實際提示見 `prompts/gemini_runs/2026-12-20-hoshino-art.md`；目前需使用者從該對話將四張圖匯出到 `inbox_art/from_gemini/`，生日 CG 要至少 1600×900。
+- 原作角色圖只作生成參考，不放入 Repository；生成參考、尺寸、處理與適用權利分別記錄，不以接入推定授權或美術驗收完成。
+- 原 Gemini 收件工單與網站現用素材是兩份紀錄：`assets/import_manifest.json` 保留原收件狀態；`assets/runtime_manifest.json` 記錄本次實際接入項目。舊提示見 `prompts/gemini_runs/2026-12-20-hoshino-art.md`。

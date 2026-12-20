@@ -168,3 +168,27 @@ test("a missing story image falls back to the scene without repeated requests", 
   byClass(newStage, "story-cg").dispatch("load");
   assert.equal(byClass(newStage, "story-cg").hidden, false);
 });
+
+test("the supplied beach CG appears in the unlocked gallery and the matching story scene", () => {
+  const container = setup();
+  mountGallery(container, { memories: MEMORIES, story: STORY, unlockedIds: ["sea"] });
+  assert.equal(byClass(container, "gallery-thumb").src, "./assets/cg/sea-shore.webp");
+  byClass(container, "gallery-card").click();
+  assert.equal(byClass(container, "gallery-detail-image").src, "./assets/cg/sea-shore.webp");
+  const stage = new Element("div");
+  const chapter = STORY.find((item) => item.id === "sea");
+  const start = chapter.nodes.findIndex((node) => node.text?.startsWith("海浪一層一層退回去。"));
+  renderStoryCG(stage, chapter, start);
+  assert.equal(byClass(stage, "story-cg").src, "./assets/cg/sea-shore.webp");
+  const walkway = chapter.nodes.findIndex((node) => node.type === "scene" && node.location === "海濱步道");
+  renderStoryCG(stage, chapter, walkway);
+  assert.equal(byClass(stage, "story-cg"), undefined);
+});
+
+test("the existing birthday image is visible in its unlocked memory", () => {
+  const container = setup();
+  mountGallery(container, { memories: MEMORIES, story: STORY, unlockedIds: ["birthday"] });
+  assert.equal(byClass(container, "gallery-thumb").src, "./assets/cg/birthday-memory-book.webp");
+  byClass(container, "gallery-card").click();
+  assert.equal(byClass(container, "gallery-detail-image").src, "./assets/cg/birthday-memory-book.webp");
+});
