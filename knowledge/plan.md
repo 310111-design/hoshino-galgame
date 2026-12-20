@@ -9,8 +9,9 @@
 
 - Repository：[310111-design/hoshino-galgame](https://github.com/310111-design/hoshino-galgame)
 - GitHub Pages：[正式遊玩網址](https://310111-design.github.io/hoshino-galgame/)
-- 已發布提交：`d5c8a8f68208a4adb79e6ea92e91b237d515fd13`（`main`）。GitHub Actions 的第 2 次 Pages 部署成功。
+- 最新已發布提交：`fc35cf56d6ac7d98f5e0cb241c0be40779c4eb18`（`main`）；GitHub Actions run #4 成功。`src/progress-state.js` 已納入正式建置。
 - 正式站冒煙：首頁、新遊戲、對話推進、手動存檔、重新整理後顯示「繼續遊戲」並恢復進度均已在桌面瀏覽器確認。
+- 本輪保存/線性規則驗證：15/15 測試通過，劇本 15 章/373 節點及 8 張經驗卡通過；最新發布後首頁和 `progress-state.js` 皆 HTTP 200。
 - 手機 390x844 直向與 844x390 橫向視窗的本機版型已驗收；iPhone Safari、Android Chrome、iPad 真機仍待設備實測。
 
 ## 核心目標

@@ -8,7 +8,7 @@
   "symptom_or_risk": "僅看到 workflow 成功就宣稱交付完成，可能漏掉部署到錯誤提交、Pages 尚未更新、正式網址資源載入失敗或瀏覽器存檔不能續讀。",
   "root_cause": "CI 工作流狀態、Pages 公開產物和瀏覽器端 localStorage 是不同驗證層；其中一層成功不能推論其他層正常。",
   "solution_and_guardrail": "記錄 Actions run 對應的分支與 commit SHA；打開正式 Pages 網址確認首頁和遊戲畫面，再完成新遊戲、推進一段對話、手動存檔、重新整理及繼續遊戲。記錄實測瀏覽器與 viewport；沒有真機實測時不得宣稱 iOS 或 Android 真機通過。localStorage 只在該瀏覽器/裝置保存。",
-  "verification": "2026-12-20：GitHub Actions Pages run #2 對應 main 的 d5c8a8f68208a4adb79e6ea92e91b237d515fd13 並成功；正式 Pages 桌面瀏覽器可開局、推進對話、手動存檔，重新整理後「繼續遊戲」可恢復目前章節。390x844 與 844x390 為先前本機視窗驗收；未實測 iPhone Safari、Android Chrome 或 iPad 真機。驗證指令：查看 GitHub Actions 最新 Pages run，打開 https://310111-design.github.io/hoshino-galgame/ 手動冒煙。",
+  "verification": "2026-12-20：GitHub Actions Pages run #2 對應 main 的 d5c8a8f68208a4adb79e6ea92e91b237d515fd13 並成功；正式 Pages 桌面瀏覽器可開局、推進對話、手動存檔，重新整理後「繼續遊戲」可恢復目前章節。存檔狀態模組納入 fc35cf56d6ac7d98f5e0cb241c0be40779c4eb18，Actions run #4 成功，正式首頁和 progress-state.js 回應 HTTP 200。390x844 與 844x390 為先前本機視窗驗收；未實測 iPhone Safari、Android Chrome 或 iPad 真機。驗證指令：查看 GitHub Actions 最新 Pages run，打開 https://310111-design.github.io/hoshino-galgame/ 手動冒煙。",
   "reusable_scope": [
     "使用 GitHub Actions 與 GitHub Pages 的靜態網站發布",
     "依賴 localStorage 的單機 Web Game 存檔續讀驗收",
