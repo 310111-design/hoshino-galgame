@@ -4,6 +4,8 @@ import { STORY } from "../src/story.js";
 
 const speakers = new Set(["星野", "主角", "主角・內心", "旁白"]);
 const seasons = new Set(["春", "夏", "秋", "冬"]);
+const choiceFields = new Set(["type", "prompt", "options"]);
+const choiceOptionFields = new Set(["label", "text", "speaker", "expression"]);
 const isRealISODate = (value) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return false;
   const date = new Date(`${value}T00:00:00.000Z`);
@@ -37,8 +39,18 @@ export function validateStory(story = STORY) {
       } else if (node.type === "message") {
         if (!node.from || typeof node.text !== "string" || !node.text.trim()) errors.push(`${at}: message requires sender and text`);
       } else if (node.type === "choice") {
+        for (const key of Object.keys(node)) {
+          if (!choiceFields.has(key)) errors.push(`${at}: unsupported choice field ${key}`);
+        }
         if (!node.prompt || !Array.isArray(node.options) || node.options.length < 2) errors.push(`${at}: choice requires a prompt and at least two options`);
         for (const [optionIndex, option] of (node.options || []).entries()) {
+          if (!option || typeof option !== "object" || Array.isArray(option)) {
+            errors.push(`${at} option[${optionIndex}]: choice option must be an object`);
+            continue;
+          }
+          for (const key of Object.keys(option)) {
+            if (!choiceOptionFields.has(key)) errors.push(`${at} option[${optionIndex}]: unsupported choice field ${key}`);
+          }
           if (!option.label?.trim() || !option.text?.trim()) errors.push(`${at} option[${optionIndex}]: label and response text are required`);
         }
       } else if (node.type === "memory") {

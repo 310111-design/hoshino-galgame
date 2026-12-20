@@ -15,7 +15,9 @@ test("web entrypoint keeps all critical runtime resources local and present", as
   const main = await readFile(path.join(root, "src/main.js"), "utf8");
   assert.match(main, /from ["']\.\/story\.js["']/);
   assert.match(main, /from ["']\.\/settings\.js["']/);
+  assert.match(main, /from ["']\.\/progress-state\.js["']/);
   await access(path.join(root, "src/story.js"));
   await access(path.join(root, "src/settings.js"));
+  await access(path.join(root, "src/progress-state.js"));
   assert.doesNotMatch(html, /<(?:script|link|img)[^>]+(?:src|href)=["']https?:\/\//i);
 });

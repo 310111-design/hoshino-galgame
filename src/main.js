@@ -1,5 +1,6 @@
 import { STORY, MEMORIES, GAME_COPY } from "./story.js";
 import { formatSettingValue } from "./settings.js";
+import { createSaveSlot, persistMainRun, restoreSaveSlot } from "./progress-state.js";
 
 const PROGRESS_KEY = "hoshino-galgame-progress-v1";
 const SETTINGS_KEY = "hoshino-galgame-settings-v1";
@@ -59,9 +60,7 @@ function writeStorage(key, value) {
 }
 
 function persistProgress() {
-  if (replayMode) return;
-  progress.mainRun = activeRun;
-  writeStorage(PROGRESS_KEY, progress);
+  return persistMainRun(progress, activeRun, replayMode, (value) => writeStorage(PROGRESS_KEY, value));
 }
 
 function persistSettings() {
@@ -724,18 +723,16 @@ function saveSlots() {
 }
 
 function writeSaveSlot(key) {
-  if (replayMode) {
+  const chapterData = STORY[activeRun.chapterIndex];
+  const slot = createSaveSlot(chapterData, activeRun,
+    new Date().toLocaleString("zh-TW", { hour12: false }), replayMode);
+  if (!slot) {
     const body = makeModal("章節重玩模式", "重玩期間不會修改主線存檔。");
     body.append(makeButton("知道了", closeModal));
     return;
   }
   const slots = saveSlots();
-  slots[key] = {
-    label: STORY[activeRun.chapterIndex].title,
-    date: STORY[activeRun.chapterIndex].date,
-    savedAt: new Date().toLocaleString("zh-TW", { hour12: false }),
-    run: structuredClone(activeRun)
-  };
+  slots[key] = slot;
   if (!writeStorage("hoshino-galgame-saves-v1", slots)) {
     makeModal("無法保存", "瀏覽器儲存空間目前無法使用。請檢查瀏覽器的網站儲存設定。");
     return;
@@ -745,9 +742,9 @@ function writeSaveSlot(key) {
 
 function loadSaveSlot(key) {
   const slot = saveSlots()[key];
-  if (!slot?.run) return;
-  activeRun = slot.run;
-  progress.mainRun = activeRun;
+  const restoredRun = restoreSaveSlot(progress, slot);
+  if (!restoredRun) return;
+  activeRun = restoredRun;
   replayMode = false;
   persistProgress();
   beginAudio();

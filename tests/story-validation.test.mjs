@@ -21,3 +21,14 @@ test("story validation detects invalid choice payloads", () => {
   choice.options.pop();
   assert.ok(validateStory(changed).some((error) => error.includes("at least two options")));
 });
+
+test("story validation prevents branching and affection payloads in flavor choices", () => {
+  const changed = structuredClone(STORY);
+  const choice = changed.flatMap((chapter) => chapter.nodes).find((node) => node.type === "choice");
+  choice.nextChapter = "anniversary";
+  choice.options[0].affectionDelta = 1;
+  const errors = validateStory(changed);
+
+  assert.ok(errors.some((error) => error.includes("unsupported choice field nextChapter")));
+  assert.ok(errors.some((error) => error.includes("unsupported choice field affectionDelta")));
+});

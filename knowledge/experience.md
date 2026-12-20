@@ -14,7 +14,7 @@
 
 | ID | 領域 | 標題 | 狀態 | 驗證日期 | 關聯檔案 |
 |---|---|---|---|---|---|
-| EXP-0001 | story_consistency | 純線性主線與章節重玩存檔隔離 | active | 2026-12-20 | `knowledge/system.md`、`src/main.js` |
+| EXP-0001 | story_consistency | 純線性主線與章節重玩存檔隔離 | active | 2026-12-20 | `knowledge/system.md`、`src/main.js`、`src/progress-state.js`、`tests/progress-state.test.mjs` |
 | EXP-0002 | engine_ui | 續讀時由已消耗場景還原目前背景 | active | 2026-12-20 | `src/main.js`、`tests/story-validation.test.mjs` |
 | EXP-0003 | engine_ui | 窄螢幕閱讀列採雙列排版並避免日期重複 | active | 2026-12-20 | `src/styles.css`、手機手動驗收待重跑 |
 | EXP-0004 | engine_ui | Pages 輸出目錄每次乾淨重建並驗必需素材 | active | 2026-12-20 | `tools/build-site.mjs`、workflow |
@@ -30,6 +30,10 @@
 部署後視覺檢查發現桌面格線套用到 844x390 的橫向手機，使首頁選單超出視窗；新增短高度 landscape 專屬雙欄版型後，五顆按鈕皆回到首屏可見範圍（EXP-0007）。
 
 正式發布驗收時，需把 Actions 成功、所部署的提交 SHA 和公開網址上的實際遊玩結果一併對上；只有 Actions 綠燈不足以證明玩家端的資源與本機存檔正常。2026-12-20 已確認 `d5c8a8f` 的 Pages 部署成功，正式站可開局、推進對話、手動存檔、重新整理並續玩（EXP-0008）。
+
+章節重玩安全除了人工回到主線確認，也要把「是否允許寫入」拆成可測的純狀態操作；本輪以 `persistMainRun`、`createSaveSlot`、`restoreSaveSlot` 鎖定主線游標與手動欄位隔離，並由建置契約確保新模組會進 Pages（EXP-0001）。
+
+企劃限定的語氣選項應在資料校驗時拒絕未知欄位，否則未來可能悄悄加入路線、好感度或結局旗標；目前全劇 22 個選項只使用 label/text/speaker/expression，`validate-story` 會阻擋分支欄位（EXP-0001）。
 
 ## 最新研究快照
 

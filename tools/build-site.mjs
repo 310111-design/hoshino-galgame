@@ -24,7 +24,7 @@ async function copyTree(source, destination) {
 await rm(siteRoot, { recursive: true, force: true });
 await copyTree(sourceRoot, siteRoot);
 await writeFile(path.join(siteRoot, ".nojekyll"), "", "utf8");
-const required = ["index.html", "main.js", "story.js", "settings.js", "styles.css", "assets/hoshino.svg", "assets/favicon.svg"];
+const required = ["index.html", "main.js", "story.js", "settings.js", "progress-state.js", "styles.css", "assets/hoshino.svg", "assets/favicon.svg"];
 for (const file of required) {
   const filePath = path.join(siteRoot, file);
   if (!(await stat(filePath)).isFile()) throw new Error(`Build output is missing ${file}`);
