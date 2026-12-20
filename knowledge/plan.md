@@ -3,15 +3,15 @@
 企劃版本：1.0  
 知識庫版本：1.1  
 更新日期：2026-12-20  
-更新狀態：run #19 已成功部署遊戲程式提交 `37e8d1164052dfa6db07a507245383a101e39ad1`；正式站回應 HTTP 200。run #13 的暫時 Publish 失敗已由 run #14 重試解除。
+更新狀態：run #20 已成功部署遊戲程式提交 `c9328abd23a64e62a39975cf98ef7145e4118ed1`；正式站回應 HTTP 200。run #13 的暫時 Publish 失敗已由 run #14 重試解除。
 
 ## 最近發布
 
 - Repository：[310111-design/hoshino-galgame](https://github.com/310111-design/hoshino-galgame)
 - GitHub Pages：[正式遊玩網址](https://310111-design.github.io/hoshino-galgame/)
-- 最新遊戲程式部署提交：`37e8d1164052dfa6db07a507245383a101e39ad1`（`main`）；[GitHub Actions run #19 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50587503657)。
+- 最新遊戲程式部署提交：`c9328abd23a64e62a39975cf98ef7145e4118ed1`（`main`）；[GitHub Actions run #20 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50588018824)。
 - 正式站冒煙：首頁、新遊戲、對話推進、手動存檔、重新整理後顯示「繼續遊戲」並恢復進度均已在桌面瀏覽器確認。
-- 本輪工作樹驗證：`npm test` 19/19、劇本 15 章/374 節點、經驗庫 15 卡、素材 0 ready/4 `external_pending`、語音 15 項待授權審查、Pages build 8 個必要檔案、`git diff --check` 通過。run #19 對 `37e8d11` 部署成功；正式首頁 HTTP 200（`Last-Modified` 05:45:19 UTC）。
+- 本輪工作樹驗證：`npm test` 19/19、劇本 15 章/374 節點、經驗庫 15 卡、素材 0 ready/4 `external_pending`、語音 15 項待授權審查、Pages build 8 個必要檔案、`git diff --check` 通過。run #20 對 `c9328ab` 部署成功；正式首頁 HTTP 200（`Last-Modified` 05:51:26 UTC）。
 - 手機 390x844 直向與 844x390 橫向視窗的本機版型已驗收；iPhone Safari、Android Chrome、iPad 真機仍待設備實測。
 
 ## 核心目標
@@ -77,6 +77,7 @@
 - [x] 讓對話歷史也沿用小/標準/大字級，避免閱讀和回顧的字體控制不一致。
 - [x] 以 commit `4273c8f` 發布字級設定；Pages run #17 成功，正式首頁 HTTP 200。
 - [x] 以 commit `37e8d11` 部署 storage 錯誤非阻塞提醒；Pages run #19 成功，正式首頁 HTTP 200。
+- [x] 以 commit `c9328ab` 套用對話歷史字級；Pages run #20 成功，正式首頁 HTTP 200。
 - [ ] 在瀏覽器手動驗收較長對話在三種字級下的版面、直橫屏切換與語音不可用 fallback；互動式瀏覽器工具本輪重連逾時，未宣稱完成。
 
 ### C. 外部素材及正式整合（不阻塞主線）

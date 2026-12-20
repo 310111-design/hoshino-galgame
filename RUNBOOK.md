@@ -7,7 +7,7 @@
 - GitHub Actions workflow 位於 `.github/workflows/deploy-pages.yml`，對 `main` push 及手動觸發執行驗證、建置及 Pages 發布。
 - 瀏覽器視窗冒煙：390x844 和 844x390 已完成選項、存檔/續讀、設定頁和首頁檢查；橫向首頁修正後選單按鈕皆在首屏，真機 Safari/Chrome 仍待設備。
 - Pages 已啟用 GitHub Actions source，正式站可玩且桌面續讀冒煙通過；GitHub Pages 正式 URL：`https://310111-design.github.io/hoshino-galgame/`。
-- 最新遊戲程式部署 SHA 為 `37e8d1164052dfa6db07a507245383a101e39ad1`，Actions run #19 成功；正式首頁回應 HTTP 200。
+- 最新遊戲程式部署 SHA 為 `c9328abd23a64e62a39975cf98ef7145e4118ed1`，Actions run #20 成功；正式首頁回應 HTTP 200。
 - Gemini 四張初稿已生成及目視，原作遊戲立繪只作生成參考、不進 Repository。使用者認為星野立繪仍不像同一角色；按 EXP-0013，修訂工單已把原作圖設為主要身份/比例錨點，且只有通過人工相似度驗收的 AU 立繪才可作 CG 第二參考。尚待 Gemini 再生成；本輪 Gemini 分頁 `Page.getFrameTree` 逾時，修訂提示未送出。舊圖匯出自動化也曾逾時；下載後先放入 `inbox_art/from_gemini/`，生日 CG 須達 1600×900，之後才作尺寸、品質及權利審查。詳見 EXP-0011/0013。
 
 ## 常用指令

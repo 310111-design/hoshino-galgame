@@ -16,6 +16,7 @@
 - 驗證：`npm test` 17/17、`validate:experience` 14 卡、`validate:story` 15 章/374 節點、build 8 個必要檔案、`git diff --check` 通過。
 - 實際瀏覽器調整/重整保存、長對話的三種字級、手機旋轉版面仍待手動驗收；本輪 Gemini 分頁重連失敗後，沒有宣稱互動驗收通過。
 - commit `4273c8f94b1f87c59f6a0ec3af817966347e84f3` 已推送，Actions run #17 成功，Pages HTTP 200，`Last-Modified` 為 2026-12-20 05:35:11 UTC。
+- 後續把字級設定延伸到歷史回顧；commit `c9328abd23a64e62a39975cf98ef7145e4118ed1` 的 run #20 成功，Pages HTTP 200，`Last-Modified` 為 2026-12-20 05:51:26 UTC。
 - 適用範圍：長篇對話、需要閱讀字級調整的桌機/手機/平板 VN 介面。
 
 ## 2026-12-20｜強化角色參考圖驗收並重試 Pages
