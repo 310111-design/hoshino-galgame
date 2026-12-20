@@ -7,7 +7,7 @@
 - GitHub Actions workflow 位於 `.github/workflows/deploy-pages.yml`，對 `main` push 及手動觸發執行驗證、建置及 Pages 發布。
 - 瀏覽器視窗冒煙：390x844 和 844x390 已完成選項、存檔/續讀、設定頁和首頁檢查；橫向首頁修正後選單按鈕皆在首屏，真機 Safari/Chrome 仍待設備。
 - Pages 已啟用 GitHub Actions source，正式站可玩且桌面續讀冒煙通過；GitHub Pages 正式 URL：`https://310111-design.github.io/hoshino-galgame/`。
-- 最新部署 SHA 為 `9bb6ec9bf8eca121ca88907d243208965487a3c4`，Actions run #11 成功；本輪正式首頁回應 HTTP 200。
+- 最新部署 SHA 為 `2e2991415e8504d6aafbe5fbfe5d7ad8f639806a`，Actions run #12 成功；本輪正式首頁回應 HTTP 200。
 - 下一步：使用者指定的 Gemini 四張圖（星野立繪、教室、夕映坂、生日 CG）已生成及目視；來源圖不進 Repository。頁面下載自動化逾時；請從已保留 Gemini 對話手動匯出到 `inbox_art/from_gemini/`，生日 CG 須達 1600×900，之後才作尺寸、品質及權利審查。詳見 EXP-0011。
 
 ## 常用指令
