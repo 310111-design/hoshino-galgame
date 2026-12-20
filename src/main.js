@@ -388,7 +388,7 @@ function renderChapterTitle(chapterData) {
   content.append(heading);
   $("read-progress").textContent = (activeRun.chapterIndex + 1) + " / " + STORY.length;
   $("live-region").textContent = chapterData.title + "，點擊開始。";
-  $("portrait-wrap").hidden = false;
+  $("portrait-wrap").hidden = currentBackground() === "movie";
 }
 
 function renderGame() {
@@ -423,7 +423,7 @@ function renderGame() {
   $("chapter-name").textContent = chapterData.title;
   $("read-progress").textContent = String(Math.min(activeRun.nodeIndex + 1, chapterData.nodes.length)) +
     " / " + chapterData.nodes.length;
-  $("portrait-wrap").hidden = node.speaker === "旁白" || node.speaker === "主角・內心" ||
+  $("portrait-wrap").hidden = currentBackground() === "movie" || node.speaker === "旁白" || node.speaker === "主角・內心" ||
     (node.type === "line" && node.speaker === "主角" && !activeRun.injected);
   $("hoshino-portrait").dataset.expression = node.expression || "soft";
   renderPortrait($("portrait-wrap"), chapterData, activeRun.nodeIndex, { expression: node.expression });
