@@ -137,6 +137,8 @@ html[data-text-size="2"] .message-bubble { font-size: 1.16rem; }
 .history-entry { padding: 11px 14px; border-left: 3px solid #d996a4; background: #fff; border-radius: 0 10px 10px 0; }
 .history-entry strong { display: block; margin-bottom: 4px; color: #b9677b; font-size: .82rem; }
 .history-entry p { margin: 0; line-height: 1.7; }
+html[data-text-size="0"] .history-entry p { font-size: .9rem; }
+html[data-text-size="2"] .history-entry p { font-size: 1.16rem; }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
 .memory-card { position: relative; min-height: 132px; padding: 0; overflow: hidden; border: 1px solid #ebdfd9; border-radius: 13px; background: linear-gradient(145deg,#e4ebee,#f2d8c9); cursor: pointer; text-align: left; color: white; }
 .memory-card .memory-preview { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(44,61,76,.02),rgba(29,43,57,.72)), radial-gradient(ellipse at 65% 20%, #f8e0b8, transparent 44%); transition: transform .3s; }
@@ -207,6 +209,8 @@ html[data-text-size="2"] .message-bubble { font-size: 1.16rem; }
   html[data-text-size="2"] .dialog-text { font-size: clamp(1.12rem, 4.9vw, 1.38rem); }
   html[data-text-size="0"] .message-bubble { font-size: .92rem; }
   html[data-text-size="2"] .message-bubble { font-size: 1.12rem; }
+  html[data-text-size="0"] .history-entry p { font-size: .92rem; }
+  html[data-text-size="2"] .history-entry p { font-size: 1.12rem; }
   .speaker-row { margin-bottom: 4px; }
   .choice-panel { padding: 9px 8px; }
   .choice-button { min-height: 46px; font-size: .9rem; }

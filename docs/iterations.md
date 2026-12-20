@@ -5,13 +5,13 @@
 - 把 JSON storage 讀寫抽成可注入 API 的安全 helper；讀取失敗時回退預設副本，寫入失敗明確回傳 false，主程式顯示一次可關閉且帶 aria-live 的提示，遊戲閱讀不中斷。
 - 維持手動存檔原有的失敗對話；新增測試覆蓋無資料、部分設定合併、儲存 API 拋錯、損壞 JSON 和配額寫入失敗；新增 EXP-0015，更新系統需求和路線圖。
 - 驗證：`npm test` 19/19、`validate:experience` 15 卡、`validate:story` 15 章/374 節點、Pages build 8 個必要檔案、`git diff --check` 通過。
+- commit `37e8d1164052dfa6db07a507245383a101e39ad1` 已部署於 Pages run #19，正式首頁 HTTP 200，`Last-Modified` 05:45:19 UTC。
 - 瀏覽器拒絕儲存時提醒的實際畫面與關閉操作仍待手動驗收；自動化瀏覽器連線本輪逾時。
-- 程式碼和知識更新待 commit/push；最新已部署遊戲程式基線為 run #17（`4273c8f`），Pages HTTP 200。
 - 適用範圍：localStorage 不可用、滿額或損壞時的玩家告知與安全降級。
 
 ## 2026-12-20｜新增可保存的對話字級設定
 
-- 設定頁新增小/標準/大三段對話字級，跟隨現有 localStorage 設定保存；CSS 同步調整對話與 LINE 訊息，並為 range slider 加上中文 `aria-valuetext`。
+- 設定頁新增小/標準/大三段對話字級，跟隨現有 localStorage 設定保存；CSS 同步調整對話、LINE 訊息與歷史回顧，並為 range slider 加上中文 `aria-valuetext`。
 - 新增 EXP-0014，更新系統需求、README、經驗索引和路線圖；沒有更動劇本或既定角色設定。
 - 驗證：`npm test` 17/17、`validate:experience` 14 卡、`validate:story` 15 章/374 節點、build 8 個必要檔案、`git diff --check` 通過。
 - 實際瀏覽器調整/重整保存、長對話的三種字級、手機旋轉版面仍待手動驗收；本輪 Gemini 分頁重連失敗後，沒有宣稱互動驗收通過。
