@@ -6,9 +6,9 @@
   "status": "active",
   "context": "Gemini 對話中已生成星野立繪、兩張背景與生日 CG，需要把輸出帶入本機遊戲的素材收件匣。",
   "symptom_or_risk": "對話頁看得到圖片、或下載選單存在，容易被誤報為 PNG 已存到專案並通過素材匯入。",
-  "root_cause": "Gemini 燈箱的下載選項可見，但目前瀏覽器自動化在啟動下載/等待本機檔案時逾時；`chrome://downloads/` 也不能當成可用的檔案交接介面。",
-  "solution_and_guardrail": "必須在 `inbox_art/from_gemini/` 實際看到四張 PNG 後才記錄尺寸並執行 `npm run assets:import`。逾時時保留 Gemini 對話供手動匯出，不從瀏覽器隱藏下載資料夾或頁面內部媒體 URL 取檔；期間維持 manifest `external_pending`。",
-  "verification": "2026-12-20 Gemini 對話顯示四張生成圖；立繪燈箱的更多選項含「下載」。以頁面下載事件等待逾時，直接 UI 操作亦在命令送出前逾時；本機 `assets:check` 仍顯示 0 ready、4 external_pending。",
+  "root_cause": "Gemini 燈箱的下載選項可見，但目前瀏覽器自動化在啟動下載/等待本機檔案時逾時；再次進入產圖對話時 CDP Page.getFrameTree 亦逾時。`chrome://downloads/` 不能當成可用的檔案交接介面。",
+  "solution_and_guardrail": "必須在 `inbox_art/from_gemini/` 實際看到 PNG 後才記錄尺寸並執行 `npm run assets:import`。下載或頁面重連逾時時保留 Gemini 對話並記錄未完成狀態，不從瀏覽器隱藏下載資料夾或頁面內部媒體 URL 取檔、不把未送出的提示報成已生成；期間維持 manifest `external_pending`，繼續可獨立完成的工作。",
+  "verification": "2026-12-20 Gemini 對話顯示四張生成圖；立繪燈箱的更多選項含「下載」。以頁面下載事件等待逾時，直接 UI 操作及第二輪 getTab/Page.getFrameTree 重連亦逾時；修訂提示並未送出，本機 `assets:check` 仍顯示 0 ready、4 external_pending。",
   "reusable_scope": [
     "Gemini 生成角色圖、背景和 CG 從瀏覽器交接到本機收件匣",
     "其他網頁生成工具的可見輸出與可用本機檔案狀態分離",

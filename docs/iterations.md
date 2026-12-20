@@ -1,5 +1,14 @@
 # 迭代紀錄
 
+## 2026-12-20｜強化角色參考圖驗收並重試 Pages
+
+- 並排檢查原作遊戲立繪與 Gemini 首輪校園立繪後，採用使用者回饋：首稿整體仍不像同一個角色，不視為通過。工單改成原作畫面是主要身份/比例錨點，臉型、瀏海/髮束、髮色髮長、眼神表情和身材比例不符即退件；只有人工驗收通過的 AU 立繪才可當 CG 第二參考。
+- 新增 EXP-0013，更新 `prompts/gemini_jobs.md`、美術知識、`knowledge/plan.md`、`RUNBOOK.md` 與產圖紀錄。原作參考仍不進 Repository；生成 PNG、尺寸和發布權利維持待補。
+- Gemini 分頁重新連線時 `Page.getFrameTree` 逾時，修訂提示未送出。本輪停止重試，依 EXP-0011 記錄阻塞，等待下次可讀取已登入對話時再執行。
+- Pages run #14 成功部署 `0e7f1d4a48f1e759268cb4e26dd6757d53d79d76`；正式頁面 HTTP 200，`Last-Modified` 為 2026-12-20 04:59:08 UTC。
+- 驗證：`npm test` 16/16、`validate:story` 15 章/374 節點、`validate:experience` 13 卡、`assets:check` 0 ready/4 pending、`audio:check` 15 pending、`build` 8 個必要檔案、`git diff --check` 通過。
+- 適用範圍：既有角色立繪/CG 一致性，以及 Pages 重試、生成素材未提交或未驗收時的狀態追蹤。
+
 ## 2026-12-20｜同步劇本日期與世界觀大綱
 
 - 抽核 15 章的已鎖定日期、季節與場景順序，確認春季初識後的主線日期遞增，序幕 2027-07-02 是有意放在春季回溯之前；生日維持 2028-01-23。

@@ -26,6 +26,7 @@
 | EXP-0010 | research | 生成內容不主張所有權不等於取得參考圖權利 | active | 2026-12-20 | `knowledge/decision.md`、`experience/research_snapshots/2026-12-20-platform-and-licensing.md` |
 | EXP-0011 | art_live2d | Gemini 圖片可見不代表已匯出到專案 | active | 2026-12-20 | `knowledge/decision.md`、`assets/import_manifest.json` |
 | EXP-0012 | story_consistency | 劇本鎖定日期後同步世界觀大綱 | active | 2026-12-20 | `knowledge/story.md`、`src/story.js` |
+| EXP-0013 | art_live2d | 原作圖作身份主錨點並設相似度驗收 | active | 2026-12-20 | `prompts/gemini_jobs.md`、`knowledge/art.md` |
 
 卡片位於 `experience/engine_ui/`、`experience/story_consistency/` 和 `experience/research_snapshots/`；預留 `experience/art_live2d/`、`experience/audio_vo/`。驗證器檢查索引內卡片檔案、唯一 ID、欄位、日期、狀態和 reusable scope。
 
@@ -41,9 +42,11 @@
 
 場景連續性需同時核對內文移動、當前 `scene` 與 `memory.background`：三月收尾原本已說沿路回家，卻仍停在公園背景；在回家台詞前切至夕映坂，並將回憶背景設為 road，劇情文字不變（EXP-0002）。
 
-對既有角色只用文字描述時，Gemini 可能生成特徵相近但辨識度不足的通用角色。本輪使用者要求以原作遊戲立繪作身份參考，提示只鎖定臉部、淡粉白長髮、特徵髮束、金色半睜眼睛和慵懶表情；服裝、姿勢、場景仍依現代高中 AU 重新製作。對話中立繪、春日教室、夕映坂和生日 CG 均已目視；原圖不得進入 Repository。產圖記錄見 `prompts/gemini_runs/2026-12-20-hoshino-art.md`。匯出和發布權利未確認前仍保持 `external_pending`（EXP-0009）。
+只用文字或僅寬鬆列出角色特徵時，Gemini 可能生成相似色系但無法讓玩家辨識為同一角色。首輪已附原作遊戲立繪，但使用者仍指出整體不像；故視覺參考必須是主要身份/比例錨點，並設相似度退件門檻。AU 立繪未驗收前不得用來當 CG 第二參考；原圖不得進 Repository，輸出權利未確認前保持 `external_pending`（EXP-0009、EXP-0013）。
 
 查核 Gemini 輸出權利時，Google 現行 Terms 說不主張原創生成內容的所有權，但同頁也要求上傳者有權提供輸入內容、並限制未經允許使用他人內容；Gemini 的 Prohibited Use Policy 禁止侵害他人智慧財產。這些平台條文沒有替 Blue Archive 參考立繪或其衍生角色圖授權。故每張含星野的圖都保留同一身份參考流程，同時維持產圖 `external_pending`，直到輸入圖與公開發布權利逐項確認（EXP-0010）。
+
+即使直接附了 Hoshino 遊戲立繪，首輪 Gemini AU 立繪仍未達到使用者要求的辨識度。逐項比對顯示提示雖列出髮色/髮束/眼神，卻沒有把原圖定為主要身份錨點，也沒有設定不相似退件標準。現已加上原作圖優先、比例/臉髮/眼神檢核、拒絕 Q 版偏差，以及只有通過人工驗收的 AU 圖才可當 CG 第二參考；修訂提示尚待 Gemini 實際生成及玩家檢視（EXP-0013）。
 
 Gemini 圖片在對話中可見，燈箱也有下載選項，但下載事件和自動化 UI 操作均逾時，素材檢查仍為 0 ready/4 pending。每次都要確認檔案實際到達收件匣後才能記錄尺寸或匯入；逾時時保留對話讓使用者手動匯出，不能從隱藏下載區繞行（EXP-0011）。
 

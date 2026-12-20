@@ -7,8 +7,8 @@
 - GitHub Actions workflow 位於 `.github/workflows/deploy-pages.yml`，對 `main` push 及手動觸發執行驗證、建置及 Pages 發布。
 - 瀏覽器視窗冒煙：390x844 和 844x390 已完成選項、存檔/續讀、設定頁和首頁檢查；橫向首頁修正後選單按鈕皆在首屏，真機 Safari/Chrome 仍待設備。
 - Pages 已啟用 GitHub Actions source，正式站可玩且桌面續讀冒煙通過；GitHub Pages 正式 URL：`https://310111-design.github.io/hoshino-galgame/`。
-- 最新部署 SHA 為 `2e2991415e8504d6aafbe5fbfe5d7ad8f639806a`，Actions run #12 成功；本輪正式首頁回應 HTTP 200。
-- 下一步：使用者指定的 Gemini 四張圖（星野立繪、教室、夕映坂、生日 CG）已生成及目視；來源圖不進 Repository。頁面下載自動化逾時；請從已保留 Gemini 對話手動匯出到 `inbox_art/from_gemini/`，生日 CG 須達 1600×900，之後才作尺寸、品質及權利審查。詳見 EXP-0011。
+- 最新部署 SHA 為 `0e7f1d4a48f1e759268cb4e26dd6757d53d79d76`，Actions run #14 成功；正式首頁回應 HTTP 200。
+- Gemini 四張初稿已生成及目視，原作遊戲立繪只作生成參考、不進 Repository。使用者認為星野立繪仍不像同一角色；按 EXP-0013，修訂工單已把原作圖設為主要身份/比例錨點，且只有通過人工相似度驗收的 AU 立繪才可作 CG 第二參考。尚待 Gemini 再生成；本輪 Gemini 分頁 `Page.getFrameTree` 逾時，修訂提示未送出。舊圖匯出自動化也曾逾時；下載後先放入 `inbox_art/from_gemini/`，生日 CG 須達 1600×900，之後才作尺寸、品質及權利審查。詳見 EXP-0011/0013。
 
 ## 常用指令
 
@@ -42,6 +42,6 @@ npm start
 
 ## 角色參考與生成圖交接
 
-- 所有含星野的 Gemini 立繪/CG 都附原作遊戲立繪作身份參考；CG 另用本專案 AU 立繪維持外觀連續。按 EXP-0009/0010 記錄來源與提示，不用文字提示單獨重生角色。
+- 所有含星野的 Gemini 立繪/CG 都直接附原作遊戲立繪作主要身份參考；CG 只有在 AU 立繪通過人工相似度檢視後才加附它。按 EXP-0009/0010/0013 記錄來源與提示，不用文字提示或未驗收首稿單獨重生角色。
 - 原作角色參考圖不進 Repository。生成輸出在檔案匯出、解析度/構圖檢查、帳戶與產品條款、參考圖及衍生作品發布權核對完成前都維持 `external_pending`。
 - Gemini 產圖紀錄和四項實際提示見 `prompts/gemini_runs/2026-12-20-hoshino-art.md`；目前需使用者從該對話將四張圖匯出到 `inbox_art/from_gemini/`，生日 CG 要至少 1600×900。

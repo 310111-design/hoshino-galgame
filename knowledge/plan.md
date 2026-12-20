@@ -3,15 +3,15 @@
 企劃版本：1.0  
 知識庫版本：1.1  
 更新日期：2026-12-20  
-更新狀態：最新成功部署為 run #12；run #13 的驗證、建置及 artifact 上傳成功，但 Pages Publish 回報「Deployment failed, try again later」。正式站仍為 run #12 的可用版本，下一筆 main 推送會重試部署。
+更新狀態：run #14 已成功部署提交 `0e7f1d4a48f1e759268cb4e26dd6757d53d79d76`；正式站回應 HTTP 200。run #13 的暫時 Publish 失敗已由 run #14 重試解除。
 
 ## 最近發布
 
 - Repository：[310111-design/hoshino-galgame](https://github.com/310111-design/hoshino-galgame)
 - GitHub Pages：[正式遊玩網址](https://310111-design.github.io/hoshino-galgame/)
-- 最新已部署提交：`2e2991415e8504d6aafbe5fbfe5d7ad8f639806a`（`main`）；[GitHub Actions run #12 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50582538022)。最近的遊戲程式變更 `1a23274`（線性存檔防護及三月回家路場景）已包含在此部署版本中。
+- 最新已部署提交：`0e7f1d4a48f1e759268cb4e26dd6757d53d79d76`（`main`）；[GitHub Actions run #14 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50583480458)。
 - 正式站冒煙：首頁、新遊戲、對話推進、手動存檔、重新整理後顯示「繼續遊戲」並恢復進度均已在桌面瀏覽器確認。
-- 本輪工作樹驗證：`npm test` 16/16、劇本 15 章/374 節點、經驗庫 12 卡、素材 manifest 4 項皆如預期待匯出、語音 manifest 15 項待授權審查、Pages build 8 個必要檔案。Actions run #12 在 `2e29914` 上成功部署；2026-12-20 04:49 UTC 正式首頁 HTTP 200（`Last-Modified` 04:47:55 UTC）。
+- 本輪工作樹驗證：`npm test` 16/16、劇本 15 章/374 節點、經驗庫 13 卡、素材 0 ready/4 `external_pending`、語音 15 項待授權審查、Pages build 8 個必要檔案、`git diff --check` 通過。run #14 對 `0e7f1d4` 部署成功；2026-12-20 04:59 UTC 正式首頁 HTTP 200（`Last-Modified` 04:59:08 UTC）。
 - 手機 390x844 直向與 844x390 橫向視窗的本機版型已驗收；iPhone Safari、Android Chrome、iPad 真機仍待設備實測。
 
 ## 核心目標
@@ -28,7 +28,7 @@
 | 4. 知識庫與驗證 | 本輪完成 | 結構化 EXP 卡、索引、劇本/素材/語音校驗、Node 測試 | 後續修 bug 時持續回流經驗 |
 | 5. Pages 建置與 CI | 已發布 | workflow 自動驗證、由 `src/` 乾淨建置 `site/`；`2e29914` 的 Actions run #12 成功 | 後續每次 push 仍需檢查部署結果 |
 | 6. 跨尺寸介面驗收 | 瀏覽器視窗冒煙通過 | 桌機、390x844 直向、844x390 橫向已驗；短螢幕首頁已修正 | iPhone Safari、Android Chrome、iPad 真機尚待設備 |
-| 7. 美術、Live2D、正式語音 | Gemini 四張圖已生成及目視；匯出/授權待補 | 原創 SVG/CSS fallback、角色參考工單與 Gemini 產圖紀錄 | 生成 PNG 尚未進 Repository；CG 1344×756 未達目標；Live2D 綁定與授權語音未提供 |
+| 7. 美術、Live2D、正式語音 | Gemini 四張初稿已目視；角色立繪相似度需重做，匯出/授權待補 | 原創 SVG/CSS fallback、外部角色參考工單與產圖紀錄 | 首輪立繪未達使用者期待；生成 PNG 尚未進 Repository；CG 1344×756 未達目標；Live2D 綁定與授權語音未提供 |
 
 ## 已完成項目
 
@@ -44,6 +44,7 @@
 - [x] 手機直向/橫向基本遊玩、存檔後重新整理續讀和設定頁已在隔離測試 origin 驗證；修正自動播放秒數錯顯示為百分比的問題。
 - [x] Pages 公開站橫向首頁版型修正已本機視窗驗收；844x390 五顆選單按鈕全部在首屏可見、無頁面溢出。
 - [x] 確認 main 的 GitHub Actions run #12 對提交 `2e29914` 完整成功，正式 Pages 首頁於部署後回應 HTTP 200。
+- [x] run #14 已重試成功，commit `0e7f1d4a48f1e759268cb4e26dd6757d53d79d76` 的公開首頁回應 HTTP 200。
 - [x] 查明 run #13 的唯一失敗步驟是 Pages Publish；story/experience 校驗、build 和 artifact 上傳均成功，GitHub 註記為暫時部署失敗訊息；正式站仍 HTTP 200。
 - [x] 本輪執行 `npm test`（16/16）、`validate:story`（374 節點）、`validate:experience`（11 卡）、`assets:check`、`audio:check` 及 `build`；全部成功。
 
@@ -76,7 +77,8 @@
 
 - [x] 依使用者指示，以原作遊戲角色立繪作 Gemini 身分參考，生成並目視星野現代高中 AU 立繪；原作參考檔只作提示輸入，不納入 Repository。
 - [x] 以 Gemini 製作並目視春日教室、夕映坂和星野生日回憶 CG；提示沿用汐見市地點、季節和 UI 留白。
-- [x] 依使用者再次強調的要求，為星野立繪及每張含星野的 CG 附原作遊戲角色畫面作身份參考；角色辨識不能只靠文字提示，AU 造型亦沿用同一立繪作一致性參照。
+- [x] 依使用者再次強調的要求，已在首輪星野立繪及含星野 CG 提示附原作遊戲角色畫面；本次回饋指出首稿仍不像同一角色，後續以 EXP-0013 的嚴格比對標準重新生成。
+- [ ] 依最新使用者回饋重生角色圖：原作立繪作主要身份/比例錨點，只有通過人工相似度驗收的 AU 圖才能作 CG 第二參考；臉型、瀏海/髮束、眼神、長髮輪廓和身材比例逐項不符即退件。修訂工單已完成，Gemini 分頁重新連線擷取 `Page.getFrameTree` 逾時，提示尚未送出；待可重新讀取頁面時繼續。
 - [ ] 將四張 Gemini 生成 PNG 下載到 `inbox_art/from_gemini/`，記錄實際尺寸和來源後執行 `npm run assets:import`。目前 Gemini 顯示下載完成但檔案未出現在本機專案；瀏覽器自動審查拒絕存取 `chrome://downloads/`，故保留 Gemini 對話供手動匯出，不用間接方式讀取瀏覽器下載區。
 - [ ] 匯出限制已重試：Gemini 圖片燈箱有「下載」選項，但頁面下載事件等待逾時、UI 操作在送出前逾時；Gemini 對話已保留供手動匯出，依 EXP-0011 仍以 `external_pending` 處理。
 - [x] 查核 Google 現行一般 Terms、Gemini Apps 專屬政策清單及生成式 AI 禁用政策；Google 不主張原創生成輸出所有權，但不代表參考圖片或既有角色衍生作品已取得發布權。
@@ -92,7 +94,8 @@
 - 選項只提供語氣差異，不改變情感進展或結局；主線不加好感度、行程或多結局。
 - 章節重玩不得更新主線進度游標；localStorage 失敗時不得讓畫面崩潰。
 - 正式素材需要來源/模型/Seed/授權紀錄和人工驗收；fallback、staged 或 placeholder 不算正式素材。
-- 每次生成含星野的圖都附原作遊戲參考畫面；CG 另附本專案 AU 立繪作造型連續參照。參考圖僅供生成輸入，不進 Repository；文字提示不能取代身份參考。
+- 每次生成含星野的圖都附同一張原作遊戲參考畫面；CG 只有在 AU 立繪通過人工相似度驗收後才加作第二參考。參考圖僅供生成輸入，不進 Repository；文字提示不能取代身份參考。
+- 含角色的生成圖需與原作參考並排核對臉型、瀏海/髮束、髮色髮長、眼神表情及身材比例；身份不夠明確即重生，不將未驗收首稿當作下一張 CG 的第二參考。
 - 生成工具不主張輸出所有權，不代表取得輸入參考或既有角色衍生作品的公開權利；依 EXP-0010 逐項檢查並保持 `external_pending`。
 - 每次改引擎、劇本契約、素材匯入或權利標記前，先檢索相關 `experience/EXP-*`；修完新增驗證與卡片。
 - GitHub Actions 必須在發布前通過 `npm test`、`validate:story`、`validate:experience`、`assets:check`、`audio:check` 及 build。
