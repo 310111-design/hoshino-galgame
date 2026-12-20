@@ -28,3 +28,85 @@ export function selectBackgroundArt(scene, chapter) {
   }
   return "";
 }
+
+const BACKGROUNDS = new Set([
+  "classroom-spring", "school-gate-spring", "yuuei-slope-summer", "sea-summer",
+  "school-hallway-spring", "asanagi-park-spring", "asanagi-park-winter"
+]);
+const stageStates = new WeakMap();
+const imageCache = new Map();
+
+// CSS background images start loading only when their selector matches. Load and
+// decode first so switching the selector cannot expose the old scene while the
+// new image is still downloading. Failed loads are retried after leaving and
+// returning to the scene, rather than on every line of dialogue.
+function preloadBackground(src, document) {
+  if (imageCache.has(src)) return imageCache.get(src);
+  const promise = new Promise((resolve) => {
+    const ImageConstructor = document?.defaultView?.Image;
+    if (!ImageConstructor) { resolve(false); return; }
+    const image = new ImageConstructor();
+    image.onload = async () => {
+      try {
+        if (typeof image.decode === "function") await image.decode();
+        resolve(true);
+      } catch {
+        resolve(false);
+      }
+    };
+    image.onerror = () => resolve(false);
+    image.src = src;
+  });
+  imageCache.set(src, promise);
+  promise.then(
+    (ready) => { if (!ready && imageCache.get(src) === promise) imageCache.delete(src); },
+    () => { if (imageCache.get(src) === promise) imageCache.delete(src); }
+  );
+  return promise;
+}
+
+// The target is derived from the current scene, never from a save file. A
+// repeated render of the same target reuses the pending load; a later scene
+// invalidates its callbacks. The built-in illustration remains the fallback.
+export function renderBackgroundArt(stage, artId, { loadImage } = {}) {
+  if (!stage?.dataset) return Promise.resolve(false);
+  const target = BACKGROUNDS.has(artId) ? artId : "";
+  let state = stageStates.get(stage);
+  if (!state) {
+    state = { target: null, sequence: 0, pending: null, displayed: "" };
+    stageStates.set(stage, state);
+  }
+  if (state.target === target) return state.pending || Promise.resolve(!!target && state.displayed === target);
+
+  const sequence = ++state.sequence;
+  state.target = target;
+  state.pending = null;
+  state.displayed = "";
+  stage.dataset.sceneArt = "";
+  if (!target) {
+    delete stage.dataset.sceneLoading;
+    return Promise.resolve(false);
+  }
+
+  // Set this synchronously, before yielding to a network or decode operation.
+  stage.dataset.sceneLoading = "true";
+  const src = `./assets/backgrounds/${target}.webp`;
+  const load = loadImage || ((url) => preloadBackground(url, stage.ownerDocument));
+  const pending = Promise.resolve().then(() => load(src)).then((ready) => {
+    if (state.sequence !== sequence) return false;
+    state.pending = null;
+    state.displayed = ready ? target : "";
+    stage.dataset.sceneArt = state.displayed;
+    delete stage.dataset.sceneLoading;
+    return !!ready;
+  }, () => {
+    if (state.sequence !== sequence) return false;
+    state.pending = null;
+    state.displayed = "";
+    stage.dataset.sceneArt = "";
+    delete stage.dataset.sceneLoading;
+    return false;
+  });
+  state.pending = pending;
+  return pending;
+}

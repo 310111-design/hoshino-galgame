@@ -95,6 +95,33 @@ test('身體缺圖退回舊圖，臉缺圖保留身體且可在後續重試', as
   assert.equal(layer(b).children[1].attrs.visibility,'visible');
 });
 
+test('新立繪載入期間不閃出舊 SVG，失敗時才回退', async () => {
+  const wrap = createWrap();
+  let finish;
+  const body = new Promise(resolve => { finish = resolve; });
+  const loading = renderPortrait(wrap,chapter('classroom'),1,{loadImage:src=>src.includes('/outfits/')?body:ready()});
+  assert.equal(wrap.fallback.hidden,true);
+  assert.equal(layer(wrap),undefined);
+  finish(false);
+  assert.equal(await loading,false);
+  assert.equal(wrap.fallback.hidden,false);
+});
+
+test('換裝載入時不顯示舊圖，較早的失敗不會覆蓋新立繪', async () => {
+  const wrap = createWrap();
+  await renderPortrait(wrap,chapter('classroom'),1,{loadImage:ready});
+  let finish;
+  const body = new Promise(resolve => { finish = resolve; });
+  const slow = renderPortrait(wrap,chapter('birthday'),6,{loadImage:src=>src.includes('/outfits/')?body:ready()});
+  assert.equal(wrap.fallback.hidden,true);
+  assert.equal(layer(wrap),undefined);
+  assert.equal(await renderPortrait(wrap,chapter('confession'),2,{loadImage:ready}),true);
+  finish(false);
+  assert.equal(await slow,false);
+  assert.equal(wrap.fallback.hidden,true);
+  assert.match(layer(wrap).children[0].attrs.href,/yukata\.webp$/);
+});
+
 test('較早的非同步載入不能覆寫較晚的場景或 fallback', async () => {
   const wrap = createWrap();
   let resolveBody;

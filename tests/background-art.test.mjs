@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { STORY } from "../src/story.js";
-import { selectBackgroundArt } from "../src/background-art.js";
+import { renderBackgroundArt, selectBackgroundArt } from "../src/background-art.js";
 
 const sceneAt = (chapterId, location) => {
   const chapter = STORY.find((item) => item.id === chapterId);
@@ -12,6 +12,98 @@ const sceneAt = (chapterId, location) => {
   assert.ok(scene, `missing ${chapterId} / ${location}`);
   return [scene, chapter];
 };
+
+function deferred() {
+  let resolve, reject;
+  const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
+  return { promise, resolve, reject };
+}
+
+test("a new scene hides the previous backdrop until the requested image is ready", async () => {
+  const stage = { dataset: { sceneArt: "yuuei-slope-summer" } };
+  const image = deferred();
+  let loads = 0;
+  const loadImage = (src) => { loads++; assert.equal(src, "./assets/backgrounds/classroom-spring.webp"); return image.promise; };
+  const first = renderBackgroundArt(stage, "classroom-spring", { loadImage });
+  assert.equal(stage.dataset.sceneArt, "");
+  assert.equal(stage.dataset.sceneLoading, "true");
+  const repeated = renderBackgroundArt(stage, "classroom-spring", { loadImage });
+  assert.equal(repeated, first);
+  await Promise.resolve();
+  assert.equal(loads, 1);
+  image.resolve(true);
+  assert.equal(await first, true);
+  assert.equal(stage.dataset.sceneArt, "classroom-spring");
+  assert.equal(stage.dataset.sceneLoading, undefined);
+  assert.equal(await renderBackgroundArt(stage, "classroom-spring", { loadImage }), true);
+  assert.equal(loads, 1);
+});
+
+test("a late background cannot replace a newer scene or an intentional fallback", async () => {
+  const stage = { dataset: {} };
+  const firstImage = deferred(), secondImage = deferred();
+  const loadImage = (src) => src.includes("classroom") ? firstImage.promise : secondImage.promise;
+  const first = renderBackgroundArt(stage, "classroom-spring", { loadImage });
+  const second = renderBackgroundArt(stage, "sea-summer", { loadImage });
+  firstImage.resolve(true);
+  assert.equal(await first, false);
+  assert.equal(stage.dataset.sceneArt, "");
+  assert.equal(stage.dataset.sceneLoading, "true");
+  secondImage.resolve(true);
+  assert.equal(await second, true);
+  assert.equal(stage.dataset.sceneArt, "sea-summer");
+  const pending = deferred();
+  const third = renderBackgroundArt(stage, "asanagi-park-spring", { loadImage: () => pending.promise });
+  assert.equal(await renderBackgroundArt(stage, "", { loadImage }), false);
+  pending.resolve(true);
+  assert.equal(await third, false);
+  assert.equal(stage.dataset.sceneArt, "");
+  assert.equal(stage.dataset.sceneLoading, undefined);
+});
+
+test("a failed image releases the loading cover, uses the current fallback, and does not retry each line", async () => {
+  const stage = { dataset: {} };
+  let attempts = 0;
+  const loadImage = () => { attempts++; return Promise.reject(new Error("not available")); };
+  assert.equal(await renderBackgroundArt(stage, "school-gate-spring", { loadImage }), false);
+  assert.equal(stage.dataset.sceneArt, "");
+  assert.equal(stage.dataset.sceneLoading, undefined);
+  assert.equal(await renderBackgroundArt(stage, "school-gate-spring", { loadImage }), false);
+  assert.equal(attempts, 1);
+  await renderBackgroundArt(stage, "", { loadImage });
+  assert.equal(await renderBackgroundArt(stage, "school-gate-spring", { loadImage }), false);
+  assert.equal(attempts, 2);
+});
+
+test("the browser preload waits for decode before showing a background", async () => {
+  const decoded = deferred();
+  let image;
+  class FakeImage {
+    constructor() { image = this; }
+    set src(value) { this.url = value; }
+    decode() { return decoded.promise; }
+  }
+  const stage = { dataset: {}, ownerDocument: { defaultView: { Image: FakeImage } } };
+  const pending = renderBackgroundArt(stage, "school-hallway-spring");
+  await Promise.resolve();
+  assert.equal(image.url, "./assets/backgrounds/school-hallway-spring.webp");
+  image.onload();
+  await Promise.resolve();
+  assert.equal(stage.dataset.sceneLoading, "true");
+  assert.equal(stage.dataset.sceneArt, "");
+  decoded.resolve();
+  assert.equal(await pending, true);
+  assert.equal(stage.dataset.sceneArt, "school-hallway-spring");
+  assert.equal(stage.dataset.sceneLoading, undefined);
+});
+
+test("a browser image constructor failure falls back without leaving a loading cover", async () => {
+  class BrokenImage { constructor() { throw new Error("unavailable"); } }
+  const stage = { dataset: {}, ownerDocument: { defaultView: { Image: BrokenImage } } };
+  assert.equal(await renderBackgroundArt(stage, "asanagi-park-winter"), false);
+  assert.equal(stage.dataset.sceneArt, "");
+  assert.equal(stage.dataset.sceneLoading, undefined);
+});
 
 test("background illustrations follow the real story's place, season and weather", () => {
   assert.equal(selectBackgroundArt(...sceneAt("classroom", "汐見丘高校・二年 B 班")), "classroom-spring");

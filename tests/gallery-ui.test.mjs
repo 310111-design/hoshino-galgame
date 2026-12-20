@@ -30,6 +30,7 @@ class Element {
   }
   remove() { if (this.parent) this.parent.children.splice(this.parent.children.indexOf(this), 1); this.parent = null; }
   setAttribute(name, value) { this.attributes[name] = value; }
+  removeAttribute(name) { delete this.attributes[name]; }
   addEventListener(type, callback) { (this.listeners[type] ||= []).push(callback); }
   dispatch(type, extra = {}) {
     const event = { target: this, preventDefault() {}, stopPropagation() {}, ...extra };
@@ -156,9 +157,13 @@ test("a missing story image falls back to the scene without repeated requests", 
   const assets = { road: [{ id: "base", label: "原畫", src: "./assets/cg/missing.webp", alt: "回家的路" }] };
   renderStoryCG(stage, chapter, 1, assets);
   const image = byClass(stage, "story-cg");
+  const frame = byClass(stage, "story-cg-frame");
+  assert.ok(frame, "an opaque frame covers the old scene while the CG loads");
+  assert.equal(frame.attributes["aria-busy"], "true");
   assert.equal(image.hidden, true);
   image.dispatch("error");
   assert.equal(byClass(stage, "story-cg"), undefined);
+  assert.equal(byClass(stage, "story-cg-frame"), undefined);
   renderStoryCG(stage, chapter, 2, assets);
   assert.equal(byClass(stage, "story-cg"), undefined);
   // A fresh stage, such as after a page reload, can retry the file.
@@ -167,6 +172,48 @@ test("a missing story image falls back to the scene without repeated requests", 
   assert.ok(byClass(newStage, "story-cg"));
   byClass(newStage, "story-cg").dispatch("load");
   assert.equal(byClass(newStage, "story-cg").hidden, false);
+  assert.equal(byClass(newStage, "story-cg-frame").attributes["aria-busy"], undefined);
+});
+
+test("late CG loads or failures cannot expose or remove the next scene's frame", () => {
+  const stage = setup();
+  const chapter = STORY.find((item) => item.id === "prologue");
+  const asset = (id) => ({ road: [{ id, label: "原畫", src: `./assets/cg/${id}.webp`, alt: id }] });
+  renderStoryCG(stage, chapter, 1, asset("first"));
+  const first = byClass(stage, "story-cg");
+  renderStoryCG(stage, chapter, 1, asset("second"));
+  const second = byClass(stage, "story-cg");
+  const frame = byClass(stage, "story-cg-frame");
+  assert.notEqual(first, second);
+  first.dispatch("load");
+  first.dispatch("error");
+  assert.equal(byClass(stage, "story-cg-frame"), frame);
+  assert.equal(second.hidden, true);
+  assert.equal(frame.attributes["aria-busy"], "true");
+  second.dispatch("load");
+  assert.equal(second.hidden, false);
+  renderStoryCG(stage, chapter, 0, asset("second"));
+  assert.equal(byClass(stage, "story-cg-frame"), undefined);
+  second.dispatch("error");
+  assert.equal(byClass(stage, "story-cg-frame"), undefined);
+});
+
+test("a late error from a removed CG does not prevent a later retry", () => {
+  const stage = setup();
+  const chapter = STORY.find((item) => item.id === "prologue");
+  const assets = { road: [{ id: "base", label: "原畫", src: "./assets/cg/base.webp", alt: "回家的路" }] };
+  renderStoryCG(stage, chapter, 1, assets);
+  const previous = byClass(stage, "story-cg");
+  renderStoryCG(stage, chapter, 0, assets);
+  assert.equal(byClass(stage, "story-cg-frame"), undefined);
+  previous.dispatch("error");
+  renderStoryCG(stage, chapter, 1, assets);
+  const retry = byClass(stage, "story-cg");
+  assert.ok(retry);
+  assert.notEqual(retry, previous);
+  assert.equal(retry.hidden, true);
+  retry.dispatch("load");
+  assert.equal(retry.hidden, false);
 });
 
 test("the supplied beach CG appears in the unlocked gallery and the matching story scene", () => {

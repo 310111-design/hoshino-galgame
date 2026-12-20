@@ -1,4 +1,18 @@
 /* The fallback art stays in place when no matching illustration is available. */
+/* Do not transition from a previous CSS backdrop when the scene changes. */
+.stage-sky { transition: none; }
+
+/* Cover the previous/default backdrop until the requested image has decoded. */
+.stage[data-scene-loading="true"]::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #263546;
+  pointer-events: none;
+}
+
 .stage[data-scene-art]:not([data-scene-art=""]) .stage-sky {
   background-position: center;
   background-repeat: no-repeat;

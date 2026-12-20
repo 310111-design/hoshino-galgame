@@ -42,12 +42,16 @@ function preload(src, document) {
   return promise;
 }
 
-function restoreFallback(state) {
+function clearLayer(state) {
   state.svg?.remove();
   state.svg = null;
   state.face = null;
   state.current = null;
   state.faceReady = false;
+}
+
+function restoreFallback(state) {
+  clearLayer(state);
   state.fallback.hidden = false;
 }
 
@@ -103,13 +107,17 @@ export async function renderPortrait(wrap, chapter, index, { expression, loadIma
     state.faceReady = faceReady;
     return true;
   }
-  restoreFallback(state);
+  // Do not expose the old placeholder while the new body is downloading.
+  // It remains available if loading actually fails or no outfit is mapped.
+  clearLayer(state);
+  state.fallback.hidden = true;
   const [bodyResult, faceResult] = await Promise.allSettled([
     Promise.resolve().then(() => load(look.bodySrc)), Promise.resolve().then(() => load(look.faceSrc))
   ]);
   const bodyReady = bodyResult.status === 'fulfilled' && !!bodyResult.value;
   const faceReady = faceResult.status === 'fulfilled' && !!faceResult.value;
-  if (state.seq !== seq || !bodyReady) return false;
+  if (state.seq !== seq) return false;
+  if (!bodyReady) { restoreFallback(state); return false; }
   showLayer(wrap, state, look, faceReady);
   return true;
 }

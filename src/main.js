@@ -2,7 +2,7 @@ import { STORY, MEMORIES, GAME_COPY } from "./story.js";
 import { formatSettingValue, normalizeTextSize } from "./settings.js";
 import { createSaveSlot, persistMainRun, readStoredState, restoreSaveSlot, writeStoredState } from "./progress-state.js";
 import { manageGalleryDialog, mountGallery, renderStoryCG } from "./gallery.js";
-import { selectBackgroundArt } from "./background-art.js";
+import { renderBackgroundArt, selectBackgroundArt } from "./background-art.js";
 import { renderPortrait } from "./portrait.js";
 
 const PROGRESS_KEY = "hoshino-galgame-progress-v1";
@@ -317,7 +317,7 @@ function setScene(sceneNode) {
   $("scene-location").textContent = sceneNode.location || "";
   $("scene-period").textContent = sceneNode.time || "";
   const chapterData = STORY[activeRun.chapterIndex];
-  stage.dataset.sceneArt = selectBackgroundArt(sceneNode, chapterData);
+  renderBackgroundArt(stage, selectBackgroundArt(sceneNode, chapterData));
   const dateValue = sceneNode.date || chapterData?.date;
   const date = dateValue ? new Date(dateValue + "T12:00:00Z") : null;
   $("story-date").textContent = date && !Number.isNaN(date.valueOf())

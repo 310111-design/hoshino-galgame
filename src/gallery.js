@@ -67,27 +67,41 @@ export function getCGForNode(chapter, nodeIndex, assets = CG_ASSETS) {
 const failedStoryImages = new WeakMap();
 export function renderStoryCG(stage, chapter, nodeIndex, assets = CG_ASSETS) {
   const active = getCGForNode(chapter, nodeIndex, assets);
-  let image = stage.querySelector(".story-cg");
+  let frame = stage.querySelector(".story-cg-frame");
   if (!active) {
-    image?.remove();
+    frame?.remove();
     return;
   }
   const { cue, variant } = active;
   const key = cue.id + ":" + variant.id + ":" + variant.src;
   if (!failedStoryImages.has(stage)) failedStoryImages.set(stage, new Set());
   const failed = failedStoryImages.get(stage);
-  if (failed.has(key)) { image?.remove(); return; }
-  if (image?.dataset.cgKey === key) return;
-  image?.remove();
-  image = document.createElement("img");
+  if (failed.has(key)) { frame?.remove(); return; }
+  if (frame?.dataset.cgKey === key) return;
+  frame?.remove();
+  // Keep the previous scene hidden while the CG downloads. Each frame owns
+  // its image, so a late event from a removed frame cannot affect a new one.
+  frame = document.createElement("div");
+  frame.className = "story-cg-frame";
+  frame.dataset.cgKey = key;
+  frame.setAttribute("aria-busy", "true");
+  const image = document.createElement("img");
   image.className = "story-cg";
-  image.dataset.cgKey = key;
   image.alt = variant.alt;
   image.hidden = true;
-  image.addEventListener("load", () => { image.hidden = false; }, { once: true });
-  image.addEventListener("error", () => { failed.add(key); image.remove(); }, { once: true });
+  image.addEventListener("load", () => {
+    if (stage.querySelector(".story-cg-frame") !== frame) return;
+    image.hidden = false;
+    frame.removeAttribute("aria-busy");
+  }, { once: true });
+  image.addEventListener("error", () => {
+    if (stage.querySelector(".story-cg-frame") !== frame) return;
+    failed.add(key);
+    frame.remove();
+  }, { once: true });
+  frame.append(image);
+  stage.append(frame);
   image.src = variant.src;
-  stage.append(image);
 }
 
 function element(tag, className = "", text) {
