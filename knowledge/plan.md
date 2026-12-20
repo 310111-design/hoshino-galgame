@@ -9,9 +9,9 @@
 
 - Repository：[310111-design/hoshino-galgame](https://github.com/310111-design/hoshino-galgame)
 - GitHub Pages：[正式遊玩網址](https://310111-design.github.io/hoshino-galgame/)
-- 最新已發布提交：`fc35cf56d6ac7d98f5e0cb241c0be40779c4eb18`（`main`）；GitHub Actions run #4 成功。`src/progress-state.js` 已納入正式建置。
+- 最新已發布提交：`1a23274c04cd98b0e849061bba24f227747bfda7`（`main`）；GitHub Actions run #6 成功。線性存檔防護及三月回家路場景均已發布。
 - 正式站冒煙：首頁、新遊戲、對話推進、手動存檔、重新整理後顯示「繼續遊戲」並恢復進度均已在桌面瀏覽器確認。
-- 本輪驗證：fc35cf5 完整套件 15/15 通過；三月場景修正後故事測試 5/5 通過，劇本 15 章/374 節點與 8 張經驗卡校驗成功。
+- 本輪驗證：fc35cf5 完整套件 15/15 通過；三月場景修正後故事測試 5/5 通過，Actions run #6 完整驗證/建置/部署成功；正式 `story.js` HTTP 200 且含夕映坂轉場。
 - 手機 390x844 直向與 844x390 橫向視窗的本機版型已驗收；iPhone Safari、Android Chrome、iPad 真機仍待設備實測。
 
 ## 核心目標
@@ -26,7 +26,7 @@
 | 2. 全年主線劇本 | 完成初版 | 15 章（含序幕）、14 章順時序主線、374 個場景/對話/訊息/選項/回憶節點 | 仍可做台詞潤稿；不等於正式編輯驗收 |
 | 3. 網頁遊戲核心 | 已實作並完成正式站冒煙 | 原生 HTML/CSS/JS；閱讀、選項、回憶、章節重玩、歷史、設定、存讀檔 | 完整長流程和各項邊界情況仍需逐項重玩 |
 | 4. 知識庫與驗證 | 本輪完成 | 結構化 EXP 卡、索引、劇本/素材/語音校驗、Node 測試 | 後續修 bug 時持續回流經驗 |
-| 5. Pages 建置與 CI | 已發布 | workflow 自動驗證、由 `src/` 乾淨建置 `site/`；`d5c8a8f` 的 Actions 部署成功 | 後續每次 push 仍需檢查部署結果 |
+| 5. Pages 建置與 CI | 已發布 | workflow 自動驗證、由 `src/` 乾淨建置 `site/`；`1a23274` 的 Actions 部署成功 | 後續每次 push 仍需檢查部署結果 |
 | 6. 跨尺寸介面驗收 | 瀏覽器視窗冒煙通過 | 桌機、390x844 直向、844x390 橫向已驗；短螢幕首頁已修正 | iPhone Safari、Android Chrome、iPad 真機尚待設備 |
 | 7. 美術、Live2D、正式語音 | 外部待補 | 原創 SVG/CSS fallback、PixAI/Gemini 工單、盲測包及 manifest | 正式插畫、Live2D 綁定、授權錄音均未提供/未驗收 |
 
