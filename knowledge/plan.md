@@ -3,15 +3,15 @@
 企劃版本：1.0  
 知識庫版本：1.1  
 更新日期：2026-12-20  
-更新狀態：正式站最新 Pages 工作流程 run #9 成功；本輪查核 Gemini 角色參考流程與現行 Google 條款，素材發布權仍待確認。
+更新狀態：正式站最新 Pages 工作流程 run #10 成功；本輪固定星野角色參考流程、重查 Google 條款並記錄 Gemini 匯出限制，素材發布權仍待確認。
 
 ## 最近發布
 
 - Repository：[310111-design/hoshino-galgame](https://github.com/310111-design/hoshino-galgame)
 - GitHub Pages：[正式遊玩網址](https://310111-design.github.io/hoshino-galgame/)
-- 最新已部署提交：`25fac48216411d89d3921eba8370a8984aed0980`（`main`）；[GitHub Actions run #9 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50579892530)。最近的遊戲程式變更 `1a23274`（線性存檔防護及三月回家路場景）已包含在其後成功部署的版本中。
+- 最新已部署提交：`13d7825f902e1d41f0106c45b5f95fa47be19712`（`main`）；[GitHub Actions run #10 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50581146751)。最近的遊戲程式變更 `1a23274`（線性存檔防護及三月回家路場景）已包含在此部署版本中。
 - 正式站冒煙：首頁、新遊戲、對話推進、手動存檔、重新整理後顯示「繼續遊戲」並恢復進度均已在桌面瀏覽器確認。
-- 本輪工作樹驗證：`npm test` 16/16、劇本 15 章/374 節點、經驗庫 10 卡、素材 manifest 4 項皆如預期待匯出、語音 manifest 15 項待授權審查、Pages build 8 個必要檔案。Actions run #9 在上一提交 `25fac48` 上成功部署；2026-12-20 04:25 UTC 正式首頁 HTTP 200。
+- 本輪工作樹驗證：`npm test` 16/16、劇本 15 章/374 節點、經驗庫 11 卡、素材 manifest 4 項皆如預期待匯出、語音 manifest 15 項待授權審查、Pages build 8 個必要檔案。Actions run #10 在 `13d7825` 上成功部署；2026-12-20 04:38 UTC 正式首頁 HTTP 200（`Last-Modified` 04:31:25 UTC）。
 - 手機 390x844 直向與 844x390 橫向視窗的本機版型已驗收；iPhone Safari、Android Chrome、iPad 真機仍待設備實測。
 
 ## 核心目標
@@ -26,7 +26,7 @@
 | 2. 全年主線劇本 | 完成初版 | 15 章（含序幕）、14 章順時序主線、374 個場景/對話/訊息/選項/回憶節點 | 仍可做台詞潤稿；不等於正式編輯驗收 |
 | 3. 網頁遊戲核心 | 已實作並完成正式站冒煙 | 原生 HTML/CSS/JS；閱讀、選項、回憶、章節重玩、歷史、設定、存讀檔 | 完整長流程和各項邊界情況仍需逐項重玩 |
 | 4. 知識庫與驗證 | 本輪完成 | 結構化 EXP 卡、索引、劇本/素材/語音校驗、Node 測試 | 後續修 bug 時持續回流經驗 |
-| 5. Pages 建置與 CI | 已發布 | workflow 自動驗證、由 `src/` 乾淨建置 `site/`；`25fac48` 的 Actions run #9 成功 | 後續每次 push 仍需檢查部署結果 |
+| 5. Pages 建置與 CI | 已發布 | workflow 自動驗證、由 `src/` 乾淨建置 `site/`；`13d7825` 的 Actions run #10 成功 | 後續每次 push 仍需檢查部署結果 |
 | 6. 跨尺寸介面驗收 | 瀏覽器視窗冒煙通過 | 桌機、390x844 直向、844x390 橫向已驗；短螢幕首頁已修正 | iPhone Safari、Android Chrome、iPad 真機尚待設備 |
 | 7. 美術、Live2D、正式語音 | Gemini 四張圖已生成及目視；匯出/授權待補 | 原創 SVG/CSS fallback、角色參考工單與 Gemini 產圖紀錄 | 生成 PNG 尚未進 Repository；CG 1344×756 未達目標；Live2D 綁定與授權語音未提供 |
 
@@ -43,8 +43,8 @@
 - [x] 建立結構化經驗庫、PixAI/Gemini 工單、15 句合法聲音盲測文案及外部素材匯入門檻。
 - [x] 手機直向/橫向基本遊玩、存檔後重新整理續讀和設定頁已在隔離測試 origin 驗證；修正自動播放秒數錯顯示為百分比的問題。
 - [x] Pages 公開站橫向首頁版型修正已本機視窗驗收；844x390 五顆選單按鈕全部在首屏可見、無頁面溢出。
-- [x] 再次確認 main 的 GitHub Actions run #9 對提交 `25fac48` 完整成功，正式 Pages 首頁回應 HTTP 200。
-- [x] 本輪執行 `npm test`（16/16）、`validate:story`（374 節點）、`validate:experience`（10 卡）、`assets:check`、`audio:check` 及 `build`；全部成功。
+- [x] 確認 main 的 GitHub Actions run #10 對提交 `13d7825` 完整成功，正式 Pages 首頁於部署後回應 HTTP 200。
+- [x] 本輪執行 `npm test`（16/16）、`validate:story`（374 節點）、`validate:experience`（11 卡）、`assets:check`、`audio:check` 及 `build`；全部成功。
 
 ## 下一階段路線圖
 
@@ -75,6 +75,7 @@
 - [x] 以 Gemini 製作並目視春日教室、夕映坂和星野生日回憶 CG；提示沿用汐見市地點、季節和 UI 留白。
 - [x] 依使用者再次強調的要求，為星野立繪及每張含星野的 CG 附原作遊戲角色畫面作身份參考；角色辨識不能只靠文字提示，AU 造型亦沿用同一立繪作一致性參照。
 - [ ] 將四張 Gemini 生成 PNG 下載到 `inbox_art/from_gemini/`，記錄實際尺寸和來源後執行 `npm run assets:import`。目前 Gemini 顯示下載完成但檔案未出現在本機專案；瀏覽器自動審查拒絕存取 `chrome://downloads/`，故保留 Gemini 對話供手動匯出，不用間接方式讀取瀏覽器下載區。
+- [ ] 匯出限制已重試：Gemini 圖片燈箱有「下載」選項，但頁面下載事件等待逾時、UI 操作在送出前逾時；Gemini 對話已保留供手動匯出，依 EXP-0011 仍以 `external_pending` 處理。
 - [x] 查核 Google 現行一般 Terms、Gemini Apps 專屬政策清單及生成式 AI 禁用政策；Google 不主張原創生成輸出所有權，但不代表參考圖片或既有角色衍生作品已取得發布權。
 - [ ] 確認實際帳戶/產品方案、角色參考來源權利及衍生作品公開範圍；CG 目前 1344×756，需重生或合法放大至 manifest 最低 1600×900，才可匯入。
 - [ ] 人工驗收構圖、原創性、裁切、透明邊緣、空間一致性和授權後，才把 manifest 狀態改為 `verified` 並接入遊戲。

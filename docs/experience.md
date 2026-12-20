@@ -14,6 +14,7 @@
 | EXP-0008 | engine_ui | Pages 部署需核對提交、Actions 與正式站存檔續讀 | active | 2026-12-20 | `experience/engine_ui/EXP-0008-pages-live-smoke-verification.json` |
 | EXP-0009 | art_live2d | 既有角色參考圖鎖定 Gemini 生成辨識度 | active | 2026-12-20 | `experience/art_live2d/EXP-0009-gemini-character-reference.json` |
 | EXP-0010 | research | 生成內容不主張所有權不等於取得參考圖權利 | active | 2026-12-20 | `experience/research_snapshots/EXP-0010-gemini-output-and-reference-rights.json` |
+| EXP-0011 | art_live2d | Gemini 圖片可見不代表已匯出到專案 | active | 2026-12-20 | `experience/art_live2d/EXP-0011-gemini-image-export-handoff.json` |
 
 ## 修改前快速檢索
 
@@ -25,6 +26,7 @@
 
 - `experience/research_snapshots/2026-12-20-platform-and-licensing.md`：官方文件檢索結果、可執行結論與重新查核限制。
 - EXP-0010：Google 不主張生成輸出所有權不等於角色參考素材或衍生作品已取得公開權；每張含星野的圖仍使用一致身份參考，素材保持 `external_pending`。
+- EXP-0011：Gemini 圖片/下載選項可見不等於本機取得檔案；須確認四張 PNG 真正出現在收件匣後才開始匯入。
 - 本機已驗證的技術決定以 `knowledge/decision.md` 和各 EXP 卡為準。服務條款和授權不能靠舊快照推定；素材發布前須重查。
 
 2026-12-20 Gemini 工作階段使用 Hoshino 遊戲立繪作身份參考，已生成並目視星野 AU 立繪、春日教室、夕映坂及生日 CG。PNG 尚未匯入；生日 CG 預覽為 1344×756，低於 manifest 門檻。下載/權利/尺寸限制記於 D-014 和 `prompts/gemini_runs/2026-12-20-hoshino-art.md`。
