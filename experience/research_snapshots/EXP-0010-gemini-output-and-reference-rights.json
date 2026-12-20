@@ -1,0 +1,17 @@
+{
+  "id": "EXP-0010",
+  "domain": "research",
+  "title": "生成內容不主張所有權不等於取得參考圖權利",
+  "date_verified": "2026-12-20",
+  "status": "active",
+  "context": "以 Gemini 生成既有遊戲角色的現代校園 AU 插畫，並按使用者要求附上原作遊戲立繪作身份參考以維持角色辨識度。",
+  "symptom_or_risk": "把 Google 不主張原創生成內容所有權，誤讀為上傳者必然擁有輸入圖與衍生角色圖的發布或商用權利。",
+  "root_cause": "平台生成輸出條款、上傳者對輸入素材的權利、第三方角色/圖像權利，以及使用者帳戶和發布方式的適用條款屬於不同層次。",
+  "solution_and_guardrail": "每次生成含星野的立繪或 CG 都附同一原作遊戲角色圖作視覺身份錨點，並可附先前 AU 立繪校準造型；不可只靠文字描述，也不可把原作參考圖放入 Repository 或網站。記錄來源與提示；生成輸出在帳戶/產品條款、參考素材權利、衍生作品公開範圍、解析度及人工驗收均確認前維持 external_pending。",
+  "verification": "2026-12-20 查閱 Google 台灣版 Terms of Service（頁面生效日 2026-07-30）：Google 不主張原創生成內容所有權，但使用者上傳內容前須有必要權利，且其他人的內容未經許可或法律允許不得使用；Gemini Apps 服務清單列出一般 Terms 和 Generative AI Prohibited Use Policy，後者禁止侵害他人智慧財產。舊版 Generative AI Additional Terms 頁已標示自 2024-05-22 起不再適用，除非簽約商業夥伴協議引用。來源：`experience/research_snapshots/2026-12-20-platform-and-licensing.md`。",
+  "reusable_scope": [
+    "Gemini 或其他生成工具製作既有動畫/遊戲角色參考圖的同人 AU 插畫",
+    "角色立繪、表情差分與含角色劇情 CG 的一致性提示流程",
+    "公開發布前區分生成平台輸出規則、參考圖權利與衍生作品權利"
+  ]
+}

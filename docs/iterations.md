@@ -1,5 +1,14 @@
 # 迭代紀錄
 
+## 2026-12-20｜固定角色參考流程並重查 Gemini 條款
+
+- 使用者再次明確要求以外部圖片/原作遊戲角色畫面作參考，避免生成結果變成通用粉髮角色。已確認既有 Gemini 對話附上 Hoshino 遊戲立繪；AU 立繪及生日 CG 提示都沿用該身份錨點。
+- 將後續要求寫入 `prompts/gemini_jobs.md`、`knowledge/art.md` 和 `knowledge/plan.md`：星野每張角色圖/CG 都附同一原作參考，CG 再附 AU 立繪；背景參考只作鏡頭/光線線索，不照抄圖像。
+- 重查 Google 台灣版 Terms（2026-07-30 生效）、Gemini Apps 專屬條款清單和 2024-12-17 的 Prohibited Use Policy。Google 不主張原創生成輸出所有權，但輸入參考及既有角色的公開權利未因此解決；新增 EXP-0010，四張圖維持 `external_pending`。
+- GitHub Actions run #9 在 `25fac48216411d89d3921eba8370a8984aed0980` 完整成功，Pages 正式首頁 HTTP 200。完整產品校驗與本輪推送結果列於本次迭代提交記錄。
+- 本輪本機驗證：`npm test` 16/16；`validate:story` 15 章/374 節點；`validate:experience` 10 卡；`assets:check` 4 項待匯出；`audio:check` 15 項待人工授權審查；`build` 成功產生 8 個必要檔案；`git diff --check` 無格式錯誤。
+- 適用範圍：既有動畫/遊戲角色的圖像一致性、Gemini 生成素材匯入，以及公開發布前的來源權利檢查。
+
 ## 2026-12-20｜依使用者指示加入 Gemini 角色圖像參考
 
 - 首次文字提示只產生一般粉髮角色，使用者指出與指定角色不一致，要求參考原作角色圖。

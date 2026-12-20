@@ -3,7 +3,7 @@
 ## 執行資訊
 
 - 工具：已登入的 Gemini；模式顯示 `Gemini Auto`，生成狀態顯示 `Nano Banana 3`。
-- 參考來源：Blue Archive Wiki `File:Hoshino_00.png`（遊戲角色立繪），[檔案頁](https://bluearchive.wiki/wiki/File:Hoshino_00.png)。依使用者明確指示，原圖只上傳為身份參考，沒有放進本 Repository。
+- 參考來源：Blue Archive Wiki `File:Hoshino_00.png`（原作遊戲角色立繪的第三方 Wiki 鏡像），[檔案頁](https://bluearchive.wiki/wiki/File:Hoshino_00.png)。依使用者明確指示，原圖只上傳為身份參考，沒有放進本 Repository；該檔案頁不代表取得素材或衍生作品發布權。
 - 生成日期：2026-12-20。Google 帳戶方案、地區適用條款和由既有角色參考圖衍生的發布權利未核實。
 - 生成圖仍在 Gemini 對話中；匯出檔尚未到達本機 `inbox_art/from_gemini/`，所以均維持 `external_pending`。
 
