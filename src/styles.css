@@ -99,6 +99,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex="0"]:
 .speaker-name:empty { display: none; }
 .chapter-name { color: rgba(255,255,255,.45); font-size: .73rem; letter-spacing: .08em; }
 .dialog-text { min-height: 62px; font-family: "Noto Serif TC", "Songti TC", serif; font-size: clamp(1.02rem, 1.4vw, 1.24rem); line-height: 1.9; letter-spacing: .04em; white-space: pre-wrap; }
+html[data-text-size="0"] .dialog-text { font-size: clamp(.92rem, 1.1vw, 1.1rem); }
+html[data-text-size="2"] .dialog-text { font-size: clamp(1.16rem, 1.65vw, 1.45rem); }
+html[data-text-size="0"] .message-bubble { font-size: .9rem; }
+html[data-text-size="2"] .message-bubble { font-size: 1.16rem; }
 .dialog-box[data-speaker="星野"] .speaker-name { color: #f4c1cc; }
 .dialog-box[data-speaker="主角"] .speaker-name { color: #bdd8eb; }
 .dialog-box[data-speaker="旁白"] .speaker-name { color: #e6d4b6; }
@@ -197,6 +201,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex="0"]:
   .reading-area { padding: 0 8px max(7px,var(--safe-bottom)); }
   .dialog-box { min-height: 136px; padding: 13px 15px 9px; }
   .dialog-text { min-height: 66px; font-size: clamp(1rem, 4.4vw, 1.18rem); line-height: 1.72; }
+  html[data-text-size="0"] .dialog-text { font-size: clamp(.9rem, 3.8vw, 1.06rem); }
+  html[data-text-size="2"] .dialog-text { font-size: clamp(1.12rem, 4.9vw, 1.38rem); }
+  html[data-text-size="0"] .message-bubble { font-size: .92rem; }
+  html[data-text-size="2"] .message-bubble { font-size: 1.12rem; }
   .speaker-row { margin-bottom: 4px; }
   .choice-panel { padding: 9px 8px; }
   .choice-button { min-height: 46px; font-size: .9rem; }

@@ -1,5 +1,5 @@
 import { STORY, MEMORIES, GAME_COPY } from "./story.js";
-import { formatSettingValue } from "./settings.js";
+import { formatSettingValue, normalizeTextSize } from "./settings.js";
 import { createSaveSlot, persistMainRun, restoreSaveSlot } from "./progress-state.js";
 
 const PROGRESS_KEY = "hoshino-galgame-progress-v1";
@@ -21,6 +21,7 @@ const defaultSettings = {
   effects: 0.55,
   voice: 0,
   voiceEnabled: false,
+  textSize: 1,
   textSpeed: 38,
   autoDelay: 4,
   waitForVoice: true,
@@ -29,6 +30,7 @@ const defaultSettings = {
 
 let progress = readStorage(PROGRESS_KEY, defaults);
 let settings = readStorage(SETTINGS_KEY, defaultSettings);
+document.documentElement.dataset.textSize = String(normalizeTextSize(settings.textSize));
 let activeRun = progress.mainRun || structuredClone(defaults.mainRun);
 let replayMode = false;
 let typingTimer = null;
@@ -811,6 +813,7 @@ function openSettings() {
     ["音樂音量", "music"],
     ["音效音量", "effects"],
     ["瀏覽器語音朗讀", "voice"],
+    ["對話文字大小", "textSize"],
     ["文字速度", "textSpeed"],
     ["自動播放間隔", "autoDelay"]
   ];
@@ -820,14 +823,17 @@ function openSettings() {
     const input = document.createElement("input");
     input.type = "range";
     input.min = "0";
-    input.max = key === "textSpeed" ? "100" : key === "autoDelay" ? "8" : "1";
-    input.step = key === "textSpeed" || key === "autoDelay" ? "1" : ".05";
+    input.max = key === "textSize" ? "2" : key === "textSpeed" ? "100" : key === "autoDelay" ? "8" : "1";
+    input.step = key === "textSize" || key === "textSpeed" || key === "autoDelay" ? "1" : ".05";
     input.value = String(settings[key]);
     input.setAttribute("aria-label", label);
     const value = el("span", "setting-value", formatSettingValue(key, settings[key]));
+    input.setAttribute("aria-valuetext", value.textContent);
     input.addEventListener("input", () => {
       settings[key] = Number(input.value);
       value.textContent = formatSettingValue(key, settings[key]);
+      input.setAttribute("aria-valuetext", value.textContent);
+      if (key === "textSize") document.documentElement.dataset.textSize = String(normalizeTextSize(settings.textSize));
       if (key === "textSpeed" && isTyping) {
         const node = activeRun.injected || STORY[activeRun.chapterIndex].nodes[activeRun.nodeIndex];
         if (node?.text) startTypewriter(personalize(node.text));

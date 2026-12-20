@@ -1,0 +1,17 @@
+{
+  "id": "EXP-0014",
+  "domain": "engine_ui",
+  "title": "對話字級提供可保存的三段縮放",
+  "date_verified": "2026-12-20",
+  "status": "active",
+  "context": "Galgame 對話可能較長，桌機、手機及平板玩家需要不同閱讀字級。",
+  "symptom_or_risk": "只有文字逐字速度設定時，低視力或小螢幕玩家沒有遊戲內的閱讀字級調整。",
+  "root_cause": "既有 settings 只保存打字速度，對話與訊息文字沒有可存檔的縮放值。",
+  "solution_and_guardrail": "新增小/標準/大三段 `textSize` 設定，保存到既有 localStorage 設定物件；在 html data 屬性上套用桌面與手機各自的 CSS 字級，讓對話與訊息同步變化。用 `aria-valuetext` 呈現目前檔位。保留瀏覽器縮放，不更動劇本內容或自動播放速度。",
+  "verification": "`npm test` 驗證 -2/1.7/NaN 的 normalize 邊界和小/標準/大標籤；程式將檔位接到既有 localStorage 寫入、CSS data 屬性和 aria-valuetext。瀏覽器實際調整、重整保存、手機直向/橫向與超長節點驗收仍待可用瀏覽器工具。",
+  "reusable_scope": [
+    "Galgame 對話框與聊天訊息字級無障礙控制",
+    "使用 localStorage 保存簡化檔位的客戶端偏好",
+    "CSS media query 配合有限數量可驗證字級預設值"
+  ]
+}
