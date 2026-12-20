@@ -28,7 +28,7 @@
 | 4. 知識庫與驗證 | 本輪完成 | 結構化 EXP 卡、索引、劇本/素材/語音校驗、Node 測試 | 後續修 bug 時持續回流經驗 |
 | 5. Pages 建置與 CI | 已發布 | workflow 自動驗證、由 `src/` 乾淨建置 `site/`；`0e6c33c` 的 Actions 部署成功 | 後續每次 push 仍需檢查部署結果 |
 | 6. 跨尺寸介面驗收 | 瀏覽器視窗冒煙通過 | 桌機、390x844 直向、844x390 橫向已驗；短螢幕首頁已修正 | iPhone Safari、Android Chrome、iPad 真機尚待設備 |
-| 7. 美術、Live2D、正式語音 | 外部待補 | 原創 SVG/CSS fallback、PixAI/Gemini 工單、盲測包及 manifest | 正式插畫、Live2D 綁定、授權錄音均未提供/未驗收 |
+| 7. 美術、Live2D、正式語音 | Gemini 四張圖已生成及目視；匯出/授權待補 | 原創 SVG/CSS fallback、角色參考工單與 Gemini 產圖紀錄 | 生成 PNG 尚未進 Repository；CG 1344×756 未達目標；Live2D 綁定與授權語音未提供 |
 
 ## 已完成項目
 
@@ -69,7 +69,10 @@
 
 ### C. 外部素材及正式整合（不阻塞主線）
 
-- [ ] 將 PixAI/Gemini 生成檔放入 `inbox_art/from_pixai/` 或 `inbox_art/from_gemini/`，先檢 provenance 再 `npm run assets:import`。
+- [x] 依使用者指示，以原作遊戲角色立繪作 Gemini 身分參考，生成並目視星野現代高中 AU 立繪；原作參考檔只作提示輸入，不納入 Repository。
+- [x] 以 Gemini 製作並目視春日教室、夕映坂和星野生日回憶 CG；提示沿用汐見市地點、季節和 UI 留白。
+- [ ] 將四張 Gemini 生成 PNG 下載到 `inbox_art/from_gemini/`，記錄實際尺寸和來源後執行 `npm run assets:import`。目前 Gemini 顯示下載完成但檔案未出現在本機專案；瀏覽器自動審查拒絕存取 `chrome://downloads/`，故保留 Gemini 對話供手動匯出，不用間接方式讀取瀏覽器下載區。
+- [ ] 確認 Gemini 帳戶/產品方案、參考來源及輸出使用權；CG 目前 1344×756，需重生或合法放大至 manifest 最低 1600×900，才可匯入。
 - [ ] 人工驗收構圖、原創性、裁切、透明邊緣、空間一致性和授權後，才把 manifest 狀態改為 `verified` 並接入遊戲。
 - [ ] 使用盲測台詞比較有明確發布權利的原創聲線；填寫 `assets/vo_manifest.json` 後執行 `npm run audio:import`。
 - [ ] 對正式語音做逐項播放與混音檢查；不以瀏覽器裝置朗讀冒充錄製配音。

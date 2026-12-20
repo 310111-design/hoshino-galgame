@@ -22,6 +22,7 @@
 | EXP-0006 | engine_ui | 設定顯示值沿用實際單位，不套用百分比轉換 | active | 2026-12-20 | `src/settings.js`、`tests/settings-format.test.mjs` |
 | EXP-0007 | engine_ui | 短螢幕橫向首頁採緊湊雙欄並移除最小高度溢出 | active | 2026-12-20 | `src/styles.css`、844x390/390x844 手動驗收 |
 | EXP-0008 | engine_ui | Pages 部署需核對提交、Actions 與正式站存檔續讀 | active | 2026-12-20 | `.github/workflows/deploy-pages.yml`、`knowledge/plan.md` |
+| EXP-0009 | art_live2d | 既有角色參考圖鎖定 Gemini 生成辨識度 | active | 2026-12-20 | `prompts/gemini_jobs.md`、`assets/import_manifest.json` |
 
 卡片位於 `experience/engine_ui/`、`experience/story_consistency/` 和 `experience/research_snapshots/`；預留 `experience/art_live2d/`、`experience/audio_vo/`。驗證器檢查索引內卡片檔案、唯一 ID、欄位、日期、狀態和 reusable scope。
 
@@ -36,6 +37,8 @@
 企劃限定的語氣選項應在資料校驗時拒絕未知欄位，否則未來可能悄悄加入路線、好感度或結局旗標；目前全劇 22 個選項只使用 label/text/speaker/expression，`validate-story` 會阻擋分支欄位（EXP-0001）。
 
 場景連續性需同時核對內文移動、當前 `scene` 與 `memory.background`：三月收尾原本已說沿路回家，卻仍停在公園背景；在回家台詞前切至夕映坂，並將回憶背景設為 road，劇情文字不變（EXP-0002）。
+
+對既有角色只用文字描述時，Gemini 可能生成特徵相近但辨識度不足的通用角色。本輪使用者要求以原作遊戲立繪作身份參考，提示只鎖定臉部、淡粉白長髮、特徵髮束、金色半睜眼睛和慵懶表情；服裝、姿勢、場景仍依現代高中 AU 重新製作。對話中立繪、春日教室、夕映坂和生日 CG 均已目視；原圖不得進入 Repository。產圖記錄見 `prompts/gemini_runs/2026-12-20-hoshino-art.md`。匯出和發布權利未確認前仍保持 `external_pending`（EXP-0009）。
 
 ## 最新研究快照
 

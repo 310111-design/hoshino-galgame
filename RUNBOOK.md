@@ -6,8 +6,8 @@
 - 15 章/373 個節點的劇本以 `src/story.js` 為準；劇情對話演出維持傳統 Galgame 名稱列和對話框。
 - GitHub Actions workflow 位於 `.github/workflows/deploy-pages.yml`，對 `main` push 及手動觸發執行驗證、建置及 Pages 發布。
 - 瀏覽器視窗冒煙：390x844 和 844x390 已完成選項、存檔/續讀、設定頁和首頁檢查；橫向首頁修正後選單按鈕皆在首屏，真機 Safari/Chrome 仍待設備。
-- Pages 已啟用 GitHub Actions source，首次部署成功；Landscape 修正待 commit/push 和正式 URL 回歸。
-- 下一步：推送 landscape 修正至 `main`，再驗證正式 URL `https://310111-design.github.io/hoshino-galgame/`。
+- Pages 已啟用 GitHub Actions source，正式站可玩且桌面續讀冒煙通過；GitHub Pages 正式 URL：`https://310111-design.github.io/hoshino-galgame/`。
+- 下一步：使用者指定的 Gemini 四張圖（星野立繪、教室、夕映坂、生日 CG）已生成及目視；來源圖不進 Repository。下載檔需使用者從已保留 Gemini 對話手動匯出到 `inbox_art/from_gemini/`，生日 CG 須達 1600×900，之後才作尺寸、品質及權利審查。
 
 ## 常用指令
 
@@ -27,7 +27,7 @@ npm start
 ## 外部待補
 
 - PixAI：星野 AU 立繪、表情與服裝；依工單記下生成 provenance，勿使用未授權參考圖。
-- Gemini：汐見市場景背景和生日 CG；依工單鎖定虛構地標的視角/空間。
+- Gemini：星野 AU 立繪、春日教室、夕映坂夏景、生日 CG 已生成並在 Gemini 對話目視。下載檔目前未進工作區；生日 CG 預覽 1344×756 需重生/放大；全部輸出保留 `external_pending`，直到手動匯出、驗圖和權利核查。
 - Live2D：分層源檔、綁定、runtime 和授權尚未交付；維持 SVG fallback。
 - VO：15 筆候選台詞、提供者/方案/模型/生成日期與發布授權尚未核實；目前不配置 API Key。
 

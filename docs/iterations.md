@@ -1,5 +1,14 @@
 # 迭代紀錄
 
+## 2026-12-20｜依使用者指示加入 Gemini 角色圖像參考
+
+- 首次文字提示只產生一般粉髮角色，使用者指出與指定角色不一致，要求參考原作角色圖。
+- 以 Blue Archive Wiki 的 Hoshino 遊戲角色立繪作 Gemini 視覺身份參考，提示只保留髮色/髮束、臉部、金色半睜眼與慵懶神情，將服裝改成既定現代高中 AU。
+- 原始參考圖僅作 Gemini 輸入，沒有放進專案；Gemini Auto（頁面顯示 Nano Banana 3）已生成並逐張目視星野 AU 立繪、春日教室、夕映坂夏景及生日 CG。生日 CG 預覽為 1344×756，低於 manifest 的 1600×900。
+- Gemini 下載控制回報完成，但檔案沒有出現在專案收件匣或標準 Downloads；嘗試存取 `chrome://downloads/` 被瀏覽器 URL 政策拒絕，不透過其他方式讀取下載區。四張檔案仍待手動匯出，來源/產品條款亦待確認。
+- 新增 `prompts/gemini_runs/2026-12-20-hoshino-art.md`，同步 `prompts/gemini_jobs.md`、`assets/import_manifest.json`、`knowledge/plan.md`、`knowledge/decision.md` 與 EXP-0009。輸出維持 `external_pending`。
+- 適用範圍：使用者指定同人/既有角色的 AI 參考圖工作流；背景與 CG 仍須按汐見市位置、劇情與相應角色錨點獨立驗收。
+
 ## 2026-12-20｜結構化經驗庫、素材收件門檻與 Pages 建置閘門
 
 - 建立 `experience/index.json`、4 張具重用範圍和驗證指令的 EXP 卡，以及經驗庫完整性檢查。

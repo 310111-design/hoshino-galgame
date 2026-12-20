@@ -3,7 +3,7 @@
   "assets": [
     {
       "asset_id": "hoshino_portrait",
-      "tool": "pixai",
+      "tool": "gemini",
       "file_name": "hoshino_portrait.png",
       "target_path": "src/assets/imported/hoshino/portrait.png",
       "asset_type": "portrait",
@@ -11,8 +11,8 @@
       "min_height": 1536,
       "min_aspect": 0.45,
       "max_aspect": 0.9,
-      "seed_or_ref": "Record model, LoRA, seed and lawful reference provenance before import.",
-      "license_notes": "external_pending; verify model/LoRA and output-use terms before public distribution.",
+      "seed_or_ref": "Gemini identity reference: Blue Archive Wiki, File:Hoshino_00.png (game sprite), https://bluearchive.wiki/wiki/File:Hoshino_00.png; downloaded only for user-requested reference and not for repository inclusion. Record exact prompt and generation date.",
+      "license_notes": "external_pending; verify Gemini account/product output terms and reference-derived fan-work distribution rights before public distribution.",
       "status": "external_pending",
       "fallback_path": "src/assets/hoshino.svg"
     },

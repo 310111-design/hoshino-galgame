@@ -8,6 +8,7 @@
     "research_snapshots/EXP-0005-terms-snapshot-caveats.json",
     "engine_ui/EXP-0006-setting-unit-labels.json",
     "engine_ui/EXP-0007-short-landscape-home-fit.json",
-    "engine_ui/EXP-0008-pages-live-smoke-verification.json"
+    "engine_ui/EXP-0008-pages-live-smoke-verification.json",
+    "art_live2d/EXP-0009-gemini-character-reference.json"
   ]
 }
