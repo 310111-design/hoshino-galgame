@@ -32,3 +32,13 @@ test("story validation prevents branching and affection payloads in flavor choic
   assert.ok(errors.some((error) => error.includes("unsupported choice field nextChapter")));
   assert.ok(errors.some((error) => error.includes("unsupported choice field affectionDelta")));
 });
+
+test("march homecoming memory follows a road scene before its closing line", () => {
+  const chapter = STORY.find((item) => item.id === "march");
+  const roadIndex = chapter.nodes.findIndex((node) => node.type === "scene" && node.location === "夕映坂");
+  const closingIndex = chapter.nodes.findIndex((node) => node.type === "line" && node.text.includes("沿著常走的路回家"));
+  const memory = chapter.nodes.find((node) => node.type === "memory");
+
+  assert.ok(roadIndex >= 0 && roadIndex < closingIndex);
+  assert.equal(memory.background, "road");
+});

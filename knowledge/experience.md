@@ -15,7 +15,7 @@
 | ID | 領域 | 標題 | 狀態 | 驗證日期 | 關聯檔案 |
 |---|---|---|---|---|---|
 | EXP-0001 | story_consistency | 純線性主線與章節重玩存檔隔離 | active | 2026-12-20 | `knowledge/system.md`、`src/main.js`、`src/progress-state.js`、`tests/progress-state.test.mjs` |
-| EXP-0002 | engine_ui | 續讀時由已消耗場景還原目前背景 | active | 2026-12-20 | `src/main.js`、`tests/story-validation.test.mjs` |
+| EXP-0002 | engine_ui | 續讀時由已消耗場景還原目前背景 | active | 2026-12-20 | `src/main.js`、`src/story.js`、`tests/story-validation.test.mjs` |
 | EXP-0003 | engine_ui | 窄螢幕閱讀列採雙列排版並避免日期重複 | active | 2026-12-20 | `src/styles.css`、手機手動驗收待重跑 |
 | EXP-0004 | engine_ui | Pages 輸出目錄每次乾淨重建並驗必需素材 | active | 2026-12-20 | `tools/build-site.mjs`、workflow |
 | EXP-0005 | research | 工具/SDK 頁面可用性不等於素材發布權利已確認 | needs_recheck | 2026-12-20 | `experience/research_snapshots/2026-12-20-platform-and-licensing.md` |
@@ -34,6 +34,8 @@
 章節重玩安全除了人工回到主線確認，也要把「是否允許寫入」拆成可測的純狀態操作；本輪以 `persistMainRun`、`createSaveSlot`、`restoreSaveSlot` 鎖定主線游標與手動欄位隔離，並由建置契約確保新模組會進 Pages（EXP-0001）。
 
 企劃限定的語氣選項應在資料校驗時拒絕未知欄位，否則未來可能悄悄加入路線、好感度或結局旗標；目前全劇 22 個選項只使用 label/text/speaker/expression，`validate-story` 會阻擋分支欄位（EXP-0001）。
+
+場景連續性需同時核對內文移動、當前 `scene` 與 `memory.background`：三月收尾原本已說沿路回家，卻仍停在公園背景；在回家台詞前切至夕映坂，並將回憶背景設為 road，劇情文字不變（EXP-0002）。
 
 ## 最新研究快照
 
