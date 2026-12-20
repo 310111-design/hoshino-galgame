@@ -4,6 +4,8 @@ import { createSaveSlot, persistMainRun, readStoredState, restoreSaveSlot, write
 import { manageGalleryDialog, mountGallery, renderStoryCG } from "./gallery.js";
 import { renderBackgroundArt, selectBackgroundArt } from "./background-art.js";
 import { renderPortrait } from "./portrait.js";
+import { AUDIO_MANIFEST } from "./audio-manifest.js";
+import { createRecordedAudio, voiceKeyFor } from "./recorded-audio.js";
 
 const PROGRESS_KEY = "hoshino-galgame-progress-v1";
 const SETTINGS_KEY = "hoshino-galgame-settings-v1";
@@ -46,6 +48,14 @@ let audioContext = null;
 let musicTimer = null;
 let musicStep = 0;
 let liveAudio = [];
+let liveMusic = [];
+let audioStarted = false;
+let lastVoiceKey = "";
+const recordedAudio = createRecordedAudio({
+  onMusicUnavailable: (source) => {
+    if (source === AUDIO_MANIFEST.bgm[currentBackground()]) startSynthMusic();
+  }
+});
 
 function readStorage(key, fallback) {
   const result = readStoredState(() => localStorage, key, fallback);
@@ -192,8 +202,8 @@ function beginNewGame(name) {
   progress.mainRun = activeRun;
   replayMode = false;
   persistProgress();
-  beginAudio();
   showGame();
+  beginAudio();
 }
 
 function startChapter(index, asReplay = false) {
@@ -205,8 +215,8 @@ function startChapter(index, asReplay = false) {
     progress.mainRun = activeRun;
     persistProgress();
   }
-  beginAudio();
   showGame();
+  beginAudio();
 }
 
 function continueGame() {
@@ -220,34 +230,25 @@ function continueGame() {
   }
   replayMode = false;
   activeRun = progress.mainRun;
-  beginAudio();
   showGame();
+  beginAudio();
 }
 
 function beginAudio() {
-  if (settings.music <= 0 && settings.effects <= 0) return;
-  if (!audioContext) {
+  audioStarted = true;
+  if (!audioContext && (settings.music > 0 || settings.effects > 0)) {
     const Context = window.AudioContext || window.webkitAudioContext;
-    if (!Context) return;
-    try {
-      audioContext = new Context();
-    } catch {
-      return;
-    }
+    if (Context) try { audioContext = new Context(); } catch { /* recorded audio can still play */ }
   }
-  if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+  if (audioContext?.state === "suspended") audioContext.resume().then(applyMusicVolume).catch(() => {});
   applyMusicVolume();
-  if (!musicTimer && settings.music > 0) {
-    musicTimer = window.setInterval(playMusicNote, 3200);
-    playMusicNote();
-  }
 }
 
 function currentBackground() {
   return document.body.dataset.background || "classroom";
 }
 
-function playTone(frequency, duration, volume, wave = "sine", delay = 0) {
+function playTone(frequency, duration, volume, wave = "sine", delay = 0, music = false) {
   if (!audioContext || audioContext.state !== "running") return;
   const start = audioContext.currentTime + delay;
   const oscillator = audioContext.createOscillator();
@@ -262,7 +263,11 @@ function playTone(frequency, duration, volume, wave = "sine", delay = 0) {
   oscillator.start(start);
   oscillator.stop(start + duration + 0.03);
   liveAudio.push(oscillator);
-  oscillator.onended = () => { liveAudio = liveAudio.filter((item) => item !== oscillator); };
+  if (music) liveMusic.push(oscillator);
+  oscillator.onended = () => {
+    liveAudio = liveAudio.filter((item) => item !== oscillator);
+    liveMusic = liveMusic.filter((item) => item !== oscillator);
+  };
 }
 
 function playMusicNote() {
@@ -283,19 +288,34 @@ function playMusicNote() {
   const notes = scales[currentBackground()] || scales.classroom;
   const root = notes[musicStep % notes.length];
   const volume = 0.014 * settings.music;
-  playTone(root, 1.7, volume, "sine");
-  if (musicStep % 3 === 0) playTone(root / 2, 2.6, volume * 0.65, "triangle", 0.1);
+  playTone(root, 1.7, volume, "sine", 0, true);
+  if (musicStep % 3 === 0) playTone(root / 2, 2.6, volume * 0.65, "triangle", 0.1, true);
   musicStep += 1;
 }
 
-function applyMusicVolume() {
-  if (settings.music > 0 && !musicTimer && audioContext?.state === "running") {
+function startSynthMusic() {
+  if (audioStarted && settings.music > 0 && !musicTimer && audioContext?.state === "running") {
     musicTimer = window.setInterval(playMusicNote, 3200);
     playMusicNote();
-  } else if (settings.music <= 0 && musicTimer) {
-    window.clearInterval(musicTimer);
-    musicTimer = null;
   }
+}
+
+function stopSynthMusic() {
+  if (musicTimer) window.clearInterval(musicTimer);
+  musicTimer = null;
+  for (const oscillator of liveMusic) try { oscillator.stop(); } catch { /* already stopped */ }
+  liveMusic = [];
+}
+
+function applyMusicVolume() {
+  if (!audioStarted || settings.music <= 0) {
+    recordedAudio.stopMusic();
+    stopSynthMusic();
+    return;
+  }
+  const hasRecording = recordedAudio.setMusic(AUDIO_MANIFEST.bgm[currentBackground()], settings.music);
+  if (hasRecording) stopSynthMusic();
+  else startSynthMusic();
 }
 
 function playTap() {
@@ -312,6 +332,7 @@ function playNotification() {
 function setScene(sceneNode) {
   if (!sceneNode) return;
   document.body.dataset.background = sceneNode.background;
+  applyMusicVolume();
   const stage = $("stage");
   stage.className = "stage scene-" + sceneNode.background;
   $("scene-location").textContent = sceneNode.location || "";
@@ -408,6 +429,7 @@ function renderGame() {
   }
   renderStoryCG($("stage"), chapterData, activeRun.nodeIndex);
   if (activeRun.nodeIndex === -1) {
+    stopLineVoice();
     renderPortrait($("portrait-wrap"), chapterData, -1);
     renderChapterTitle(chapterData);
     return;
@@ -429,10 +451,12 @@ function renderGame() {
   renderPortrait($("portrait-wrap"), chapterData, activeRun.nodeIndex, { expression: node.expression });
 
   if (node.type === "choice") {
+    stopLineVoice();
     showChoice(node, chapterData);
     return;
   }
   if (node.type === "message") {
+    stopLineVoice();
     showMessage(node, chapterData);
     return;
   }
@@ -475,7 +499,7 @@ function showLine(node, chapterData) {
   $("dialog-box").dataset.speaker = node.speaker;
   $("dialog-text").textContent = "";
   recordNode(key, chapterData, node.speaker, text);
-  speakLine(node, text);
+  speakLine(node, text, chapterData);
   startTypewriter(text);
   $("live-region").textContent = (node.speaker || "") + "。" + text;
 }
@@ -509,12 +533,12 @@ function showChoice(node, chapterData) {
   $("read-progress").textContent = chapterData.title;
   const panel = $("choice-panel");
   panel.replaceChildren();
-  node.options.forEach((option) => {
+  node.options.forEach((option, optionIndex) => {
     const button = el("button", "choice-button", option.label);
     button.type = "button";
     button.addEventListener("click", (event) => {
       event.stopPropagation();
-      chooseOption(option);
+      chooseOption(option, optionIndex);
     });
     panel.append(button);
   });
@@ -523,12 +547,13 @@ function showChoice(node, chapterData) {
   $("live-region").textContent = personalize(node.prompt) + " 請選擇一個回答。";
 }
 
-function chooseOption(option) {
+function chooseOption(option, optionIndex) {
   activeRun.injected = {
     type: "line",
     speaker: option.speaker || "星野",
     text: personalize(option.text),
-    expression: option.expression || "smile"
+    expression: option.expression || "smile",
+    optionIndex
   };
   playTap();
   renderGame();
@@ -561,9 +586,31 @@ function finishTyping(text) {
   if (text !== undefined) $("dialog-text").textContent = text;
 }
 
-function speakLine(node, text) {
-  if (!settings.voiceEnabled || settings.voice <= 0 || node.speaker !== "星野" ||
-      !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
+function stopLineVoice() {
+  recordedAudio.stopVoice();
+  lastVoiceKey = "";
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+function speakLine(node, text, chapterData) {
+  if (node.speaker !== "星野") {
+    stopLineVoice();
+    return;
+  }
+  const key = voiceKeyFor(chapterData, activeRun.nodeIndex, activeRun.injected, personalize);
+  if (lastVoiceKey === key) return;
+  stopLineVoice();
+  lastVoiceKey = key;
+  if (!settings.voiceEnabled || settings.voice <= 0) return;
+  const browserFallback = () => {
+    if (lastVoiceKey !== key || !settings.voiceEnabled || settings.voice <= 0 ||
+        !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
+    speakBrowserLine(text);
+  };
+  recordedAudio.playVoice(AUDIO_MANIFEST.voices[key], settings.voice, browserFallback);
+}
+
+function speakBrowserLine(text) {
   try {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
@@ -584,7 +631,10 @@ function clearTimers() {
   autoTimer = null;
   toastTimer = null;
   isTyping = false;
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  stopLineVoice();
+  recordedAudio.stopMusic();
+  stopSynthMusic();
+  audioStarted = false;
 }
 
 function advance() {
@@ -675,6 +725,7 @@ function finishChapter() {
     activeRun = progress.mainRun;
     replayMode = false;
     showGame();
+    beginAudio();
   }));
   body.append(actions);
 }
@@ -796,7 +847,7 @@ function openSettings() {
   const settingsList = [
     ["音樂音量", "music"],
     ["音效音量", "effects"],
-    ["瀏覽器語音朗讀", "voice"],
+    ["角色語音音量", "voice"],
     ["對話文字大小", "textSize"],
     ["文字速度", "textSpeed"],
     ["自動播放間隔", "autoDelay"]
@@ -822,25 +873,31 @@ function openSettings() {
         const node = activeRun.injected || STORY[activeRun.chapterIndex].nodes[activeRun.nodeIndex];
         if (node?.text) startTypewriter(personalize(node.text));
       }
-      if (key === "music") applyMusicVolume();
+      if (key === "music" && !$("game-screen").hidden) beginAudio();
+      if (key === "voice") {
+        recordedAudio.setVoiceVolume(settings.voice);
+        if (settings.voice <= 0) stopLineVoice();
+        else if (!recordedAudio.isVoicePlaying()) lastVoiceKey = "";
+      }
       persistSettings();
     });
     row.append(input, value);
     body.append(row);
   });
   const voiceRow = el("label", "setting-row");
-  voiceRow.append(el("span", "", "啟用系統語音"));
+  voiceRow.append(el("span", "", "啟用角色語音"));
   const voiceToggle = document.createElement("input");
   voiceToggle.type = "checkbox";
   voiceToggle.checked = Boolean(settings.voiceEnabled);
-  voiceToggle.setAttribute("aria-label", "啟用瀏覽器語音朗讀");
+  voiceToggle.setAttribute("aria-label", "啟用角色語音");
   voiceToggle.addEventListener("change", () => {
     settings.voiceEnabled = voiceToggle.checked;
+    stopLineVoice();
     persistSettings();
   });
   voiceRow.append(voiceToggle, el("span", "setting-value", "選用"));
   body.append(voiceRow);
-  const note = el("p", "modal-copy", "語音朗讀使用裝置或瀏覽器提供的合成聲音，音色會因裝置而異。正式角色配音尚需取得授權的錄音素材。");
+  const note = el("p", "modal-copy", "有角色配音時優先播放配音；缺少音檔時使用裝置或瀏覽器的語音朗讀，音色會因裝置而異。");
   body.append(note);
   const controls = el("div", "modal-buttons");
   controls.append(makeButton("返回", closeModal));
@@ -855,6 +912,8 @@ function toggleAuto() {
   if (active) {
     autoTimer = window.setInterval(() => {
       if (isTyping) return;
+      if (settings.waitForVoice && (recordedAudio.isVoicePlaying() ||
+          ("speechSynthesis" in window && window.speechSynthesis.speaking))) return;
       const node = activeRun?.injected || STORY[activeRun?.chapterIndex]?.nodes[activeRun?.nodeIndex];
       if (!node || node.type === "choice" || $("modal-host").childElementCount) return;
       advance();

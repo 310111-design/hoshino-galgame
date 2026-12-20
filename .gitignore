@@ -6,3 +6,10 @@ site/
 # Unpublished input files are local only.
 inbox_art/from_*/*
 !inbox_art/from_*/.gitkeep
+
+# Local generation state can require manual review after interruption.
+assets/.elevenlabs-generation.lock
+assets/.elevenlabs-request-pending.json
+src/audio-manifest.js.next
+assets/elevenlabs-production.json.next
+src/assets/audio/**/*.partial

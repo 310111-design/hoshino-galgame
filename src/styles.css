@@ -80,6 +80,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex="0"]:
 .scene-effect.is-rain { opacity: .22; background: repeating-linear-gradient(105deg, transparent 0 28px, rgba(220,237,244,.58) 29px 30px, transparent 31px 45px); animation: rain 1s linear infinite; }
 .scene-effect.is-snow { opacity: .62; background-image: radial-gradient(circle, #fff 1px, transparent 2px), radial-gradient(circle, rgba(255,255,255,.8) 2px, transparent 3px); background-size: 62px 62px, 97px 97px; animation: snow 8s linear infinite; }
 .scene-effect.is-petals { opacity: .56; background-image: radial-gradient(ellipse, rgba(255,209,219,.88) 0 3px, transparent 4px); background-size: 62px 81px; animation: snow 12s linear infinite; }
+.scene-effect[data-pixi-active="true"] { opacity: 1; background: none; animation: none; }
+.scene-particle-canvas { display: none; width: 100%; height: 100%; pointer-events: none; }
+.scene-effect[data-pixi-active="true"] .scene-particle-canvas { display: block; }
+.stage.scene-winter[data-pixi-active="true"]::before { display: none; }
 .phone-toast { position: absolute; z-index: 5; right: 22px; top: 22px; display: flex; align-items: center; gap: 12px; max-width: min(330px, 80vw); padding: 12px 17px 12px 12px; border-radius: 15px; border: 1px solid rgba(255,255,255,.48); background: rgba(255,250,245,.92); box-shadow: 0 14px 32px rgba(22,32,44,.2); animation: toast-in .35s ease-out; color: #334355; }
 .toast-avatar { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; background: linear-gradient(135deg,#edbdc4,#d78092); color: white; font-family: "Noto Serif TC",serif; }
 .phone-toast strong,.phone-toast small { display: block; }

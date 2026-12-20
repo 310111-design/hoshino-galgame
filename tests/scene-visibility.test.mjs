@@ -27,7 +27,8 @@ async function makeRenderer(chapter) {
     STORY: [chapter], activeRun: { chapterIndex: 0, nodeIndex: -1 }, replayMode: false,
     document: { body: { dataset: {} } }, $, normalizeRun: noop, renderPortrait: noop,
     renderStoryCG: noop, renderBackgroundArt: noop, selectBackgroundArt: () => "", el: () => ({ append() {} }),
-    showHome: noop, finishChapter: noop, showChoice: noop, showMessage: noop, showLine: noop
+    showHome: noop, finishChapter: noop, showChoice: noop, showMessage: noop, showLine: noop,
+    applyMusicVolume: noop, stopLineVoice: noop
   });
   vm.runInContext(
     extract("currentBackground", "playTone") + extract("setScene", "normalizeRun") +
