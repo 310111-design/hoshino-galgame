@@ -1,8 +1,8 @@
 # 背景圖來源與接線紀錄
 
-使用者要求將 Gemini 素材導入遊戲。現有十五張已放入 `src/assets/backgrounds/`；十四張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。使用者的指示授權本次使用；帳戶方案、部分參考資料及權利適用範圍的詳細紀錄尚待補齊，不能據此宣稱權利方已個別核可。
+使用者要求將 Gemini 素材導入遊戲。現有二十一張已放入 `src/assets/backgrounds/`；二十張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。使用者的指示授權本次使用；帳戶方案、部分參考資料及權利適用範圍的詳細紀錄尚待補齊，不能據此宣稱權利方已個別核可。
 
-十五張輸入均為 1344×756 WebP。用 Pillow LANCZOS 等比例放大至 1600×900，沒有裁切，再存為品質 88 的 WebP；放大沒有增加原生細節。個別檔案供場景切換時載入。
+十八張輸入均為 1344×756 WebP。用 Pillow LANCZOS 等比例放大至 1600×900，沒有裁切，再存為品質 88 的 WebP；放大沒有增加原生細節。個別檔案供場景切換時載入。
 
 | 遊戲檔案 | 使用範圍 | 輸入 SHA-256 | 輸出 SHA-256 |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@
 
 ## 夕映坂：春日晴朗黃昏
 
-- `yuuei-slope-spring.webp`：Gemini Nano Banana 3 生成；春日晴朗黃昏的海濱坡道，左側住宅與電線桿、右側護欄與海灣，維持既有夏景地標。用於四月晴朗黃昏的夕映坂（主線 `anniversary`）；其他天氣與時間仍採相符場景或後備。
+- `yuuei-slope-spring.webp`：Gemini Nano Banana 3 生成；春日晴朗黃昏的海濱坡道，左側住宅與電線桿、右側護欄與海灣，維持既有夏景地標。用於四月晴朗黃昏的夕映坂（主線 `anniversary`），也作為首頁底圖；首頁仍保留漸層及山丘備援。其他天氣與時間仍採相符場景或後備。
 - 原始輸出 `watermarked_img_11908458989651495557.webp` 為 1344×756，SHA-256 `ebd7d51e62f22640df22f465c5f0a1d0ea7d4b71ce71f83d9260726c6c8d210f`；等比例放大至 1600×900、無裁切，WebP 品質 88，輸出 SHA-256 `a49504bce9833eb5b3828ac6d84eae60da80a1e64c4e8a2c6ec4397ad2807a9e`。放大不增加原生細節。
 - 生成對話：https://gemini.google.com/u/1/app/3f12ddc361beeae6?hl=zh-TW 。帳戶方案與輸出權利狀態尚待確認，記錄於 runtime manifest 並保留 `pending`。
 
@@ -46,6 +46,12 @@
 - 原始輸出 `watermarked_img_1705048921814489946.webp` 為 1344×756，SHA-256 `e0e3bcbc50e7364fc2275c3c3afe1321f928d3b19817c4e8bbc61dafe49ca40c`；等比例放大至 1600×900、無裁切，WebP 品質 88，輸出 SHA-256 `032ba14efef5442ad25157a1598055a6af82c4ecc49dd898802840f3e07487ea`。放大不增加原生細節。
 - 生成對話：https://gemini.google.com/u/1/app/39e48008798bcb7d?hl=zh-TW 。帳戶方案與輸出權利狀態尚待確認，記錄於 runtime manifest 並保留 `pending`。
 
+## 汐見中央站：電影院放映室
+
+- `shiomi-cinema-screening.webp`：Gemini Nano Banana 3 生成的無人物、無畫面內容影廳；僅用於 `first-date` 章秋季晴朗午後的「汐見中央站・電影院」放映場景，角色仍依現有邏輯隱藏；`movie-date` 章電影院入口仍使用大廳圖。
+- 原始輸出 `watermarked_img_6849283395166659913.webp` 為 1344×756，SHA-256 `1466491d2b664a70ef82f8a508bc0a1164521aab3d3e03cc542f6386048c82b7`；以 Pillow LANCZOS 等比例放大至 1600×900，未裁切，WebP 品質 88；輸出 SHA-256 `40ab2f842e80ce332c42a0c0a4deab1cd99d37f44b82dafb33b50f23eb46e7c8`。放大不增加原生細節。
+- 生成對話：https://gemini.google.com/u/1/app/8091f44b11a680c0?hl=zh-TW 第七輪。帳戶方案與輸出權利狀態尚待確認，記錄於 runtime manifest 並保留 `pending`。
+
 ## 汐見丘高校：文化祭教室
 
 - `classroom-festival-autumn.webp`：Gemini Nano Banana 3 生成；秋季晴上午的校園教室，窗外秋色，教室有少量無字活動裝飾。僅用於 `festival` 章的「汐見丘高校・文化祭」教室上午場景；校園中庭和其他季節教室仍採相符場景或後備。
@@ -64,6 +70,36 @@
 - 原始輸出 `watermarked_img_5941489409346465734.webp` 為 1344×756，SHA-256 `a9b4e2ad635add1dd72d28af5ce0c02c904fe947440f80aef2ca91cf85889720`；等比例放大至 1600×900、無裁切，WebP 品質 88，輸出 SHA-256 `080e3ee020185665f605d825d8c9d1bb4332a221b1511a2ec827eff6392b755d`。放大不增加原生細節。
 - 生成對話：https://gemini.google.com/u/1/app/1fa25f9c6d49dce4?hl=zh-TW 。帳戶方案與輸出權利狀態尚待確認，記錄於 runtime manifest 並保留 `pending`。
 
+## 汐見中央站：秋日晴朗上午
+
+- `shiomi-station-autumn-morning.webp`：Gemini Nano Banana 3 生成的無人物海濱小城車站廣場，左側住宅、中央玻璃站入口、右側城街，秋日晴上午。僅用於 `first-date` 的車站約定地點，不套用雪夜、其他時段或電影院。
+- 原始輸出 `watermarked_img_13366476535497513691.webp` 為 1344×756，SHA-256 `37aab0acb84cc5ce350f7b4cab50c3defa3e595362b2742c1f75c672abb97931`；以 Pillow LANCZOS 等比例放大至 1600×900，未裁切，WebP 品質 88；輸出 SHA-256 `c56543585427fe3a8bc783ff7add99fd5440ae05130cc3a523cb79f6c0784e47`。放大不增加原生細節。
+- 生成對話：https://gemini.google.com/u/1/app/f3c41aea2604e612?hl=zh-TW 。帳戶方案與輸出權利狀態尚待確認，記錄於 runtime manifest 並保留 `pending`。
+
+## 汐見中央站：聖誕雪夜
+
+- `shiomi-station-snow-night.webp`：Gemini Nano Banana 3 在同一對話中生成的車站雪夜版本，保留秋日版的入口、屋頂、建築與鏡位，改為雪景及節慶燈飾；僅用於 `christmas` 車站前的冬季下雪夜景。
+- 原始輸出 `watermarked_img_16074671978142043697.webp` 為 1344×756，SHA-256 `2e4b6c173864e739f72994f3efc44cfc1d629b7db63a7401bb380b2efb773700`；以 Pillow LANCZOS 等比例放大至 1600×900，未裁切，WebP 品質 88；輸出 SHA-256 `4dc1595ca03414b99ec5190dbad1fbf828132e30add0601ca935e4dd174b5103`。放大不增加原生細節。
+- 生成對話：https://gemini.google.com/u/1/app/f3c41aea2604e612?hl=zh-TW 第二輪。帳戶方案與輸出權利狀態尚待確認，記錄於 runtime manifest 並保留 `pending`。
+
+## 夕映坂：聖誕雪夜
+
+- `yuuei-slope-snow-night.webp`：Gemini Nano Banana 3 參考既有夏季夕映坂機位生成的無人物雪夜場景；左側住宅、右側護欄及海灣位置與原圖相近，屋頂及路緣有積雪。僅用於 `christmas` 章冬季夜晚下雪時的夕映坂，飄雪由遊戲效果呈現。
+- 原始輸出 `watermarked_img_7950055441873521857.webp` 為 1344×756，SHA-256 `f3a917603e3ba2585ee78f03542058c594c8bfec833415a962c3846cf6e1ac11`；以 Pillow LANCZOS 等比例放大至 1600×900，未裁切，WebP 品質 88；輸出 SHA-256 `ab3f38fd19b2fbdbb7f5a386ec82efff37f8eeed0e848aec1c66870981e773f8`。放大不增加原生細節。
+- 生成對話：https://gemini.google.com/u/1/app/336282bec26a8c98?hl=zh-TW 第三輪。帳戶方案與輸出權利狀態尚待確認，記錄於 runtime manifest 並保留 `pending`。
+
+## 汐見海濱：夏日祭典傍晚
+
+- `shiomi-summer-festival-sunset.webp`：Gemini Nano Banana 3 生成的無人物夏日海濱祭典，平坦步道左側為攤位與燈籠，右側是海灣；夕陽下無煙火。僅用於 `confession` 章「汐見海濱・夏日祭典」夏季晴朗傍晚的場景，不用於煙火夜。
+- 原始輸出 `watermarked_img_14018615415289428060.webp` 為 1344×756，SHA-256 `46cda6a667413f7f85a8628f99bf1cbf804b5365e3e30af5d75ed60668a389ea`；以 Pillow LANCZOS 等比例放大至 1600×900，未裁切，WebP 品質 88；輸出 SHA-256 `ea949942c084a6a96a8da21014eed9145243d49fe82041ab055fd0fffc55e3e9`。放大不增加原生細節。
+- 生成對話：https://gemini.google.com/u/1/app/8091f44b11a680c0?hl=zh-TW 第五輪。帳戶方案與輸出權利狀態尚待確認，記錄於 runtime manifest 並保留 `pending`。
+
+## 汐見海濱：祭典煙火夜
+
+- `shiomi-summer-festival-fireworks.webp`：Gemini Nano Banana 3 生成同一海濱祭典鏡位的夜景，左側燈籠攤位、右側海灣上空有煙火。僅用於 `confession` 章「汐見海濱・煙火」夏季晴朗夜晚的場景，不用於祭典傍晚。
+- 原始輸出 `watermarked_img_16255330532397780060.webp` 為 1344×756，SHA-256 `66ca035dfcc81efdabb138cefe54839147eab13276f5f98e479da6f3b485ee55`；以 Pillow LANCZOS 等比例放大至 1600×900，未裁切，WebP 品質 88；輸出 SHA-256 `d0344cc4ecd33293e341213eec89b029ec609adbe45ec9da9dba46f99c29379d`。放大不增加原生細節。
+- 生成對話：https://gemini.google.com/u/1/app/8091f44b11a680c0?hl=zh-TW 第六輪。帳戶方案與輸出權利狀態尚待確認，記錄於 runtime manifest 並保留 `pending`。
+
 執行 `node --test tests/background-art.test.mjs` 核對實際劇本選圖、fallback、檔案格式與 1600×900 輸出尺寸；設置 `BACKGROUND_STAGING_DIR` 後還可驗證本機保留的五張原始候選。另需在手機及桌面畫面確認實際裁切。先前的提示及原有紀錄見 `prompts/gemini_jobs.md`、`prompts/gemini_runs/2026-12-20-hoshino-art.md`。
 
-原 `assets/import_manifest.json` 記錄的兩張背景採另一組 PNG 收件路徑與 `external_pending` 狀態，並非本次網站實際使用的 WebP 接線清單。其餘五張尚無對應 manifest 項目；後續應把這份來源與實際檔案對齊，不要把尺寸轉換等同於完成權利或美術審核。
+原 `assets/import_manifest.json` 記錄的兩張背景採另一組 PNG 收件路徑與 `external_pending` 狀態，並非本次網站實際使用的 WebP 接線清單。其他實際使用的 WebP 請以 `assets/runtime_manifest.json` 為準，不要把尺寸轉換等同於完成權利或美術審核。

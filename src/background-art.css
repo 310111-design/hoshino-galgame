@@ -39,8 +39,17 @@
 .stage[data-scene-art="yuuei-slope-spring"] .stage-sky {
   background-image: url("./assets/backgrounds/yuuei-slope-spring.webp"), linear-gradient(#f5d8c4, #61726e);
 }
+.stage[data-scene-art="yuuei-slope-snow-night"] .stage-sky {
+  background-image: url("./assets/backgrounds/yuuei-slope-snow-night.webp"), linear-gradient(#1a2842, #596372);
+}
 .stage[data-scene-art="sea-summer"] .stage-sky {
   background-image: url("./assets/backgrounds/sea-summer.webp"), linear-gradient(#99d2e3, #367f91);
+}
+.stage[data-scene-art="shiomi-summer-festival-sunset"] .stage-sky {
+  background-image: url("./assets/backgrounds/shiomi-summer-festival-sunset.webp"), linear-gradient(#e7bc92, #6a7780);
+}
+.stage[data-scene-art="shiomi-summer-festival-fireworks"] .stage-sky {
+  background-image: url("./assets/backgrounds/shiomi-summer-festival-fireworks.webp"), linear-gradient(#17263e, #3f5972);
 }
 .stage[data-scene-art="school-hallway-spring"] .stage-sky {
   background-image: url("./assets/backgrounds/school-hallway-spring.webp"), linear-gradient(#f5d8c4, #61726e);
@@ -62,6 +71,15 @@
 }
 .stage[data-scene-art="shiomi-cinema-lobby-overcast"] .stage-sky {
   background-image: url("./assets/backgrounds/shiomi-cinema-lobby-overcast.webp"), linear-gradient(#c7bca6, #5e554c);
+}
+.stage[data-scene-art="shiomi-cinema-screening"] .stage-sky {
+  background-image: url("./assets/backgrounds/shiomi-cinema-screening.webp"), linear-gradient(#1a2635, #3e4450);
+}
+.stage[data-scene-art="shiomi-station-autumn-morning"] .stage-sky {
+  background-image: url("./assets/backgrounds/shiomi-station-autumn-morning.webp"), linear-gradient(#e8d6bd, #777b7b);
+}
+.stage[data-scene-art="shiomi-station-snow-night"] .stage-sky {
+  background-image: url("./assets/backgrounds/shiomi-station-snow-night.webp"), linear-gradient(#27384e, #687787);
 }
 .stage[data-scene-art]:not([data-scene-art=""])::before,
 .stage[data-scene-art]:not([data-scene-art=""])::after,

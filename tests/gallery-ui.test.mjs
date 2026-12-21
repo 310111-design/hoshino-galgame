@@ -241,3 +241,11 @@ test("both birthday images are available in the unlocked memory", () => {
   byText(container, "生日回憶冊・雪夜").click();
   assert.equal(byClass(container, "gallery-detail-image").src, "./assets/cg/birthday-memory-book.webp");
 });
+
+test("the corrected confession CG is available after its memory is unlocked", () => {
+  const container = setup();
+  mountGallery(container, { memories: MEMORIES, story: STORY, unlockedIds: ["confession"] });
+  assert.equal(byClass(container, "gallery-thumb").src, "./assets/cg/confession-sunset.webp");
+  byClass(container, "gallery-card").click();
+  assert.equal(byClass(container, "gallery-detail-image").src, "./assets/cg/confession-sunset.webp");
+});

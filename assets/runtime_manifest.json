@@ -221,7 +221,7 @@
         "height": 900
       },
       "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
-      "usage": "story_background",
+      "usage": "story_background_and_home",
       "output_sha256": "a49504bce9833eb5b3828ac6d84eae60da80a1e64c4e8a2c6ec4397ad2807a9e",
       "use_decision": "user_requested",
       "rights_status": "pending",
@@ -1148,6 +1148,181 @@
       "processing": "保留原生透明背景、構圖與尺寸；將透明度不高於 4/255 的零星雜點清為透明後，以 WebP 品質 90 重存",
       "usage": "story_portrait",
       "output_sha256": "4c40ae113b99b994075c1c76192bf81221a7ab20933088b146ff4434b0d6994f",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-shiomi-station-autumn-morning",
+      "type": "background",
+      "path": "src/assets/backgrounds/shiomi-station-autumn-morning.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的秋日晴朗上午車站；生成對話和使用範圍見 docs/background-art.md",
+        "file": "watermarked_img_13366476535497513691.webp",
+        "sha256": "37aab0acb84cc5ce350f7b4cab50c3defa3e595362b2742c1f75c672abb97931",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "c56543585427fe3a8bc783ff7add99fd5440ae05130cc3a523cb79f6c0784e47",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-shiomi-station-snow-night",
+      "type": "background",
+      "path": "src/assets/backgrounds/shiomi-station-snow-night.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的聖誕雪夜車站；生成對話和使用範圍見 docs/background-art.md",
+        "file": "watermarked_img_16074671978142043697.webp",
+        "sha256": "2e4b6c173864e739f72994f3efc44cfc1d629b7db63a7401bb380b2efb773700",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "4dc1595ca03414b99ec5190dbad1fbf828132e30add0601ca935e4dd174b5103",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "cg-confession-sunset",
+      "type": "cg",
+      "path": "src/assets/cg/confession-sunset.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 第三輪重做；原作星野圖作角色身份參考、夏日夕映坂圖作場景參考，第三輪附既有浴衣立繪，見 docs/cg-assets.md",
+        "file": "watermarked_img_9830465498040172035.webp",
+        "sha256": "9801af0a9ef63d616fb433b75c21a79415a410b0c5353d73c5f21bd3dd97b32b",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "原始 WebP 直接複製，未裁切或放大",
+      "usage": "story_and_gallery",
+      "output_sha256": "9801af0a9ef63d616fb433b75c21a79415a410b0c5353d73c5f21bd3dd97b32b",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-yuuei-slope-snow-night",
+      "type": "background",
+      "path": "src/assets/backgrounds/yuuei-slope-snow-night.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的夕映坂聖誕雪夜；生成對話、參考及使用範圍見 docs/background-art.md",
+        "file": "watermarked_img_7950055441873521857.webp",
+        "sha256": "f3a917603e3ba2585ee78f03542058c594c8bfec833415a962c3846cf6e1ac11",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "ab3f38fd19b2fbdbb7f5a386ec82efff37f8eeed0e848aec1c66870981e773f8",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-shiomi-summer-festival-sunset",
+      "type": "background",
+      "path": "src/assets/backgrounds/shiomi-summer-festival-sunset.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的海濱夏日祭典傍晚；生成對話和使用範圍見 docs/background-art.md",
+        "file": "watermarked_img_14018615415289428060.webp",
+        "sha256": "46cda6a667413f7f85a8628f99bf1cbf804b5365e3e30af5d75ed60668a389ea",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "ea949942c084a6a96a8da21014eed9145243d49fe82041ab055fd0fffc55e3e9",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-shiomi-summer-festival-fireworks",
+      "type": "background",
+      "path": "src/assets/backgrounds/shiomi-summer-festival-fireworks.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的海濱夏日祭典煙火夜；生成對話和使用範圍見 docs/background-art.md",
+        "file": "watermarked_img_16255330532397780060.webp",
+        "sha256": "66ca035dfcc81efdabb138cefe54839147eab13276f5f98e479da6f3b485ee55",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "d0344cc4ecd33293e341213eec89b029ec609adbe45ec9da9dba46f99c29379d",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-shiomi-cinema-screening",
+      "type": "background",
+      "path": "src/assets/backgrounds/shiomi-cinema-screening.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的電影院放映室；生成對話和使用範圍見 docs/background-art.md",
+        "file": "watermarked_img_6849283395166659913.webp",
+        "sha256": "1466491d2b664a70ef82f8a508bc0a1164521aab3d3e03cc542f6386048c82b7",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88",
+      "usage": "story_background",
+      "output_sha256": "40ab2f842e80ce332c42a0c0a4deab1cd99d37f44b82dafb33b50f23eb46e7c8",
       "use_decision": "user_requested",
       "rights_status": "pending",
       "review_status": "not_verified"

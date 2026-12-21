@@ -6,6 +6,14 @@ export function selectBackgroundArt(scene, chapter) {
   const season = chapter.season;
   const month = chapter.date?.slice(5, 7);
 
+  if (chapter.id === "christmas" && scene.background === "winter" && location === "汐見中央站前" &&
+      season === "冬" && scene.time === "夜" && scene.weather === "雪") {
+    return "shiomi-station-snow-night";
+  }
+  if (chapter.id === "christmas" && scene.background === "road" && location === "夕映坂" &&
+      season === "冬" && scene.time === "夜" && scene.weather === "雪") {
+    return "yuuei-slope-snow-night";
+  }
   if (scene.background === "cafe" && ["暮雨咖啡", "暮雨咖啡・靠窗座位"].includes(location) &&
       ["秋", "冬"].includes(season) && scene.time === "傍晚" && scene.weather === "陰") {
     return "murame-cafe-overcast";
@@ -25,6 +33,22 @@ export function selectBackgroundArt(scene, chapter) {
   }
   if (scene.weather !== "晴") return "";
 
+  if (chapter.id === "first-date" && scene.background === "movie" &&
+      location === "汐見中央站・電影院" && season === "秋" && scene.time === "午後") {
+    return "shiomi-cinema-screening";
+  }
+  if (chapter.id === "confession" && scene.background === "festival" &&
+      location === "汐見海濱・夏日祭典" && season === "夏" && scene.time === "傍晚") {
+    return "shiomi-summer-festival-sunset";
+  }
+  if (chapter.id === "confession" && scene.background === "festival" &&
+      location === "汐見海濱・煙火" && season === "夏" && scene.time === "夜") {
+    return "shiomi-summer-festival-fireworks";
+  }
+  if (chapter.id === "first-date" && scene.background === "cafe" &&
+      location === "汐見中央站・約定地點" && season === "秋" && scene.time === "上午") {
+    return "shiomi-station-autumn-morning";
+  }
   if (scene.background === "cafe" && location === "暮雨咖啡" &&
       season === "秋" && scene.time === "傍晚") {
     return "murame-cafe-sunset";
@@ -69,31 +93,45 @@ const BACKGROUNDS = new Set([
   "school-hallway-spring", "asanagi-park-spring", "asanagi-park-winter", "murame-cafe-sunset",
   "yuuei-slope-spring", "murame-cafe-overcast", "murame-cafe-snow-night",
   "shiomi-cinema-lobby-overcast", "classroom-festival-autumn", "school-courtyard-festival-autumn",
-  "classroom-winter-overcast"
+  "classroom-winter-overcast", "shiomi-station-autumn-morning", "shiomi-station-snow-night",
+  "yuuei-slope-snow-night", "shiomi-summer-festival-sunset", "shiomi-summer-festival-fireworks",
+  "shiomi-cinema-screening"
 ]);
 const stageStates = new WeakMap();
 const imageCache = new Map();
+const BACKGROUND_LOAD_TIMEOUT_MS = 8000;
 
 // CSS background images start loading only when their selector matches. Load and
 // decode first so switching the selector cannot expose the old scene while the
-// new image is still downloading. Failed loads are retried after leaving and
-// returning to the scene, rather than on every line of dialogue.
+// new image is still downloading. A stalled request or decode must also
+// release the cover. Failed loads are retried after leaving and returning to
+// the scene, rather than on every line of dialogue.
 function preloadBackground(src, document) {
   if (imageCache.has(src)) return imageCache.get(src);
   const promise = new Promise((resolve) => {
     const ImageConstructor = document?.defaultView?.Image;
     if (!ImageConstructor) { resolve(false); return; }
     const image = new ImageConstructor();
+    let settled = false;
+    const finish = (ready) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      image.onload = null;
+      image.onerror = null;
+      resolve(ready);
+    };
+    const timer = setTimeout(() => finish(false), BACKGROUND_LOAD_TIMEOUT_MS);
     image.onload = async () => {
       try {
         if (typeof image.decode === "function") await image.decode();
-        resolve(true);
+        finish(true);
       } catch {
-        resolve(false);
+        finish(false);
       }
     };
-    image.onerror = () => resolve(false);
-    image.src = src;
+    image.onerror = () => finish(false);
+    try { image.src = src; } catch { finish(false); }
   });
   imageCache.set(src, promise);
   promise.then(

@@ -18,6 +18,14 @@ export const CG_ASSETS = {
     fromText: "海浪一層一層退回去。星野把鞋提在手上，沿著潮線慢慢走。",
     throughText: "你暑假有什麼計畫？"
   }],
+  confession: [{
+    id: "sunset-confession",
+    label: "夕映坂的告白",
+    src: "./assets/cg/confession-sunset.webp",
+    alt: "日落的夕映坂上，穿深藍色浴衣的星野害羞地望向主角",
+    fromText: "話說出口以後，周圍的聲音好像都遠了一點。",
+    throughText: "嗯。那就說好了。"
+  }],
   birthday: [{
     id: "sunny-memory-book",
     label: "生日回憶冊・晴天",

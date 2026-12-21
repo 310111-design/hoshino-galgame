@@ -85,8 +85,10 @@ export async function validateRuntimeAssets({ root = DEFAULT_ROOT, manifest } = 
     const file = "src/" + relative.slice(2);
     if (!paths.has(file)) errors.push(`${context}: image reference missing from runtime manifest: ${file}`);
   };
-  const css = await readFile(path.join(root, "src/background-art.css"), "utf8");
-  for (const match of css.matchAll(/url\(["']?(\.\/assets\/backgrounds\/[^"')]+)["']?\)/g)) requireReference(match[1], "background CSS");
+  for (const sheet of ["src/background-art.css", "src/styles.css"]) {
+    const css = await readFile(path.join(root, sheet), "utf8");
+    for (const match of css.matchAll(/url\(["']?(\.\/assets\/backgrounds\/[^"')]+)["']?\)/g)) requireReference(match[1], `${sheet} background CSS`);
+  }
   const html = await readFile(path.join(root, "src/index.html"), "utf8");
   for (const match of html.matchAll(/\bsrc=["'](\.\/assets\/portraits\/[^"']+\.webp)["']/g)) requireReference(match[1], "page portrait");
   const { CG_ASSETS } = await import(pathToFileURL(path.join(root, "src/cg-assets.js")).href);

@@ -115,3 +115,21 @@ test("the sunny birthday CG follows the memory book scene; the snowy variant is 
   const sunnyData = await readFile(new URL("../src/" + sunny.src.slice(2), import.meta.url));
   assert.equal(createHash("sha256").update(sunnyData).digest("hex"), "4c6e792aadef5746892e00b7d467f124392c8c48766128f85a7241a1b1a28f9e");
 });
+
+test("the corrected confession CG appears only through the sunset conversation", async () => {
+  const chapter = STORY.find((item) => item.id === "confession");
+  const image = artworkForMemory("confession")[0];
+  assert.equal(image.id, "sunset-confession");
+  const start = byText(chapter, image.fromText), end = byText(chapter, image.throughText);
+  assert.ok(start >= 0 && end >= start);
+  const scene = chapter.nodes.slice(0, start).filter((node) => node.type === "scene").at(-1);
+  assert.equal(scene.location, "夕映坂");
+  assert.equal(scene.time, "日落");
+  assert.equal(scene.weather, "晴");
+  assert.equal(getCGForNode(chapter, start - 1), null);
+  for (let index = start; index <= end; index += 1) assert.equal(getCGForNode(chapter, index)?.variant.id, "sunset-confession");
+  assert.match(chapter.nodes[end + 1].text, /煙火/);
+  assert.equal(getCGForNode(chapter, end + 1), null);
+  const data = await readFile(new URL("../src/" + image.src.slice(2), import.meta.url));
+  assert.equal(createHash("sha256").update(data).digest("hex"), "9801af0a9ef63d616fb433b75c21a79415a410b0c5353d73c5f21bd3dd97b32b");
+});

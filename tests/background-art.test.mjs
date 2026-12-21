@@ -105,6 +105,62 @@ test("a browser image constructor failure falls back without leaving a loading c
   assert.equal(stage.dataset.sceneLoading, undefined);
 });
 
+test("a stalled browser request times out, falls back, and can retry after leaving the scene", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const images = [];
+  class StalledImage {
+    constructor() { images.push(this); }
+    set src(value) { this.url = value; }
+    decode() { return Promise.resolve(); }
+  }
+  const stage = { dataset: {}, ownerDocument: { defaultView: { Image: StalledImage } } };
+  const pending = renderBackgroundArt(stage, "shiomi-station-autumn-morning");
+  await Promise.resolve();
+  const lateOnload = images[0].onload;
+  assert.equal(stage.dataset.sceneLoading, "true");
+  t.mock.timers.tick(8000);
+  assert.equal(await pending, false);
+  assert.equal(stage.dataset.sceneArt, "");
+  assert.equal(stage.dataset.sceneLoading, undefined);
+  assert.equal(await renderBackgroundArt(stage, "shiomi-station-autumn-morning"), false);
+  assert.equal(images.length, 1);
+  await renderBackgroundArt(stage, "");
+  const retry = renderBackgroundArt(stage, "shiomi-station-autumn-morning");
+  await Promise.resolve();
+  assert.equal(images.length, 2);
+  images[1].onload();
+  assert.equal(await retry, true);
+  await lateOnload();
+  assert.equal(stage.dataset.sceneArt, "shiomi-station-autumn-morning");
+});
+
+test("a timed-out decode cannot clear the cover or replace a newer scene", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const decoding = deferred(), images = [];
+  class SlowDecodeImage {
+    constructor() { this.index = images.length; images.push(this); }
+    set src(value) { this.url = value; }
+    decode() { return this.index === 0 ? decoding.promise : Promise.resolve(); }
+  }
+  const stage = { dataset: {}, ownerDocument: { defaultView: { Image: SlowDecodeImage } } };
+  const oldScene = renderBackgroundArt(stage, "yuuei-slope-snow-night");
+  await Promise.resolve();
+  images[0].onload();
+  t.mock.timers.tick(4000);
+  const newScene = renderBackgroundArt(stage, "shiomi-station-snow-night");
+  await Promise.resolve();
+  t.mock.timers.tick(4000);
+  assert.equal(await oldScene, false);
+  assert.equal(stage.dataset.sceneArt, "");
+  assert.equal(stage.dataset.sceneLoading, "true");
+  images[1].onload();
+  assert.equal(await newScene, true);
+  decoding.resolve();
+  await Promise.resolve();
+  assert.equal(stage.dataset.sceneArt, "shiomi-station-snow-night");
+  assert.equal(stage.dataset.sceneLoading, undefined);
+});
+
 test("background illustrations follow the real story's place, season and weather", () => {
   assert.equal(selectBackgroundArt(...sceneAt("classroom", "汐見丘高校・二年 B 班")), "classroom-spring");
   assert.equal(selectBackgroundArt(...sceneAt("line", "校門外")), "school-gate-spring");
@@ -117,9 +173,26 @@ test("background illustrations follow the real story's place, season and weather
   assert.equal(selectBackgroundArt(...sceneAt("birthday", "朝凪公園")), "asanagi-park-winter");
   assert.equal(selectBackgroundArt(...sceneAt("sea", "海灣沙灘")), "sea-summer");
   assert.equal(selectBackgroundArt(...sceneAt("first-date", "暮雨咖啡")), "murame-cafe-sunset");
-  assert.equal(selectBackgroundArt(...sceneAt("first-date", "汐見中央站・約定地點")), "");
+  assert.equal(selectBackgroundArt(...sceneAt("first-date", "汐見中央站・約定地點")), "shiomi-station-autumn-morning");
+  const [autumnStation, stationChapter] = sceneAt("first-date", "汐見中央站・約定地點");
+  assert.equal(selectBackgroundArt({ ...autumnStation, weather: "雪" }, stationChapter), "");
+  assert.equal(selectBackgroundArt({ ...autumnStation, time: "夜" }, stationChapter), "");
+  assert.equal(selectBackgroundArt({ ...autumnStation, location: "銀波商店街・約定地點" }, stationChapter), "");
+  assert.equal(selectBackgroundArt(...sceneAt("christmas", "汐見中央站前")), "shiomi-station-snow-night");
+  const [nightStation, nightStationChapter] = sceneAt("christmas", "汐見中央站前");
+  assert.equal(selectBackgroundArt({ ...nightStation, weather: "晴" }, nightStationChapter), "");
+  assert.equal(selectBackgroundArt({ ...nightStation, time: "上午" }, nightStationChapter), "");
+  assert.equal(selectBackgroundArt(...sceneAt("christmas", "夕映坂")), "yuuei-slope-snow-night");
+  const [snowRoad, snowRoadChapter] = sceneAt("christmas", "夕映坂");
+  assert.equal(selectBackgroundArt({ ...snowRoad, weather: "晴" }, snowRoadChapter), "");
+  assert.equal(selectBackgroundArt({ ...snowRoad, time: "黃昏" }, snowRoadChapter), "");
+  assert.equal(selectBackgroundArt({ ...snowRoad, location: "其他路口" }, snowRoadChapter), "");
   assert.equal(selectBackgroundArt(...sceneAt("movie-date", "汐見中央站・電影院")), "shiomi-cinema-lobby-overcast");
-  assert.equal(selectBackgroundArt(...sceneAt("first-date", "汐見中央站・電影院")), "");
+  assert.equal(selectBackgroundArt(...sceneAt("first-date", "汐見中央站・電影院")), "shiomi-cinema-screening");
+  const [screening, screeningChapter] = sceneAt("first-date", "汐見中央站・電影院");
+  assert.equal(selectBackgroundArt({ ...screening, weather: "陰" }, screeningChapter), "");
+  assert.equal(selectBackgroundArt({ ...screening, time: "夜" }, screeningChapter), "");
+  assert.equal(selectBackgroundArt({ ...screening, location: "汐見中央站前" }, screeningChapter), "");
   assert.equal(selectBackgroundArt(...sceneAt("movie-date", "暮雨咖啡・靠窗座位")), "murame-cafe-overcast");
   assert.equal(selectBackgroundArt(...sceneAt("ordinary", "暮雨咖啡")), "murame-cafe-overcast");
   const [cloudyCafe, cloudyChapter] = sceneAt("movie-date", "暮雨咖啡・靠窗座位");
@@ -132,6 +205,16 @@ test("background illustrations follow the real story's place, season and weather
   assert.equal(selectBackgroundArt(...sceneAt("rain", "夕映坂")), "");
   assert.equal(selectBackgroundArt(...sceneAt("sea", "汐見海濱步道")), "");
   assert.equal(selectBackgroundArt(...sceneAt("sea", "海濱步道")), "");
+  assert.equal(selectBackgroundArt(...sceneAt("confession", "汐見海濱・夏日祭典")), "shiomi-summer-festival-sunset");
+  const [festivalSea, festivalSeaChapter] = sceneAt("confession", "汐見海濱・夏日祭典");
+  assert.equal(selectBackgroundArt({ ...festivalSea, weather: "雨" }, festivalSeaChapter), "");
+  assert.equal(selectBackgroundArt({ ...festivalSea, time: "夜" }, festivalSeaChapter), "");
+  assert.equal(selectBackgroundArt({ ...festivalSea, location: "汐見海濱・煙火" }, festivalSeaChapter), "");
+  assert.equal(selectBackgroundArt(...sceneAt("confession", "汐見海濱・煙火")), "shiomi-summer-festival-fireworks");
+  const [festivalFireworks, fireworksChapter] = sceneAt("confession", "汐見海濱・煙火");
+  assert.equal(selectBackgroundArt({ ...festivalFireworks, weather: "雨" }, fireworksChapter), "");
+  assert.equal(selectBackgroundArt({ ...festivalFireworks, time: "傍晚" }, fireworksChapter), "");
+  assert.equal(selectBackgroundArt({ ...festivalFireworks, location: "海濱步道" }, fireworksChapter), "");
   assert.equal(selectBackgroundArt(...sceneAt("festival", "汐見丘高校・文化祭")), "classroom-festival-autumn");
   const [festivalClassroom, festivalChapter] = sceneAt("festival", "汐見丘高校・文化祭");
   assert.equal(selectBackgroundArt({ ...festivalClassroom, weather: "雨" }, festivalChapter), "");
@@ -151,7 +234,7 @@ test("scene backgrounds are local WebP images of the expected output size", asyn
     .filter((node) => node.type === "scene")
     .map((node) => selectBackgroundArt(node, chapter))
     .filter(Boolean)));
-  assert.equal(ids.size, 14);
+  assert.equal(ids.size, 20);
   // A hallway image is also available for a future matching scene, but none
   // exists in the current story, so it must not be selected arbitrarily.
   ids.add("school-hallway-spring");
