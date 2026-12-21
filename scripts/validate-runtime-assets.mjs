@@ -9,6 +9,7 @@ const AREAS = {
   "src/assets/portraits/outfits": "portrait",
   "src/assets/portraits/faces": "expression",
   "src/assets/cg": "cg",
+  "src/assets/ui": "ui",
   "src/assets/portraits": "portrait"
 };
 const hex64 = /^[0-9a-f]{64}$/;
@@ -85,9 +86,9 @@ export async function validateRuntimeAssets({ root = DEFAULT_ROOT, manifest } = 
     const file = "src/" + relative.slice(2);
     if (!paths.has(file)) errors.push(`${context}: image reference missing from runtime manifest: ${file}`);
   };
-  for (const sheet of ["src/background-art.css", "src/styles.css"]) {
+  for (const sheet of ["src/background-art.css", "src/styles.css", "src/ui-theme.css"]) {
     const css = await readFile(path.join(root, sheet), "utf8");
-    for (const match of css.matchAll(/url\(["']?(\.\/assets\/backgrounds\/[^"')]+)["']?\)/g)) requireReference(match[1], `${sheet} background CSS`);
+    for (const match of css.matchAll(/url\(["']?(\.\/assets\/(?:backgrounds|ui)\/[^"')]+)["']?\)/g)) requireReference(match[1], `${sheet} image CSS`);
   }
   const html = await readFile(path.join(root, "src/index.html"), "utf8");
   for (const match of html.matchAll(/\bsrc=["'](\.\/assets\/portraits\/[^"']+\.webp)["']/g)) requireReference(match[1], "page portrait");

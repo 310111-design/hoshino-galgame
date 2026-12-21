@@ -1326,6 +1326,31 @@
       "use_decision": "user_requested",
       "rights_status": "pending",
       "review_status": "not_verified"
+    },
+    {
+      "id": "ui-notebook-paper",
+      "type": "ui",
+      "path": "src/assets/ui/notebook-paper.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的無文字紙感底圖，淡粉花瓣與海霧藍線條；來源和用途見 docs/ui-art.md",
+        "file": "watermarked_img_11804344417353900138.webp",
+        "sha256": "101ad547ee4c7a23672659d2bdb7fe400ca22a4b4abeed683d327bd0ff03037d",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "WebP 原圖直接複製，沒有裁切、重繪或放大",
+      "usage": "modal_paper_background",
+      "output_sha256": "101ad547ee4c7a23672659d2bdb7fe400ca22a4b4abeed683d327bd0ff03037d",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
     }
   ]
 }

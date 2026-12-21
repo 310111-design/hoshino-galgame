@@ -19,4 +19,5 @@ test("runtime asset check detects altered dimensions, hashes, duplicate ids and 
   assert.ok(errors.some((error) => error.includes("output hash does not match")));
   assert.ok(errors.some((error) => error.includes("duplicate id")));
   assert.ok(errors.some((error) => error.includes(`packaged file missing from runtime manifest: ${removed.path}`)));
+  assert.ok(errors.some((error) => error.includes(`image reference missing from runtime manifest: ${removed.path}`)));
 });

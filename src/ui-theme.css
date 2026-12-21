@@ -1,0 +1,358 @@
+/* Four seasons, collected like a seaside notebook.  All wording and controls
+   remain real HTML; these layers are decorative and work without artwork. */
+:root {
+  --ui-ink: #2a323d;
+  --ui-muted: #50677a;
+  --ui-paper: #f7f3eb;
+  --ui-paper-deep: #f4e9de;
+  --ui-blue: #36576a;
+  --ui-rose: #934c61;
+  --ui-rose-dark: #71354b;
+  --ui-gold: #a07b53;
+  --ui-sea: #6d9bb3;
+  --ui-coral: #e29587;
+  --ui-sun: #e8b858;
+  --ui-line: #d8c6b6;
+  --ui-shadow: 0 14px 40px rgba(32, 50, 62, .16);
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 3px solid #71354b;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fffaf3;
+}
+
+/* Cover: a quiet, offset paper folio over the existing seaside illustration. */
+.home-screen {
+  background: #d7dedb;
+}
+.home-menu-art {
+  background-image: linear-gradient(90deg, rgba(237, 234, 225, .43), rgba(255, 248, 239, .05)),
+    url("./assets/backgrounds/yuuei-slope-spring.webp");
+}
+.home-content {
+  position: relative;
+  width: min(100%, 500px);
+  max-width: 500px;
+  padding: clamp(27px, 3.3vw, 46px);
+  border: 1px solid rgba(197, 177, 157, .95);
+  border-radius: 3px 25px 3px 25px;
+  color: var(--ui-ink);
+  background: rgba(247, 243, 235, .97);
+  box-shadow: 10px 10px 0 rgba(90, 119, 125, .24), var(--ui-shadow);
+}
+.home-content::before {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 3px;
+  margin-bottom: 19px;
+  background: linear-gradient(90deg, var(--ui-sea), var(--ui-sun));
+}
+.home-content::after {
+  content: "✦";
+  position: absolute;
+  top: 18px;
+  right: 23px;
+  color: var(--ui-gold);
+  font-size: .85rem;
+}
+.eyebrow {
+  margin-bottom: 15px;
+  color: var(--ui-blue);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+.home-content h1 {
+  color: #263d50;
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  line-height: 1.18;
+  letter-spacing: .07em;
+}
+.home-subtitle {
+  margin-top: 9px;
+  color: #894255;
+  font-size: .97rem;
+  letter-spacing: .28em;
+}
+.home-intro {
+  margin: 22px 0 24px;
+  padding: 0 0 0 13px;
+  border-left: 2px solid #c8a688;
+  color: #435c6c;
+  line-height: 1.85;
+}
+.home-actions { gap: 8px; }
+.home-actions .button {
+  min-height: 46px;
+  border-radius: 4px 13px 4px 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.home-screen .button-primary {
+  border: 1px solid #72384c;
+  background: linear-gradient(110deg, #94485e, #70384f);
+  box-shadow: 0 5px 14px rgba(107, 53, 71, .19);
+}
+.home-screen .button-quiet {
+  border: 1px solid #d8c6b7;
+  color: #345163;
+  background: #fffdf9;
+}
+.home-screen .button-quiet:hover { background: #f5ebe5; }
+.home-screen .button:focus-visible {
+  outline-color: #71354b;
+  box-shadow: 0 0 0 3px #fffaf3;
+}
+.home-footnote {
+  color: #506478;
+  font-size: .72rem;
+  letter-spacing: .03em;
+}
+.home-footer {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 250, 243, .45);
+  border-radius: 3px 10px 3px 10px;
+  background: rgba(36, 59, 75, .92);
+  font-size: .75rem;
+  letter-spacing: .12em;
+}
+.home-illustration img { filter: drop-shadow(0 15px 22px rgba(45, 58, 65, .25)); }
+
+/* Story chrome: small labelled tools frame, never replace, the scene. */
+.game-screen { background: #e8e0d6; }
+.game-topbar {
+  color: var(--ui-ink);
+  background: var(--ui-paper);
+  border-bottom: 1px solid #cbbbaa;
+  box-shadow: 0 3px 12px rgba(30, 45, 56, .12);
+}
+.story-stamp {
+  color: #3c596b;
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+.story-stamp::before {
+  content: "✦";
+  margin-right: 3px;
+  color: #98734e;
+}
+.stamp-dot { color: #947b6c; opacity: .8; }
+.icon-button {
+  min-height: 38px;
+  color: #3c586a;
+  background: #f7eee6;
+  border: 1px solid #decec1;
+  border-radius: 4px 10px 4px 10px;
+  font-weight: 700;
+}
+.icon-button:hover, .icon-button[aria-pressed="true"] {
+  color: #fff;
+  border-color: #794156;
+  background: #85465c;
+}
+.scene-label {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 250, 243, .65);
+  border-radius: 3px 10px 3px 10px;
+  color: #fff;
+  background: rgba(34, 55, 70, .85);
+  text-shadow: none;
+}
+.stage:focus-visible { outline-offset: -4px; }
+
+.reading-area {
+  padding-top: 10px;
+  background: #eee5db;
+}
+.dialog-box {
+  min-height: 150px;
+  margin: 0 auto;
+  padding: 16px clamp(20px, 3.5vw, 48px) 12px;
+  border: 1px solid #c8b5a3;
+  border-radius: 4px 20px 4px 20px;
+  color: #263c4e;
+  background: #fffcf7;
+  box-shadow: 0 5px 0 rgba(169, 132, 102, .16), 0 8px 24px rgba(41, 55, 64, .12);
+}
+.dialog-box::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(195, 165, 136, .26);
+  border-radius: 2px 15px 2px 15px;
+  pointer-events: none;
+}
+.dialog-box.chapter-open { color: #263c4e; border-color: #c8b5a3; background: #fffcf7; }
+.speaker-row { margin-bottom: 7px; }
+.speaker-name,
+.dialog-box[data-speaker="星野"] .speaker-name,
+.dialog-box[data-speaker="主角"] .speaker-name,
+.dialog-box[data-speaker="旁白"] .speaker-name,
+.dialog-box.chapter-open .speaker-name {
+  padding: 3px 11px;
+  border-left: 3px solid var(--ui-coral);
+  border-radius: 0 8px 0 8px;
+  color: #733b50;
+  background: #f7e6e5;
+  font-size: .87rem;
+  font-weight: 700;
+}
+.dialog-box[data-speaker="主角"] .speaker-name { color: #345568; background: #e5eff0; }
+.dialog-box[data-speaker="旁白"] .speaker-name { color: #66543f; background: #f1e9da; }
+.chapter-name, .dialog-box.chapter-open .chapter-name { color: #596f7c; }
+.dialog-text { color: #273d4e; }
+.dialog-hint, .dialog-box.chapter-open .dialog-hint { color: #596f7c; }
+.dialog-box.chapter-open .chapter-heading h2 { color: #304b5e; }
+.dialog-box.chapter-open .chapter-heading p { color: #4d6677; }
+.chapter-heading .season-label { color: #8b4a60; }
+.choice-panel { background: linear-gradient(0deg, rgba(32, 48, 61, .62), transparent); }
+.choice-button {
+  border: 1px solid #d7bfa9;
+  border-radius: 4px 13px 4px 13px;
+  color: #263e50;
+  background: var(--ui-paper);
+  box-shadow: 0 5px 18px rgba(16, 31, 42, .24);
+  font-weight: 700;
+}
+.choice-button:hover { color: #fff; background: #754055; border-color: #754055; }
+.dialog-box.message-view { color: #263c4e; background: #fffcf7; }
+.message-bubble { color: #29453f; background: #dbece2; }
+.message-bubble.incoming { color: #293e50; background: #f5ece5; }
+.message-bubble:before { color: #426b5c; }
+.message-bubble.incoming:before { color: #526a7d; }
+.phone-toast { border-color: #d7c5b5; border-radius: 4px 14px 4px 14px; background: #fffaf3; }
+.toast-avatar { background: #8a4b60; }
+
+/* The same paper language extends to settings, saves, chapters and memories. */
+.modal-backdrop { background: rgba(20, 39, 52, .72); }
+.modal-panel {
+  border: 1px solid #d6c1af;
+  border-radius: 4px 22px 4px 22px;
+  color: #293f50;
+  background-color: var(--ui-paper);
+  background-image: linear-gradient(rgba(247, 243, 235, .56), rgba(247, 243, 235, .56)), url("./assets/ui/notebook-paper.webp");
+  background-position: center;
+  background-size: cover;
+  box-shadow: 9px 9px 0 rgba(19, 44, 55, .22), 0 20px 70px rgba(5, 20, 30, .3);
+}
+.modal-header {
+  padding-bottom: 13px;
+  border-bottom: 1px solid #dfcfc2;
+}
+.modal-title { color: #2f4c5f; letter-spacing: .06em; }
+.modal-title::before { content: "✦"; margin-right: 10px; color: #a27c54; font-size: .72em; }
+.modal-close { color: #3f5969; background: #efe3da; }
+.modal-close:hover { color: #fff; background: #754055; }
+.modal-copy { color: #526a7a; }
+.modal-row {
+  border-color: #e0cfc2;
+  border-radius: 3px 12px 3px 12px;
+  background: #fffdf9;
+}
+.modal-row small { color: #617383; }
+.modal-row button, .modal-action {
+  border: 1px solid #7d3f53;
+  border-radius: 3px 10px 3px 10px;
+  color: #fff;
+  background: #85475c;
+}
+.modal-row button:hover, .modal-action:hover { background: #6c3549; }
+.modal-row button.secondary { color: #365467; background: #e7eff0; border-color: #c7d7db; }
+.setting-row { border-color: #e5d7ca; }
+.setting-row input[type="range"] { accent-color: #85475c; }
+.text-field { border-color: #cbb8a7; border-radius: 3px 10px 3px 10px; background: #fff; color: #263c4e; }
+.history-entry { border-color: #bc8290; border-radius: 0 12px 0 12px; background: #fffdf9; }
+.history-entry strong { color: #84455c; }
+.empty-state { color: #576d7b; }
+.gallery-filter, .gallery-button, .gallery-back, .gallery-fullscreen-close {
+  border-color: #cdb8a8;
+  border-radius: 3px 11px 3px 11px;
+  color: #345063;
+  background: #fffdf9;
+}
+.gallery-filter[aria-pressed="true"], .gallery-button[aria-pressed="true"] {
+  color: #fff;
+  border-color: #754055;
+  background: #85475c;
+}
+.gallery-card {
+  gap: 6px;
+  border-color: #d8c5b5;
+  border-radius: 3px 15px 3px 15px;
+  color: #2d495c;
+  background: #fffdf9;
+  box-shadow: 3px 4px 0 #e8d9cc;
+}
+.gallery-card-art { background: #dce3e0; }
+.gallery-card-season { color: #8b4a60; font-weight: 700; }
+.gallery-card-caption, .gallery-summary, .gallery-detail-caption,
+.gallery-empty, .gallery-missing, .gallery-card-placeholder { color: #506879; }
+.gallery-detail-art { border-radius: 3px 14px 3px 14px; background: #e8e2da; }
+.gallery-quotes { border-left: 3px solid #c2a17d; border-radius: 0 12px 0 12px; background: #f4ebe2; }
+.gallery-quote strong { color: #84445b; }
+.gallery-fullscreen { background: rgba(18, 34, 46, .97); }
+.gallery-fullscreen .gallery-missing { color: #fff; }
+
+@media (max-width: 760px) {
+  .home-content { padding: 22px; }
+  .home-content::before { margin-bottom: 12px; }
+  .home-content h1 { font-size: clamp(2rem, 8vw, 3rem); }
+  .home-intro { margin: 16px 0 18px; }
+  .game-topbar { min-height: 82px; }
+  .story-stamp { font-size: .66rem; }
+  .icon-button { min-height: 38px; }
+  .reading-area { padding-top: 6px; }
+  .dialog-box { padding: 12px 15px 9px; }
+  .scene-label { max-width: calc(100% - 24px); }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .home-content { margin-top: clamp(150px, 27svh, 230px); }
+  .home-content::before { width: 38px; }
+  .home-illustration { opacity: 1; }
+  .dialog-box { min-height: 178px; }
+  .choice-panel { bottom: calc(211px + var(--safe-bottom)); }
+}
+
+/* Labels get their own line on narrow screens, so the range and its value
+   remain visible instead of forcing the settings dialog wider than the page. */
+@media (max-width: 480px) {
+  .setting-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+  .setting-row > span:first-child { grid-column: 1 / -1; }
+  .setting-row input[type="range"] { min-width: 0; }
+  .setting-row input[type="checkbox"] { justify-self: start; }
+  .setting-value { white-space: nowrap; }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .home-content { padding: clamp(14px, 2.5vh, 24px); }
+  .home-content::before { margin-bottom: 6px; }
+  .home-intro { margin: 8px 0 12px; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .game-topbar { min-height: 42px; }
+  .reading-area { padding-top: 4px; }
+  .dialog-box { min-height: 112px; padding-top: 8px; }
+  .home-content::before { display: none; }
+}
+
+/* Compact portrait windows must leave room for both a visible stage and
+   scrollable long dialogue, including the largest text-size setting. */
+@media (max-height: 560px) and (orientation: portrait) {
+  .app-shell { min-height: 0; }
+  .game-screen { min-height: 0; grid-template-rows: auto minmax(100px, 1fr) auto; }
+  .stage { min-height: 100px; }
+  .dialog-box { min-height: 126px; }
+  .dialog-text { min-height: 52px; max-height: 18svh; overflow-y: auto; overscroll-behavior: contain; }
+  .chapter-heading { padding: 4px 8px 8px; }
+  .chapter-heading h2 { margin: 4px 0; font-size: clamp(1.25rem, 5vh, 1.7rem); }
+  .choice-panel { position: absolute; inset: auto 0 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
