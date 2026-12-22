@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -42,5 +43,24 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - name: Wait for Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..10}; do
+            response="$(curl --fail --silent --show-error \
+              --header "Authorization: Bearer ${GH_TOKEN}" \
+              --header "Accept: application/vnd.github+json" \
+              --header "X-GitHub-Api-Version: 2022-11-28" \
+              "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts")"
+            if jq --exit-status '.artifacts[]? | select(.name == "github-pages")' <<< "$response" >/dev/null; then
+              echo "Pages artifact is available."
+              exit 0
+            fi
+            echo "Pages artifact metadata not visible yet (attempt ${attempt}/10)."
+            sleep 2
+          done
+          echo "Pages artifact metadata did not become available." >&2
+          exit 1
       - name: Publish
         uses: actions/deploy-pages@v4
