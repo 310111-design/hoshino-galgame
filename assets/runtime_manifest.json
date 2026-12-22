@@ -1342,12 +1342,12 @@
         }
       },
       "output_dimensions": {
-        "width": 1344,
-        "height": 756
+        "width": 1600,
+        "height": 900
       },
-      "processing": "Gemini 原生 WebP 直接複製，未縮放、裁切或重壓縮",
+      "processing": "Gemini 原生 1344×756 WebP 以本機瀏覽器等比例轉為 1600×900，未裁切；放大不增加原生細節",
       "usage": "story_background",
-      "output_sha256": "90723ee2bd20398e6587a05187b53298dd32a9b258f0777d701f3e9a662411a1",
+      "output_sha256": "2804d7caccef8e0b9646c8d2c196ebbecd625f23af8e657ea4c7dcfcfdd2f7c9",
       "use_decision": "user_requested",
       "rights_status": "pending",
       "review_status": "not_verified"
@@ -1367,12 +1367,12 @@
         }
       },
       "output_dimensions": {
-        "width": 1344,
-        "height": 756
+        "width": 1600,
+        "height": 900
       },
-      "processing": "Gemini 原生 WebP 直接複製，未縮放、裁切或重壓縮",
+      "processing": "Gemini 原生 1344×756 WebP 以本機瀏覽器等比例轉為 1600×900，未裁切；放大不增加原生細節",
       "usage": "story_background",
-      "output_sha256": "2a6bd059cbd220033909711c211c1b3993227f107599be19eea5b89277c310bd",
+      "output_sha256": "fd5ed153e63f9e8a6589cbb5340afd1f580e02a04977ee8c14ac35dd9ba15c3c",
       "use_decision": "user_requested",
       "rights_status": "pending",
       "review_status": "not_verified"
@@ -1392,12 +1392,12 @@
         }
       },
       "output_dimensions": {
-        "width": 1344,
-        "height": 756
+        "width": 1600,
+        "height": 900
       },
-      "processing": "Gemini 原生 WebP 直接複製，未縮放、裁切或重壓縮",
+      "processing": "Gemini 原生 1344×756 WebP 以本機瀏覽器等比例轉為 1600×900，未裁切；放大不增加原生細節",
       "usage": "story_background",
-      "output_sha256": "27d84f46a19d1df5cb35191887c8b583f591aec255adb9bba0f750499ea5d513",
+      "output_sha256": "30e12ec342004899647887c56006b852c6fe07919a04e7c6b51efa0506b3f9f5",
       "use_decision": "user_requested",
       "rights_status": "pending",
       "review_status": "not_verified"
@@ -1417,12 +1417,12 @@
         }
       },
       "output_dimensions": {
-        "width": 1344,
-        "height": 756
+        "width": 1600,
+        "height": 900
       },
-      "processing": "Gemini 原生 WebP 直接複製，未縮放、裁切或重壓縮",
+      "processing": "Gemini 原生 1344×756 WebP 以本機瀏覽器等比例轉為 1600×900，未裁切；放大不增加原生細節",
       "usage": "story_background",
-      "output_sha256": "14226fb57da71773cb0219bb48457c48292755583b409ed9585907df490174a0",
+      "output_sha256": "c3f3a82e137fa52ae149c1cda8c61af358aee4921fedbd895656917b410f9725",
       "use_decision": "user_requested",
       "rights_status": "pending",
       "review_status": "not_verified"

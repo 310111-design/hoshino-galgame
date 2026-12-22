@@ -2,7 +2,7 @@
 
 使用者要求將 Gemini 素材導入遊戲。新增本輪四張後共有二十五張背景位於 `src/assets/backgrounds/`；二十四張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。素材依使用者指示接入；帳戶方案及衍生角色作品的公開權利仍待確認，不能據此宣稱權利方已個別核可。
 
-既有背景輸入為 1344×756 WebP，按原製作流程以 Pillow LANCZOS 等比例放大至 1600×900、無裁切並以品質 88 儲存；放大沒有增加原生細節。本輪四張 Gemini 原圖也是 1344×756 WebP，直接保留原尺寸及編碼，避免將插值尺寸稱為原生解析度。個別檔案供場景切換時載入。
+既有背景輸入為 1344×756 WebP，按原製作流程以 Pillow LANCZOS 等比例放大至 1600×900、無裁切並以品質 88 儲存；放大沒有增加原生細節。本輪四張 Gemini 原圖也是 1344×756 WebP，已等比例輸出為 1600×900，沒有裁切；插值尺寸不代表原生解析度。個別檔案供場景切換時載入。
 
 | 遊戲檔案 | 使用範圍 | 輸入 SHA-256 | 輸出 SHA-256 |
 | --- | --- | --- | --- |
@@ -16,14 +16,14 @@
 
 ## 2026-12-23｜雨季與海濱步道背景
 
-在同一 Gemini 對話「星野篇背景生成」取得四張無人物原生 WebP；每張都是 1344×756、16:9。雨景不含雨線，保留遊戲既有 PixiJS 雨粒子。海濱步道午後與日落版本使用相同鏡位及主要地標，供同一章節前後場景銜接。素材目前依使用者要求接入；Gemini 帳戶方案及衍生角色作品公開使用權利仍為 `pending`，不標記授權或美術驗收已完成。
+在同一 Gemini 對話「星野篇背景生成」取得四張無人物原生 WebP；每張原圖都是 1344×756、16:9，遊戲用檔等比例輸出為 1600×900。雨景不含雨線，保留遊戲既有 PixiJS 雨粒子。海濱步道午後與日落版本使用相同鏡位及主要地標，供同一章節前後場景銜接。素材目前依使用者要求接入；Gemini 帳戶方案及衍生角色作品公開使用權利仍為 `pending`，不標記授權或美術驗收已完成。
 
-| 遊戲檔案 | 劇情場景 | Gemini 下載原檔 | 原生／輸出 SHA-256 |
-| --- | --- | --- | --- |
-| `school-gate-rain.webp` | `rain` 章「校門・陰雨」；PixiJS 疊加雨效 | `7afcb952-d56d-48de-b6d2-ac7b3779494c.webp` | `90723ee2bd20398e6587a05187b53298dd32a9b258f0777d701f3e9a662411a1` |
-| `yuuei-slope-rain.webp` | `rain` 章「夕映坂」；PixiJS 疊加雨效 | `f48cba62-8a7b-4c3c-a6f7-e0e6a3c4d371.webp` | `2a6bd059cbd220033909711c211c1b3993227f107599be19eea5b89277c310bd` |
-| `shiomi-seaside-walk-summer-afternoon.webp` | `sea` 章「汐見海濱步道・午後」 | `c1926566-262f-40bd-a5be-428a7cb4fac3.webp` | `27d84f46a19d1df5cb35191887c8b583f591aec255adb9bba0f750499ea5d513` |
-| `shiomi-seaside-walk-summer-sunset.webp` | `sea` 章「海濱步道・傍晚」 | `1501940e-c6b5-4361-8e50-d154c0b2beef.webp` | `14226fb57da71773cb0219bb48457c48292755583b409ed9585907df490174a0` |
+| 遊戲檔案 | 劇情場景 | Gemini 下載原檔 | 原始 SHA-256 | 遊戲輸出 SHA-256 |
+| --- | --- | --- | --- | --- |
+| `school-gate-rain.webp` | `rain` 章「校門・陰雨」；PixiJS 疊加雨效 | `7afcb952-d56d-48de-b6d2-ac7b3779494c.webp` | `90723ee2bd20398e6587a05187b53298dd32a9b258f0777d701f3e9a662411a1` | `2804d7caccef8e0b9646c8d2c196ebbecd625f23af8e657ea4c7dcfcfdd2f7c9` |
+| `yuuei-slope-rain.webp` | `rain` 章「夕映坂」；PixiJS 疊加雨效 | `f48cba62-8a7b-4c3c-a6f7-e0e6a3c4d371.webp` | `2a6bd059cbd220033909711c211c1b3993227f107599be19eea5b89277c310bd` | `fd5ed153e63f9e8a6589cbb5340afd1f580e02a04977ee8c14ac35dd9ba15c3c` |
+| `shiomi-seaside-walk-summer-afternoon.webp` | `sea` 章「汐見海濱步道・午後」 | `c1926566-262f-40bd-a5be-428a7cb4fac3.webp` | `27d84f46a19d1df5cb35191887c8b583f591aec255adb9bba0f750499ea5d513` | `30e12ec342004899647887c56006b852c6fe07919a04e7c6b51efa0506b3f9f5` |
+| `shiomi-seaside-walk-summer-sunset.webp` | `sea` 章「海濱步道・傍晚」 | `1501940e-c6b5-4361-8e50-d154c0b2beef.webp` | `14226fb57da71773cb0219bb48457c48292755583b409ed9585907df490174a0` | `c3f3a82e137fa52ae149c1cda8c61af358aee4921fedbd895656917b410f9725` |
 
 原始提示、畫面描述及 Gemini 對話連結見 [`prompts/gemini_runs/2026-12-23-rain-and-sea-backgrounds.md`](../prompts/gemini_runs/2026-12-23-rain-and-sea-backgrounds.md)。完整來源欄位與檔案校驗資料見 `assets/runtime_manifest.json`。
 

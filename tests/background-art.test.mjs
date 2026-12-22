@@ -234,7 +234,7 @@ test("scene backgrounds are local WebP images of the expected output size", asyn
     .filter((node) => node.type === "scene")
     .map((node) => selectBackgroundArt(node, chapter))
     .filter(Boolean)));
-  assert.equal(ids.size, 20);
+  assert.equal(ids.size, 24);
   // A hallway image is also available for a future matching scene, but none
   // exists in the current story, so it must not be selected arbitrarily.
   ids.add("school-hallway-spring");

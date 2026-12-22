@@ -4,7 +4,7 @@
 - 對話：<https://gemini.google.com/app/6097f32941c95a4d>
 - 工具：Gemini 網頁版；介面顯示 Gemini 自動模式。帳戶方案與輸出條款尚未確認。
 - 參考：同一對話內先前生成的背景作風格與地理連續性參考；本輪沒有上傳外部角色圖或原作圖片。
-- 匯出：使用 Gemini 生成圖片的原始 WebP blob，保留 1344×756、16:9 原生尺寸，未裁切、縮放或重壓縮。
+- 匯出：來源為 Gemini 原生 1344×756 WebP；遊戲輸出以本機瀏覽器等比例轉為 1600×900，未裁切。插值放大不增加原生細節。
 - 權利與驗收：依使用者要求接入；`assets/runtime_manifest.json` 保留 `rights_status: pending` 與 `review_status: not_verified`。雨景刻意不含雨線，畫面雨效由 PixiJS 呈現。
 
 ## 1. 校門・陰雨

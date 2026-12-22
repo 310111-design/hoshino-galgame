@@ -45,7 +45,7 @@ npm run build
 
 進度和設定儲存在目前瀏覽器的 `localStorage`，不會跨裝置/瀏覽器同步；清除網站資料會移除本機存檔。接入的生成素材尚待完整美術與權利確認；其餘場景、服裝和回憶插畫仍缺，Live2D、錄製 BGM/SE 與角色配音尚未提供。
 
-既有背景原生 1344×756，已等比例放大至 1600×900；本輪新增四張背景保留 1344×756 原始 WebP，不裁切或假稱增加原生細節。現有 CG 保留原生 1344×756。五套分層立繪由 1024×1024 原圖處理，秋日、春日私服與海邊赤腳圖是 832×1248 完整單張立繪；放大不會增加原生細節。生日雪夜版與正文晴朗午後不同，僅供鑑賞。來源及處理詳見 [背景](docs/background-art.md)、[立繪](docs/portrait-provenance.md) 和 [CG](docs/cg-assets.md)。
+既有背景原生 1344×756，已等比例放大至 1600×900；本輪新增四張背景原圖為 1344×756，亦等比例輸出為 1600×900，未裁切。插值放大不增加原生細節。現有 CG 保留原生 1344×756。五套分層立繪由 1024×1024 原圖處理，秋日、春日私服與海邊赤腳圖是 832×1248 完整單張立繪；放大不會增加原生細節。生日雪夜版與正文晴朗午後不同，僅供鑑賞。來源及處理詳見 [背景](docs/background-art.md)、[立繪](docs/portrait-provenance.md) 和 [CG](docs/cg-assets.md)。
 
 PixAI/Gemini 工單在 `prompts/`；已接入素材記錄於 `assets/runtime_manifest.json`，原收件工單仍由 `npm run assets:import` 檢查。語音盲測文案及來源 manifest 分別在 `prompts/vo_blind_test.json` 和 `assets/vo_manifest.json`。生成模型、參考來源和權利仍待確認；通過尺寸檢查不等於權利或美術驗收。
 
