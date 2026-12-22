@@ -202,9 +202,9 @@ test("background illustrations follow the real story's place, season and weather
   const [snowCafe, snowChapter] = sceneAt("christmas", "暮雨咖啡");
   assert.equal(selectBackgroundArt({ ...snowCafe, weather: "陰" }, snowChapter), "");
   assert.equal(selectBackgroundArt({ ...snowCafe, time: "傍晚" }, snowChapter), "");
-  assert.equal(selectBackgroundArt(...sceneAt("rain", "夕映坂")), "");
-  assert.equal(selectBackgroundArt(...sceneAt("sea", "汐見海濱步道")), "");
-  assert.equal(selectBackgroundArt(...sceneAt("sea", "海濱步道")), "");
+  assert.equal(selectBackgroundArt(...sceneAt("rain", "夕映坂")), "yuuei-slope-rain");
+  assert.equal(selectBackgroundArt(...sceneAt("sea", "汐見海濱步道")), "shiomi-seaside-walk-summer-afternoon");
+  assert.equal(selectBackgroundArt(...sceneAt("sea", "海濱步道")), "shiomi-seaside-walk-summer-sunset");
   assert.equal(selectBackgroundArt(...sceneAt("confession", "汐見海濱・夏日祭典")), "shiomi-summer-festival-sunset");
   const [festivalSea, festivalSeaChapter] = sceneAt("confession", "汐見海濱・夏日祭典");
   assert.equal(selectBackgroundArt({ ...festivalSea, weather: "雨" }, festivalSeaChapter), "");
