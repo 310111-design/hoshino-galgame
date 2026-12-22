@@ -244,10 +244,20 @@ test("scene backgrounds are local WebP images of the expected output size", asyn
     const image = await readFile(new URL(`../src/assets/backgrounds/${id}.webp`, import.meta.url));
     assert.equal(image.toString("ascii", 0, 4), "RIFF");
     assert.equal(image.toString("ascii", 8, 12), "WEBP");
-    assert.equal(image.toString("ascii", 12, 16), "VP8 ");
-    assert.deepEqual([...image.subarray(23, 26)], [0x9d, 0x01, 0x2a]);
-    assert.equal(image.readUInt16LE(26) & 0x3fff, 1600);
-    assert.equal(image.readUInt16LE(28) & 0x3fff, 900);
+    const encoding = image.toString("ascii", 12, 16);
+    let width, height;
+    if (encoding === "VP8 ") {
+      assert.deepEqual([...image.subarray(23, 26)], [0x9d, 0x01, 0x2a]);
+      width = image.readUInt16LE(26) & 0x3fff;
+      height = image.readUInt16LE(28) & 0x3fff;
+    } else if (encoding === "VP8X") {
+      width = image.readUIntLE(24, 3) + 1;
+      height = image.readUIntLE(27, 3) + 1;
+    } else {
+      assert.fail(`${id} has unsupported WebP encoding ${encoding}`);
+    }
+    assert.equal(width, 1600);
+    assert.equal(height, 900);
     assert.ok(image.length < 500_000, `${id} should remain reasonably small for phones`);
   }
 });
