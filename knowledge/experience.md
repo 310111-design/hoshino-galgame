@@ -1,6 +1,6 @@
 # 經驗庫總覽｜小鳥遊星野篇 Galgame
 
-經驗庫版本：1.1  
+經驗庫版本：1.2
 機器索引：`experience/index.json`  
 驗證指令：`npm run validate:experience`
 
@@ -29,6 +29,9 @@
 | EXP-0013 | art_live2d | 原作圖作身份主錨點並設相似度驗收 | active | 2026-12-20 | `prompts/gemini_jobs.md`、`knowledge/art.md` |
 | EXP-0014 | engine_ui | 對話字級提供可保存的三段縮放 | active | 2026-12-20 | `src/main.js`、`src/settings.js`、`src/styles.css`、`tests/settings-format.test.mjs` |
 | EXP-0015 | engine_ui | localStorage 失敗時回退並給出非阻塞提醒 | active | 2026-12-20 | `src/main.js`、`src/progress-state.js`、`tests/progress-state.test.mjs` |
+| EXP-0016 | engine_ui | 回憶 CG 依台詞定位並沿用既有解鎖 | active | 2026-12-20 | `src/gallery.js`、`src/main.js` |
+| EXP-0017 | engine_ui | 非同步載圖時避免舊場景與佔位立繪閃現 | active | 2026-12-20 | `src/background-art.js`、`src/portrait.js`、`src/cg-assets.js` |
+| EXP-0018 | art_live2d | 將 Gemini 雨季與海濱步道背景接到相符場景 | active | 2026-12-23 | `src/background-art.js`、`assets/runtime_manifest.json`、`docs/background-art.md` |
 
 卡片位於 `experience/engine_ui/`、`experience/story_consistency/` 和 `experience/research_snapshots/`；預留 `experience/art_live2d/`、`experience/audio_vo/`。驗證器檢查索引內卡片檔案、唯一 ID、欄位、日期、狀態和 reusable scope。
 
@@ -37,6 +40,8 @@
 部署後視覺檢查發現桌面格線套用到 844x390 的橫向手機，使首頁選單超出視窗；新增短高度 landscape 專屬雙欄版型後，五顆按鈕皆回到首屏可見範圍（EXP-0007）。
 
 正式發布驗收時，需把 Actions 成功、所部署的提交 SHA 和公開網址上的實際遊玩結果一併對上；只有 Actions 綠燈不足以證明玩家端的資源與本機存檔正常。2026-12-20 已確認 `d5c8a8f` 的正式站桌面開局/推進/存檔續讀，`fc35cf5` 的首頁與 `progress-state.js` 回應 HTTP 200，`1a23274` 的 run #6 成功且新版 `story.js` HTTP 200（EXP-0008）。
+
+生成圖片先在瀏覽器中確認可讀並實際匯出，再採用正確輸出原檔；同名下載檔不保證對應目前 Gemini 對話。用於背景時保持原生比例，並依章節、地點、天候和時段接線；素材尺寸或雜湊與 runtime manifest 不符時不可發布（EXP-0018）。
 
 章節重玩安全除了人工回到主線確認，也要把「是否允許寫入」拆成可測的純狀態操作；本輪以 `persistMainRun`、`createSaveSlot`、`restoreSaveSlot` 鎖定主線游標與手動欄位隔離，並由建置契約確保新模組會進 Pages（EXP-0001）。
 

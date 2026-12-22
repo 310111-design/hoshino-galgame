@@ -1328,6 +1328,106 @@
       "review_status": "not_verified"
     },
     {
+      "id": "background-school-gate-rain",
+      "type": "background",
+      "path": "src/assets/backgrounds/school-gate-rain.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini 網頁版「星野篇背景生成」對話生成的校門晚春雨景；場景與原始提示見 docs/background-art.md",
+        "file": "7afcb952-d56d-48de-b6d2-ac7b3779494c.webp",
+        "sha256": "90723ee2bd20398e6587a05187b53298dd32a9b258f0777d701f3e9a662411a1",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "Gemini 原生 WebP 直接複製，未縮放、裁切或重壓縮",
+      "usage": "story_background",
+      "output_sha256": "90723ee2bd20398e6587a05187b53298dd32a9b258f0777d701f3e9a662411a1",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-yuuei-slope-rain",
+      "type": "background",
+      "path": "src/assets/backgrounds/yuuei-slope-rain.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini 網頁版「星野篇背景生成」對話生成的夕映坂晚春雨景；場景與原始提示見 docs/background-art.md",
+        "file": "f48cba62-8a7b-4c3c-a6f7-e0e6a3c4d371.webp",
+        "sha256": "2a6bd059cbd220033909711c211c1b3993227f107599be19eea5b89277c310bd",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "Gemini 原生 WebP 直接複製，未縮放、裁切或重壓縮",
+      "usage": "story_background",
+      "output_sha256": "2a6bd059cbd220033909711c211c1b3993227f107599be19eea5b89277c310bd",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-shiomi-seaside-walk-summer-afternoon",
+      "type": "background",
+      "path": "src/assets/backgrounds/shiomi-seaside-walk-summer-afternoon.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini 網頁版「星野篇背景生成」對話生成的海濱步道夏日午後；與日落版保持同鏡位，場景與原始提示見 docs/background-art.md",
+        "file": "c1926566-262f-40bd-a5be-428a7cb4fac3.webp",
+        "sha256": "27d84f46a19d1df5cb35191887c8b583f591aec255adb9bba0f750499ea5d513",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "Gemini 原生 WebP 直接複製，未縮放、裁切或重壓縮",
+      "usage": "story_background",
+      "output_sha256": "27d84f46a19d1df5cb35191887c8b583f591aec255adb9bba0f750499ea5d513",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-shiomi-seaside-walk-summer-sunset",
+      "type": "background",
+      "path": "src/assets/backgrounds/shiomi-seaside-walk-summer-sunset.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini 網頁版「星野篇背景生成」對話生成的海濱步道夏日傍晚；與午後版保持同鏡位，場景與原始提示見 docs/background-art.md",
+        "file": "1501940e-c6b5-4361-8e50-d154c0b2beef.webp",
+        "sha256": "14226fb57da71773cb0219bb48457c48292755583b409ed9585907df490174a0",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "Gemini 原生 WebP 直接複製，未縮放、裁切或重壓縮",
+      "usage": "story_background",
+      "output_sha256": "14226fb57da71773cb0219bb48457c48292755583b409ed9585907df490174a0",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
       "id": "ui-notebook-paper",
       "type": "ui",
       "path": "src/assets/ui/notebook-paper.webp",

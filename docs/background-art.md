@@ -1,8 +1,8 @@
 # 背景圖來源與接線紀錄
 
-使用者要求將 Gemini 素材導入遊戲。現有二十一張已放入 `src/assets/backgrounds/`；二十張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。使用者的指示授權本次使用；帳戶方案、部分參考資料及權利適用範圍的詳細紀錄尚待補齊，不能據此宣稱權利方已個別核可。
+使用者要求將 Gemini 素材導入遊戲。新增本輪四張後共有二十五張背景位於 `src/assets/backgrounds/`；二十四張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。素材依使用者指示接入；帳戶方案及衍生角色作品的公開權利仍待確認，不能據此宣稱權利方已個別核可。
 
-十八張輸入均為 1344×756 WebP。用 Pillow LANCZOS 等比例放大至 1600×900，沒有裁切，再存為品質 88 的 WebP；放大沒有增加原生細節。個別檔案供場景切換時載入。
+既有背景輸入為 1344×756 WebP，按原製作流程以 Pillow LANCZOS 等比例放大至 1600×900、無裁切並以品質 88 儲存；放大沒有增加原生細節。本輪四張 Gemini 原圖也是 1344×756 WebP，直接保留原尺寸及編碼，避免將插值尺寸稱為原生解析度。個別檔案供場景切換時載入。
 
 | 遊戲檔案 | 使用範圍 | 輸入 SHA-256 | 輸出 SHA-256 |
 | --- | --- | --- | --- |
@@ -13,6 +13,19 @@
 | `asanagi-park-winter.webp` | 冬天晴朗午後的朝凪公園 | `ca550837055e87e48e99cc2e370acc7f3747473563be6a78ea53fa71ee4b3103` | `67b5113b848cf9b258b32039d817b35fdbf04abd6594ff88aed34734f91d0030` |
 | `sea-summer.webp` | 夏天晴朗午後的海灣沙灘 | `0b068ae6f1a90f6f557b010c297eb6d777b8f06368a5b47494657f715c69254c` | `4cea1915e91e59514c614d6030aaab88c9fe9c637308fcbeb2b6be9d9519498c` |
 | `school-hallway-spring.webp` | 春季校舍走廊；目前劇本無對應場景 | `fcd025ab483cca4299c361d80abad7bde28fd502cbd228ab433422ea7c6e0ba8` | `060fa9555dcb9dc1275c7cefa67b41bf318fa9a727e1193919b3bfdf184e1955` |
+
+## 2026-12-23｜雨季與海濱步道背景
+
+在同一 Gemini 對話「星野篇背景生成」取得四張無人物原生 WebP；每張都是 1344×756、16:9。雨景不含雨線，保留遊戲既有 PixiJS 雨粒子。海濱步道午後與日落版本使用相同鏡位及主要地標，供同一章節前後場景銜接。素材目前依使用者要求接入；Gemini 帳戶方案及衍生角色作品公開使用權利仍為 `pending`，不標記授權或美術驗收已完成。
+
+| 遊戲檔案 | 劇情場景 | Gemini 下載原檔 | 原生／輸出 SHA-256 |
+| --- | --- | --- | --- |
+| `school-gate-rain.webp` | `rain` 章「校門・陰雨」；PixiJS 疊加雨效 | `7afcb952-d56d-48de-b6d2-ac7b3779494c.webp` | `90723ee2bd20398e6587a05187b53298dd32a9b258f0777d701f3e9a662411a1` |
+| `yuuei-slope-rain.webp` | `rain` 章「夕映坂」；PixiJS 疊加雨效 | `f48cba62-8a7b-4c3c-a6f7-e0e6a3c4d371.webp` | `2a6bd059cbd220033909711c211c1b3993227f107599be19eea5b89277c310bd` |
+| `shiomi-seaside-walk-summer-afternoon.webp` | `sea` 章「汐見海濱步道・午後」 | `c1926566-262f-40bd-a5be-428a7cb4fac3.webp` | `27d84f46a19d1df5cb35191887c8b583f591aec255adb9bba0f750499ea5d513` |
+| `shiomi-seaside-walk-summer-sunset.webp` | `sea` 章「海濱步道・傍晚」 | `1501940e-c6b5-4361-8e50-d154c0b2beef.webp` | `14226fb57da71773cb0219bb48457c48292755583b409ed9585907df490174a0` |
+
+原始提示、畫面描述及 Gemini 對話連結見 [`prompts/gemini_runs/2026-12-23-rain-and-sea-backgrounds.md`](../prompts/gemini_runs/2026-12-23-rain-and-sea-backgrounds.md)。完整來源欄位與檔案校驗資料見 `assets/runtime_manifest.json`。
 
 `selectBackgroundArt` 依地點、季節、天氣與時段選圖；雨天、海濱步道及其他沒有相符素材的場景仍用原本 CSS 背景。冬季生日公園不疊春季花瓣，冬季教室不在室內疊雪。播放場景、故事文字與存檔格式未更改。
 

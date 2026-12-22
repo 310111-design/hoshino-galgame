@@ -1,0 +1,13 @@
+{
+  "id": "EXP-0018",
+  "domain": "art_live2d",
+  "title": "將 Gemini 雨季與海濱步道背景接到相符場景",
+  "date_verified": "2026-12-23",
+  "status": "active",
+  "context": "雨天的那一邊與海風很近章節有待補背景；使用者要求在已登入的 Gemini 瀏覽器對話中完成並匯入遊戲。",
+  "symptom_or_risk": "圖片只出現在 Gemini 對話時不會進入遊戲；同一個 road 或 sea 類背景 ID 也可能在不同天氣和時間顯示錯誤場景。",
+  "root_cause": "背景需先從瀏覽器可靠匯出，再依章節、地點、季節、天氣與時段選圖；通用晴天限制會讓雨景繼續使用 CSS 備援。",
+  "solution_and_guardrail": "逐張匯出並預覽四張原生 1344×756 WebP，將雨景指定到 rain 章校門與夕映坂場景，將同機位午後／日落圖指定到 sea 章步道場景。雨景保留 PixiJS 粒子；在 runtime manifest 記錄來源雜湊、輸出尺寸與待核權利狀態。",
+  "verification": "Gemini 對話中的四個輸出均以 1344×756 顯示，瀏覽器匯出的原圖已逐張預覽並對應其提示；輸出 SHA-256 已登錄於 assets/runtime_manifest.json。npm run build 成功產生 Pages 所需檔案；公開權利與手機/桌面裁切仍待確認。",
+  "reusable_scope": ["Gemini 圖片匯出", "依場景條件選背景", "保留原生 WebP 尺寸", "PixiJS 天氣粒子"]
+}

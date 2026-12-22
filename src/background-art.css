@@ -30,8 +30,14 @@
 .stage[data-scene-art="school-courtyard-festival-autumn"] .stage-sky {
   background-image: url("./assets/backgrounds/school-courtyard-festival-autumn.webp"), linear-gradient(#e5d4b8, #82735f);
 }
+.stage[data-scene-art="school-gate-rain"] .stage-sky {
+  background-image: url("./assets/backgrounds/school-gate-rain.webp"), linear-gradient(#9baeb9, #4a5861);
+}
 .stage[data-scene-art="school-gate-spring"] .stage-sky {
   background-image: url("./assets/backgrounds/school-gate-spring.webp"), linear-gradient(#f5d8c4, #61726e);
+}
+.stage[data-scene-art="yuuei-slope-rain"] .stage-sky {
+  background-image: url("./assets/backgrounds/yuuei-slope-rain.webp"), linear-gradient(#8999a8, #3d4954);
 }
 .stage[data-scene-art="yuuei-slope-summer"] .stage-sky {
   background-image: url("./assets/backgrounds/yuuei-slope-summer.webp"), linear-gradient(#f5d8c4, #61726e);
@@ -44,6 +50,12 @@
 }
 .stage[data-scene-art="sea-summer"] .stage-sky {
   background-image: url("./assets/backgrounds/sea-summer.webp"), linear-gradient(#99d2e3, #367f91);
+}
+.stage[data-scene-art="shiomi-seaside-walk-summer-afternoon"] .stage-sky {
+  background-image: url("./assets/backgrounds/shiomi-seaside-walk-summer-afternoon.webp"), linear-gradient(#a5d9eb, #377c97);
+}
+.stage[data-scene-art="shiomi-seaside-walk-summer-sunset"] .stage-sky {
+  background-image: url("./assets/backgrounds/shiomi-seaside-walk-summer-sunset.webp"), linear-gradient(#edb983, #596980);
 }
 .stage[data-scene-art="shiomi-summer-festival-sunset"] .stage-sky {
   background-image: url("./assets/backgrounds/shiomi-summer-festival-sunset.webp"), linear-gradient(#e7bc92, #6a7780);

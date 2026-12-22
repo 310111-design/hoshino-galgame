@@ -31,6 +31,17 @@ export function selectBackgroundArt(scene, chapter) {
       season === "冬" && scene.time === "放學後" && scene.weather === "陰") {
     return "classroom-winter-overcast";
   }
+  if (chapter.id === "rain" && scene.background === "road" &&
+      location === "校門・陰雨" && season === "春" && scene.time === "放學後" &&
+      scene.weather === "雨") {
+    return "school-gate-rain";
+  }
+  if (chapter.id === "rain" && scene.background === "road" &&
+      location === "夕映坂" && season === "春" && scene.time === "傍晚" &&
+      scene.weather === "雨") {
+    return "yuuei-slope-rain";
+  }
+
   if (scene.weather !== "晴") return "";
 
   if (chapter.id === "first-date" && scene.background === "movie" &&
@@ -77,6 +88,14 @@ export function selectBackgroundArt(scene, chapter) {
       ["黃昏", "日落"].includes(scene.time)) {
     return "yuuei-slope-summer";
   }
+  if (chapter.id === "sea" && scene.background === "sea" && season === "夏" &&
+      location === "汐見海濱步道" && scene.time === "午後") {
+    return "shiomi-seaside-walk-summer-afternoon";
+  }
+  if (chapter.id === "sea" && scene.background === "sea" && season === "夏" &&
+      location === "海濱步道" && scene.time === "傍晚") {
+    return "shiomi-seaside-walk-summer-sunset";
+  }
   if (scene.background === "sea" && season === "夏" && location === "海灣沙灘" &&
       scene.time === "午後") {
     return "sea-summer";
@@ -90,6 +109,8 @@ export function selectBackgroundArt(scene, chapter) {
 
 const BACKGROUNDS = new Set([
   "classroom-spring", "school-gate-spring", "yuuei-slope-summer", "sea-summer",
+  "school-gate-rain", "yuuei-slope-rain", "shiomi-seaside-walk-summer-afternoon",
+  "shiomi-seaside-walk-summer-sunset",
   "school-hallway-spring", "asanagi-park-spring", "asanagi-park-winter", "murame-cafe-sunset",
   "yuuei-slope-spring", "murame-cafe-overcast", "murame-cafe-snow-night",
   "shiomi-cinema-lobby-overcast", "classroom-festival-autumn", "school-courtyard-festival-autumn",
