@@ -1,8 +1,8 @@
 # 背景圖來源與接線紀錄
 
-使用者要求將 Gemini 素材導入遊戲。新增本輪四張後共有二十五張背景位於 `src/assets/backgrounds/`；二十四張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。素材依使用者指示接入；帳戶方案及衍生角色作品的公開權利仍待確認，不能據此宣稱權利方已個別核可。
+使用者要求將 Gemini 素材導入遊戲。本輪新增藤棚路口背景後，共有二十六張背景位於 `src/assets/backgrounds/`；二十五張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。素材依使用者指示接入；帳戶方案及衍生角色作品的公開權利仍待確認，不能據此宣稱權利方已個別核可。
 
-既有背景輸入為 1344×756 WebP，按原製作流程以 Pillow LANCZOS 等比例放大至 1600×900、無裁切並以品質 88 儲存；放大沒有增加原生細節。本輪四張 Gemini 原圖也是 1344×756 WebP，已等比例輸出為 1600×900，沒有裁切；插值尺寸不代表原生解析度。個別檔案供場景切換時載入。
+既有背景輸入為 1344×756 WebP，按原製作流程以 Pillow LANCZOS 等比例放大至 1600×900、無裁切並以品質 88 儲存；放大沒有增加原生細節。2026-12-23 新增的四張 Gemini 原圖也是 1344×756 WebP，已等比例輸出為 1600×900。2026-12-24 新增的藤棚路口原圖同為 1344×756，使用 Sharp Lanczos3 等比例輸出為 1600×900。以上均未裁切，插值尺寸不代表原生解析度。個別檔案供場景切換時載入。
 
 | 遊戲檔案 | 使用範圍 | 輸入 SHA-256 | 輸出 SHA-256 |
 | --- | --- | --- | --- |
@@ -112,6 +112,14 @@
 - `shiomi-summer-festival-fireworks.webp`：Gemini Nano Banana 3 生成同一海濱祭典鏡位的夜景，左側燈籠攤位、右側海灣上空有煙火。僅用於 `confession` 章「汐見海濱・煙火」夏季晴朗夜晚的場景，不用於祭典傍晚。
 - 原始輸出 `watermarked_img_16255330532397780060.webp` 為 1344×756，SHA-256 `66ca035dfcc81efdabb138cefe54839147eab13276f5f98e479da6f3b485ee55`；以 Pillow LANCZOS 等比例放大至 1600×900，未裁切，WebP 品質 88；輸出 SHA-256 `d0344cc4ecd33293e341213eec89b029ec609adbe45ec9da9dba46f99c29379d`。放大不增加原生細節。
 - 生成對話：https://gemini.google.com/u/1/app/8091f44b11a680c0?hl=zh-TW 第六輪。帳戶方案與輸出權利狀態尚待確認，記錄於 runtime manifest 並保留 `pending`。
+
+## 藤棚路口：春日晴朗黃昏
+
+- `wisteria-crossroads-spring-dusk.webp`：Gemini Nano Banana 3 生成的無人物 2D 動畫背景，對應 `classroom` 章 2027-04-08 的「藤棚路口」晴朗黃昏；紫藤棚、住宅街與開闊路面對應截圖中的路口場景，右側留給立繪。沒有把截圖或角色圖片上傳給 Gemini。
+- 原始輸出 `88492186-567f-4410-a62c-571a2a59f0dc.webp` 為 1344×756，SHA-256 `ff9437dd349f12aa82b9505a9a3a93345745f66fa19d8d90c0994189f8afb65b`；以 Sharp Lanczos3 等比例放大至 1600×900，無裁切，WebP 品質 88，輸出 SHA-256 `b615636fbcc29e10cc1e79be30170af662d52ae12f381769c7aab67c488f76c6`。放大不增加原生細節。
+- 生成日期：2026-12-24；對話：https://gemini.google.com/app/4cdbd1de0a27d885?hl=zh-TW 。Gemini 帳戶方案與原作衍生作品的公開使用權利仍待確認，runtime manifest 保留 `pending` 與 `not_verified`。
+
+原始提示、畫面描述及生成對話見 [`prompts/gemini_runs/2026-12-24-wisteria-crossroads.md`](../prompts/gemini_runs/2026-12-24-wisteria-crossroads.md)。
 
 執行 `node --test tests/background-art.test.mjs` 核對實際劇本選圖、fallback、檔案格式與 1600×900 輸出尺寸；設置 `BACKGROUND_STAGING_DIR` 後還可驗證本機保留的五張原始候選。另需在手機及桌面畫面確認實際裁切。先前的提示及原有紀錄見 `prompts/gemini_jobs.md`、`prompts/gemini_runs/2026-12-20-hoshino-art.md`。
 

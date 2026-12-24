@@ -45,6 +45,9 @@
 .stage[data-scene-art="yuuei-slope-spring"] .stage-sky {
   background-image: url("./assets/backgrounds/yuuei-slope-spring.webp"), linear-gradient(#f5d8c4, #61726e);
 }
+.stage[data-scene-art="wisteria-crossroads-spring-dusk"] .stage-sky {
+  background-image: url("./assets/backgrounds/wisteria-crossroads-spring-dusk.webp"), linear-gradient(#efc5ad, #656763);
+}
 .stage[data-scene-art="yuuei-slope-snow-night"] .stage-sky {
   background-image: url("./assets/backgrounds/yuuei-slope-snow-night.webp"), linear-gradient(#1a2842, #596372);
 }

@@ -76,6 +76,11 @@ export function selectBackgroundArt(scene, chapter) {
       (location.includes("班") || location.includes("教室"))) {
     return "classroom-spring";
   }
+  if (chapter.id === "classroom" && scene.background === "road" &&
+      location === "藤棚路口" && season === "春" && month === "04" &&
+      scene.time === "黃昏") {
+    return "wisteria-crossroads-spring-dusk";
+  }
   if (scene.background === "road" && season === "春" && month === "04" &&
       ["校門・夕映坂", "校門外"].includes(location)) {
     return "school-gate-spring";
@@ -115,7 +120,8 @@ const BACKGROUNDS = new Set([
   "yuuei-slope-spring", "murame-cafe-overcast", "murame-cafe-snow-night",
   "shiomi-cinema-lobby-overcast", "classroom-festival-autumn", "school-courtyard-festival-autumn",
   "classroom-winter-overcast", "shiomi-station-autumn-morning", "shiomi-station-snow-night",
-  "yuuei-slope-snow-night", "shiomi-summer-festival-sunset", "shiomi-summer-festival-fireworks",
+  "yuuei-slope-snow-night", "wisteria-crossroads-spring-dusk",
+  "shiomi-summer-festival-sunset", "shiomi-summer-festival-fireworks",
   "shiomi-cinema-screening"
 ]);
 const stageStates = new WeakMap();
