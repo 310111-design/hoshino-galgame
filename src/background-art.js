@@ -44,6 +44,21 @@ export function selectBackgroundArt(scene, chapter) {
 
   if (scene.weather !== "晴") return "";
 
+  if (chapter.id === "birthday" && scene.background === "birthday" &&
+      location === "朝凪台・早晨" && season === "冬" && month === "01" &&
+      scene.time === "上午") {
+    return "asanagi-dai-winter-morning";
+  }
+  if (chapter.id === "birthday" && scene.background === "park" &&
+      location === "朝凪公園" && season === "冬" && month === "01" &&
+      scene.time === "午後") {
+    return "asanagi-park-birthday-winter-afternoon";
+  }
+  if (chapter.id === "birthday" && scene.background === "road" &&
+      location === "夕映坂" && season === "冬" && month === "01" &&
+      scene.time === "黃昏") {
+    return "yuuei-slope-birthday-winter-sunset";
+  }
   if (chapter.id === "first-date" && scene.background === "movie" &&
       location === "汐見中央站・電影院" && season === "秋" && scene.time === "午後") {
     return "shiomi-cinema-screening";
@@ -75,6 +90,11 @@ export function selectBackgroundArt(scene, chapter) {
   if (scene.background === "classroom" && season === "春" &&
       (location.includes("班") || location.includes("教室"))) {
     return "classroom-spring";
+  }
+  if (chapter.id === "classroom" && scene.background === "road" &&
+      location === "藤棚路口" && season === "春" && month === "04" &&
+      scene.time === "黃昏") {
+    return "wisteria-crossroads-spring-dusk";
   }
   if (scene.background === "road" && season === "春" && month === "04" &&
       ["校門・夕映坂", "校門外"].includes(location)) {
@@ -111,11 +131,13 @@ const BACKGROUNDS = new Set([
   "classroom-spring", "school-gate-spring", "yuuei-slope-summer", "sea-summer",
   "school-gate-rain", "yuuei-slope-rain", "shiomi-seaside-walk-summer-afternoon",
   "shiomi-seaside-walk-summer-sunset",
-  "school-hallway-spring", "asanagi-park-spring", "asanagi-park-winter", "murame-cafe-sunset",
-  "yuuei-slope-spring", "murame-cafe-overcast", "murame-cafe-snow-night",
+  "school-hallway-spring", "asanagi-park-spring", "asanagi-park-winter",
+  "asanagi-park-birthday-winter-afternoon", "murame-cafe-sunset",
+  "yuuei-slope-spring", "yuuei-slope-birthday-winter-sunset", "murame-cafe-overcast", "murame-cafe-snow-night",
   "shiomi-cinema-lobby-overcast", "classroom-festival-autumn", "school-courtyard-festival-autumn",
   "classroom-winter-overcast", "shiomi-station-autumn-morning", "shiomi-station-snow-night",
-  "yuuei-slope-snow-night", "shiomi-summer-festival-sunset", "shiomi-summer-festival-fireworks",
+  "yuuei-slope-snow-night", "asanagi-dai-winter-morning", "wisteria-crossroads-spring-dusk",
+  "shiomi-summer-festival-sunset", "shiomi-summer-festival-fireworks",
   "shiomi-cinema-screening"
 ]);
 const stageStates = new WeakMap();

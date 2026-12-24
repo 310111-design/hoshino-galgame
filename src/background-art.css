@@ -45,6 +45,12 @@
 .stage[data-scene-art="yuuei-slope-spring"] .stage-sky {
   background-image: url("./assets/backgrounds/yuuei-slope-spring.webp"), linear-gradient(#f5d8c4, #61726e);
 }
+.stage[data-scene-art="yuuei-slope-birthday-winter-sunset"] .stage-sky {
+  background-image: url("./assets/backgrounds/yuuei-slope-birthday-winter-sunset.webp"), linear-gradient(#e7c4b0, #5b6e7d);
+}
+.stage[data-scene-art="wisteria-crossroads-spring-dusk"] .stage-sky {
+  background-image: url("./assets/backgrounds/wisteria-crossroads-spring-dusk.webp"), linear-gradient(#efc5ad, #656763);
+}
 .stage[data-scene-art="yuuei-slope-snow-night"] .stage-sky {
   background-image: url("./assets/backgrounds/yuuei-slope-snow-night.webp"), linear-gradient(#1a2842, #596372);
 }
@@ -71,6 +77,12 @@
 }
 .stage[data-scene-art="asanagi-park-winter"] .stage-sky {
   background-image: url("./assets/backgrounds/asanagi-park-winter.webp"), linear-gradient(#e7d9cf, #5f7380);
+}
+.stage[data-scene-art="asanagi-park-birthday-winter-afternoon"] .stage-sky {
+  background-image: url("./assets/backgrounds/asanagi-park-birthday-winter-afternoon.webp"), linear-gradient(#e7d9cf, #5f7380);
+}
+.stage[data-scene-art="asanagi-dai-winter-morning"] .stage-sky {
+  background-image: url("./assets/backgrounds/asanagi-dai-winter-morning.webp"), linear-gradient(#e9d9d0, #6c747d);
 }
 .stage[data-scene-art="murame-cafe-sunset"] .stage-sky {
   background-image: url("./assets/backgrounds/murame-cafe-sunset.webp"), linear-gradient(#edd6b8, #705847);
@@ -99,6 +111,7 @@
   display: none;
 }
 /* The birthday scene is in January; don't overlay spring petals on its winter art. */
-.stage[data-scene-art="asanagi-park-winter"] .scene-effect.is-petals { display: none; }
+.stage[data-scene-art="asanagi-park-winter"] .scene-effect.is-petals,
+.stage[data-scene-art="asanagi-park-birthday-winter-afternoon"] .scene-effect.is-petals { display: none; }
 /* Snow remains outside the classroom; don't animate it over the interior. */
 .stage[data-scene-art="classroom-winter-overcast"] .scene-effect.is-snow { display: none; }

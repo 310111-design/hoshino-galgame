@@ -1428,6 +1428,106 @@
       "review_status": "not_verified"
     },
     {
+      "id": "background-wisteria-crossroads-spring-dusk",
+      "type": "background",
+      "path": "src/assets/backgrounds/wisteria-crossroads-spring-dusk.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的藤棚路口春日黃昏無人物背景；提示與劇情對應見 prompts/gemini_runs/2026-12-24-wisteria-crossroads.md",
+        "file": "88492186-567f-4410-a62c-571a2a59f0dc.webp",
+        "sha256": "ff9437dd349f12aa82b9505a9a3a93345745f66fa19d8d90c0994189f8afb65b",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Sharp Lanczos3 等比例放大 25/21，無裁切，WebP 品質 88；放大不增加原生細節",
+      "usage": "story_background",
+      "output_sha256": "b615636fbcc29e10cc1e79be30170af662d52ae12f381769c7aab67c488f76c6",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-asanagi-dai-winter-morning",
+      "type": "background",
+      "path": "src/assets/backgrounds/asanagi-dai-winter-morning.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的朝凪台冬日晴朗上午無人物背景；提示與劇情對應見 prompts/gemini_runs/2026-12-24-asanagi-winter-morning.md",
+        "file": "7c1eafe2-6e03-4d71-8679-0d22a6aa14e0.webp",
+        "sha256": "b78795838f216b52427f48fca9f69c921387e186bfb3ddd0a2e6bf203ba36b97",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Sharp Lanczos3 等比例放大 25/21，無裁切，WebP 品質 88；放大不增加原生細節",
+      "usage": "story_background",
+      "output_sha256": "cbaec567418a727ec20318fd1011e82629339b5f99ba5cc07226a78f8fdbc1a0",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-asanagi-park-birthday-winter-afternoon",
+      "type": "background",
+      "path": "src/assets/backgrounds/asanagi-park-birthday-winter-afternoon.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的朝凪公園生日篇冬日晴朗午後無人物背景；提示與劇情對應見 prompts/gemini_runs/2026-12-24-asanagi-park-birthday-winter-afternoon.md",
+        "file": "5aaca1a6-acca-4146-8eac-5274a69db1bc.webp",
+        "sha256": "6c1eec962e592b2238bf55c85d54561c07cbf8e971b1e19dca8a4c08914a4c55",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88；放大不增加原生細節",
+      "usage": "story_background",
+      "output_sha256": "1228ecfc7dc5c3ff9fe988a950f8657de122c36193ad1e65852f13ddbf2cf7f5",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-yuuei-slope-birthday-winter-sunset",
+      "type": "background",
+      "path": "src/assets/backgrounds/yuuei-slope-birthday-winter-sunset.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的夕映坂生日篇冬日晴朗日落無人物背景；提示與劇情對應見 prompts/gemini_runs/2026-12-24-yuuei-slope-birthday-winter-sunset.md",
+        "file": "034385bc-d064-48c4-b88c-a595ae155f23.webp",
+        "sha256": "9209736c7e351a14a24043aebe85713aeb9af7d5f9d2b76605de24474fc86e6c",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Pillow LANCZOS 等比例放大 25/21，無裁切，WebP 品質 88；放大不增加原生細節",
+      "usage": "story_background",
+      "output_sha256": "81ecf06f690458d1cf652ce26f631df8d572d0ef8cfc2e543ded98701fdbe468",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
       "id": "ui-notebook-paper",
       "type": "ui",
       "path": "src/assets/ui/notebook-paper.webp",

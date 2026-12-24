@@ -1,8 +1,8 @@
 # 背景圖來源與接線紀錄
 
-使用者要求將 Gemini 素材導入遊戲。新增本輪四張後共有二十五張背景位於 `src/assets/backgrounds/`；二十四張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。素材依使用者指示接入；帳戶方案及衍生角色作品的公開權利仍待確認，不能據此宣稱權利方已個別核可。
+使用者要求將 Gemini 素材導入遊戲。本輪新增藤棚路口、朝凪台冬日與生日篇兩處冬日背景後，共有二十九張背景位於 `src/assets/backgrounds/`；二十八張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。素材依使用者指示接入；帳戶方案及衍生角色作品的公開權利仍待確認，不能據此宣稱權利方已個別核可。
 
-既有背景輸入為 1344×756 WebP，按原製作流程以 Pillow LANCZOS 等比例放大至 1600×900、無裁切並以品質 88 儲存；放大沒有增加原生細節。本輪四張 Gemini 原圖也是 1344×756 WebP，已等比例輸出為 1600×900，沒有裁切；插值尺寸不代表原生解析度。個別檔案供場景切換時載入。
+既有背景輸入為 1344×756 WebP，按原製作流程以 Pillow LANCZOS 等比例放大至 1600×900、無裁切並以品質 88 儲存；放大沒有增加原生細節。2026-12-23 新增的四張 Gemini 原圖也是 1344×756 WebP，已等比例輸出為 1600×900。2026-12-24 新增的四張背景原圖同為 1344×756：藤棚路口與朝凪台冬日使用 Sharp Lanczos3，生日篇朝凪公園與夕映坂使用 Pillow LANCZOS，均等比例輸出為 1600×900，品質 88 且未裁切。插值尺寸不代表原生解析度。個別檔案供場景切換時載入。
 
 | 遊戲檔案 | 使用範圍 | 輸入 SHA-256 | 輸出 SHA-256 |
 | --- | --- | --- | --- |
@@ -13,6 +13,8 @@
 | `asanagi-park-winter.webp` | 冬天晴朗午後的朝凪公園 | `ca550837055e87e48e99cc2e370acc7f3747473563be6a78ea53fa71ee4b3103` | `67b5113b848cf9b258b32039d817b35fdbf04abd6594ff88aed34734f91d0030` |
 | `sea-summer.webp` | 夏天晴朗午後的海灣沙灘 | `0b068ae6f1a90f6f557b010c297eb6d777b8f06368a5b47494657f715c69254c` | `4cea1915e91e59514c614d6030aaab88c9fe9c637308fcbeb2b6be9d9519498c` |
 | `school-hallway-spring.webp` | 春季校舍走廊；目前劇本無對應場景 | `fcd025ab483cca4299c361d80abad7bde28fd502cbd228ab433422ea7c6e0ba8` | `060fa9555dcb9dc1275c7cefa67b41bf318fa9a727e1193919b3bfdf184e1955` |
+| `asanagi-park-birthday-winter-afternoon.webp` | 2028-01-23 生日篇的朝凪公園冬日午後 | `6c1eec962e592b2238bf55c85d54561c07cbf8e971b1e19dca8a4c08914a4c55` | `1228ecfc7dc5c3ff9fe988a950f8657de122c36193ad1e65852f13ddbf2cf7f5` |
+| `yuuei-slope-birthday-winter-sunset.webp` | 2028-01-23 生日篇的夕映坂冬日日落 | `9209736c7e351a14a24043aebe85713aeb9af7d5f9d2b76605de24474fc86e6c` | `81ecf06f690458d1cf652ce26f631df8d572d0ef8cfc2e543ded98701fdbe468` |
 
 ## 2026-12-23｜雨季與海濱步道背景
 
@@ -112,6 +114,38 @@
 - `shiomi-summer-festival-fireworks.webp`：Gemini Nano Banana 3 生成同一海濱祭典鏡位的夜景，左側燈籠攤位、右側海灣上空有煙火。僅用於 `confession` 章「汐見海濱・煙火」夏季晴朗夜晚的場景，不用於祭典傍晚。
 - 原始輸出 `watermarked_img_16255330532397780060.webp` 為 1344×756，SHA-256 `66ca035dfcc81efdabb138cefe54839147eab13276f5f98e479da6f3b485ee55`；以 Pillow LANCZOS 等比例放大至 1600×900，未裁切，WebP 品質 88；輸出 SHA-256 `d0344cc4ecd33293e341213eec89b029ec609adbe45ec9da9dba46f99c29379d`。放大不增加原生細節。
 - 生成對話：https://gemini.google.com/u/1/app/8091f44b11a680c0?hl=zh-TW 第六輪。帳戶方案與輸出權利狀態尚待確認，記錄於 runtime manifest 並保留 `pending`。
+
+## 藤棚路口：春日晴朗黃昏
+
+- `wisteria-crossroads-spring-dusk.webp`：Gemini Nano Banana 3 生成的無人物 2D 動畫背景，對應 `classroom` 章 2027-04-08 的「藤棚路口」晴朗黃昏；紫藤棚、住宅街與開闊路面對應截圖中的路口場景，右側留給立繪。沒有把截圖或角色圖片上傳給 Gemini。
+- 原始輸出 `88492186-567f-4410-a62c-571a2a59f0dc.webp` 為 1344×756，SHA-256 `ff9437dd349f12aa82b9505a9a3a93345745f66fa19d8d90c0994189f8afb65b`；以 Sharp Lanczos3 等比例放大至 1600×900，無裁切，WebP 品質 88，輸出 SHA-256 `b615636fbcc29e10cc1e79be30170af662d52ae12f381769c7aab67c488f76c6`。放大不增加原生細節。
+- 生成日期：2026-12-24；對話：https://gemini.google.com/app/4cdbd1de0a27d885?hl=zh-TW 。Gemini 帳戶方案與原作衍生作品的公開使用權利仍待確認，runtime manifest 保留 `pending` 與 `not_verified`。
+
+原始提示、畫面描述及生成對話見 [`prompts/gemini_runs/2026-12-24-wisteria-crossroads.md`](../prompts/gemini_runs/2026-12-24-wisteria-crossroads.md)。
+
+## 朝凪台：冬日晴朗上午
+
+- `asanagi-dai-winter-morning.webp`：Gemini Nano Banana 3 生成的無人物 2D 動畫背景，對應 `birthday` 章 2028-01-23 的「朝凪台・早晨」晴朗上午。兩張截圖分別顯示角色立繪與旁白，但使用相同場景，因此共用此背景。
+- 原始輸出 `7c1eafe2-6e03-4d71-8679-0d22a6aa14e0.webp` 為 1344×756，SHA-256 `b78795838f216b52427f48fca9f69c921387e186bfb3ddd0a2e6bf203ba36b97`；以 Sharp Lanczos3 等比例放大至 1600×900，無裁切，WebP 品質 88，輸出 SHA-256 `cbaec567418a727ec20318fd1011e82629339b5f99ba5cc07226a78f8fdbc1a0`。放大不增加原生細節。
+- 生成日期：2026-12-24；對話：https://gemini.google.com/app/4cdbd1de0a27d885?hl=zh-TW 。Gemini 帳戶方案與原作衍生作品的公開使用權利仍待確認，runtime manifest 保留 `pending` 與 `not_verified`。
+
+原始提示、畫面描述及生成對話見 [`prompts/gemini_runs/2026-12-24-asanagi-winter-morning.md`](../prompts/gemini_runs/2026-12-24-asanagi-winter-morning.md)。
+
+## 朝凪公園：生日篇冬日晴朗午後
+
+- `asanagi-park-birthday-winter-afternoon.webp`：Gemini Nano Banana 3 生成的無人物 2D 動畫背景，對應 `birthday` 章 2028-01-23 朝凪公園晴朗冬日下午；生日章專用，避免沿用其他公園季節圖。乾燥步道、長椅和冬季樹木呼應公園散步場景，右側留給角色立繪；花瓣粒子沿用原場景設定並在此冬景隱藏。
+- Gemini 原始 WebP `5aaca1a6-acca-4146-8eac-5274a69db1bc.webp` 為 1344×756，SHA-256 `6c1eec962e592b2238bf55c85d54561c07cbf8e971b1e19dca8a4c08914a4c55`；以 Pillow LANCZOS 等比例放大至 1600×900，未裁切，WebP 品質 88，輸出 SHA-256 `1228ecfc7dc5c3ff9fe988a950f8657de122c36193ad1e65852f13ddbf2cf7f5`。放大不增加原生細節。
+- 生成日期：2026-12-24；對話：https://gemini.google.com/app/4cdbd1de0a27d885?hl=zh-TW 。使用文字提示，未上傳使用者截圖或角色圖。Gemini 帳戶方案及原作衍生作品公開使用權利仍待確認，runtime manifest 保留 `pending` 與 `not_verified`。
+
+原始提示與輸出記錄見 [`prompts/gemini_runs/2026-12-24-asanagi-park-birthday-winter-afternoon.md`](../prompts/gemini_runs/2026-12-24-asanagi-park-birthday-winter-afternoon.md)。
+
+## 夕映坂：生日篇冬日晴朗日落
+
+- `yuuei-slope-birthday-winter-sunset.webp`：Gemini Nano Banana 3 生成的無人物 2D 動畫背景，對應 `birthday` 章 2028-01-23 夕映坂晴朗冬日黃昏。坡道交叉口、住宅、右側護欄與遠方海灣構成汐見市熟悉路線，右側為角色立繪保留視覺空間。
+- Gemini 原始 WebP `034385bc-d064-48c4-b88c-a595ae155f23.webp` 為 1344×756，SHA-256 `9209736c7e351a14a24043aebe85713aeb9af7d5f9d2b76605de24474fc86e6c`；以 Pillow LANCZOS 等比例放大至 1600×900，未裁切，WebP 品質 88，輸出 SHA-256 `81ecf06f690458d1cf652ce26f631df8d572d0ef8cfc2e543ded98701fdbe468`。放大不增加原生細節。
+- 生成日期：2026-12-24；對話：https://gemini.google.com/app/4cdbd1de0a27d885?hl=zh-TW 。使用文字提示，未上傳使用者截圖或角色圖。Gemini 帳戶方案及原作衍生作品公開使用權利仍待確認，runtime manifest 保留 `pending` 與 `not_verified`。
+
+原始提示與輸出記錄見 [`prompts/gemini_runs/2026-12-24-yuuei-slope-birthday-winter-sunset.md`](../prompts/gemini_runs/2026-12-24-yuuei-slope-birthday-winter-sunset.md)。
 
 執行 `node --test tests/background-art.test.mjs` 核對實際劇本選圖、fallback、檔案格式與 1600×900 輸出尺寸；設置 `BACKGROUND_STAGING_DIR` 後還可驗證本機保留的五張原始候選。另需在手機及桌面畫面確認實際裁切。先前的提示及原有紀錄見 `prompts/gemini_jobs.md`、`prompts/gemini_runs/2026-12-20-hoshino-art.md`。
 
