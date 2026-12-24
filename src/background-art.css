@@ -75,6 +75,9 @@
 .stage[data-scene-art="asanagi-park-winter"] .stage-sky {
   background-image: url("./assets/backgrounds/asanagi-park-winter.webp"), linear-gradient(#e7d9cf, #5f7380);
 }
+.stage[data-scene-art="asanagi-dai-winter-morning"] .stage-sky {
+  background-image: url("./assets/backgrounds/asanagi-dai-winter-morning.webp"), linear-gradient(#e9d9d0, #6c747d);
+}
 .stage[data-scene-art="murame-cafe-sunset"] .stage-sky {
   background-image: url("./assets/backgrounds/murame-cafe-sunset.webp"), linear-gradient(#edd6b8, #705847);
 }

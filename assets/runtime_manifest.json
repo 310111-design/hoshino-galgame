@@ -1453,6 +1453,31 @@
       "review_status": "not_verified"
     },
     {
+      "id": "background-asanagi-dai-winter-morning",
+      "type": "background",
+      "path": "src/assets/backgrounds/asanagi-dai-winter-morning.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的朝凪台冬日晴朗上午無人物背景；提示與劇情對應見 prompts/gemini_runs/2026-12-24-asanagi-winter-morning.md",
+        "file": "7c1eafe2-6e03-4d71-8679-0d22a6aa14e0.webp",
+        "sha256": "b78795838f216b52427f48fca9f69c921387e186bfb3ddd0a2e6bf203ba36b97",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "processing": "Sharp Lanczos3 等比例放大 25/21，無裁切，WebP 品質 88；放大不增加原生細節",
+      "usage": "story_background",
+      "output_sha256": "cbaec567418a727ec20318fd1011e82629339b5f99ba5cc07226a78f8fdbc1a0",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
       "id": "ui-notebook-paper",
       "type": "ui",
       "path": "src/assets/ui/notebook-paper.webp",

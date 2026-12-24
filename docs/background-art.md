@@ -1,8 +1,8 @@
 # 背景圖來源與接線紀錄
 
-使用者要求將 Gemini 素材導入遊戲。本輪新增藤棚路口背景後，共有二十六張背景位於 `src/assets/backgrounds/`；二十五張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。素材依使用者指示接入；帳戶方案及衍生角色作品的公開權利仍待確認，不能據此宣稱權利方已個別核可。
+使用者要求將 Gemini 素材導入遊戲。本輪新增藤棚路口及朝凪台冬日背景後，共有二十七張背景位於 `src/assets/backgrounds/`；二十六張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。素材依使用者指示接入；帳戶方案及衍生角色作品的公開權利仍待確認，不能據此宣稱權利方已個別核可。
 
-既有背景輸入為 1344×756 WebP，按原製作流程以 Pillow LANCZOS 等比例放大至 1600×900、無裁切並以品質 88 儲存；放大沒有增加原生細節。2026-12-23 新增的四張 Gemini 原圖也是 1344×756 WebP，已等比例輸出為 1600×900。2026-12-24 新增的藤棚路口原圖同為 1344×756，使用 Sharp Lanczos3 等比例輸出為 1600×900。以上均未裁切，插值尺寸不代表原生解析度。個別檔案供場景切換時載入。
+既有背景輸入為 1344×756 WebP，按原製作流程以 Pillow LANCZOS 等比例放大至 1600×900、無裁切並以品質 88 儲存；放大沒有增加原生細節。2026-12-23 新增的四張 Gemini 原圖也是 1344×756 WebP，已等比例輸出為 1600×900。2026-12-24 新增的藤棚路口及朝凪台冬日原圖同為 1344×756，使用 Sharp Lanczos3 等比例輸出為 1600×900。以上均未裁切，插值尺寸不代表原生解析度。個別檔案供場景切換時載入。
 
 | 遊戲檔案 | 使用範圍 | 輸入 SHA-256 | 輸出 SHA-256 |
 | --- | --- | --- | --- |
@@ -120,6 +120,14 @@
 - 生成日期：2026-12-24；對話：https://gemini.google.com/app/4cdbd1de0a27d885?hl=zh-TW 。Gemini 帳戶方案與原作衍生作品的公開使用權利仍待確認，runtime manifest 保留 `pending` 與 `not_verified`。
 
 原始提示、畫面描述及生成對話見 [`prompts/gemini_runs/2026-12-24-wisteria-crossroads.md`](../prompts/gemini_runs/2026-12-24-wisteria-crossroads.md)。
+
+## 朝凪台：冬日晴朗上午
+
+- `asanagi-dai-winter-morning.webp`：Gemini Nano Banana 3 生成的無人物 2D 動畫背景，對應 `birthday` 章 2028-01-23 的「朝凪台・早晨」晴朗上午。兩張截圖分別顯示角色立繪與旁白，但使用相同場景，因此共用此背景。
+- 原始輸出 `7c1eafe2-6e03-4d71-8679-0d22a6aa14e0.webp` 為 1344×756，SHA-256 `b78795838f216b52427f48fca9f69c921387e186bfb3ddd0a2e6bf203ba36b97`；以 Sharp Lanczos3 等比例放大至 1600×900，無裁切，WebP 品質 88，輸出 SHA-256 `cbaec567418a727ec20318fd1011e82629339b5f99ba5cc07226a78f8fdbc1a0`。放大不增加原生細節。
+- 生成日期：2026-12-24；對話：https://gemini.google.com/app/4cdbd1de0a27d885?hl=zh-TW 。Gemini 帳戶方案與原作衍生作品的公開使用權利仍待確認，runtime manifest 保留 `pending` 與 `not_verified`。
+
+原始提示、畫面描述及生成對話見 [`prompts/gemini_runs/2026-12-24-asanagi-winter-morning.md`](../prompts/gemini_runs/2026-12-24-asanagi-winter-morning.md)。
 
 執行 `node --test tests/background-art.test.mjs` 核對實際劇本選圖、fallback、檔案格式與 1600×900 輸出尺寸；設置 `BACKGROUND_STAGING_DIR` 後還可驗證本機保留的五張原始候選。另需在手機及桌面畫面確認實際裁切。先前的提示及原有紀錄見 `prompts/gemini_jobs.md`、`prompts/gemini_runs/2026-12-20-hoshino-art.md`。
 
