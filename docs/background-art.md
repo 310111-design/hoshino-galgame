@@ -1,8 +1,8 @@
 # 背景圖來源與接線紀錄
 
-使用者要求將 Gemini 素材導入遊戲。本輪新增藤棚路口及朝凪台冬日背景後，共有二十七張背景位於 `src/assets/backgrounds/`；二十六張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。素材依使用者指示接入；帳戶方案及衍生角色作品的公開權利仍待確認，不能據此宣稱權利方已個別核可。
+使用者要求將 Gemini 素材導入遊戲。本輪新增藤棚路口、朝凪台冬日與生日篇兩處冬日背景後，共有二十九張背景位於 `src/assets/backgrounds/`；二十八張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。素材依使用者指示接入；帳戶方案及衍生角色作品的公開權利仍待確認，不能據此宣稱權利方已個別核可。
 
-既有背景輸入為 1344×756 WebP，按原製作流程以 Pillow LANCZOS 等比例放大至 1600×900、無裁切並以品質 88 儲存；放大沒有增加原生細節。2026-12-23 新增的四張 Gemini 原圖也是 1344×756 WebP，已等比例輸出為 1600×900。2026-12-24 新增的藤棚路口及朝凪台冬日原圖同為 1344×756，使用 Sharp Lanczos3 等比例輸出為 1600×900。以上均未裁切，插值尺寸不代表原生解析度。個別檔案供場景切換時載入。
+既有背景輸入為 1344×756 WebP，按原製作流程以 Pillow LANCZOS 等比例放大至 1600×900、無裁切並以品質 88 儲存；放大沒有增加原生細節。2026-12-23 新增的四張 Gemini 原圖也是 1344×756 WebP，已等比例輸出為 1600×900。2026-12-24 新增的四張背景原圖同為 1344×756：藤棚路口與朝凪台冬日使用 Sharp Lanczos3，生日篇朝凪公園與夕映坂使用 Pillow LANCZOS，均等比例輸出為 1600×900，品質 88 且未裁切。插值尺寸不代表原生解析度。個別檔案供場景切換時載入。
 
 | 遊戲檔案 | 使用範圍 | 輸入 SHA-256 | 輸出 SHA-256 |
 | --- | --- | --- | --- |
@@ -13,6 +13,8 @@
 | `asanagi-park-winter.webp` | 冬天晴朗午後的朝凪公園 | `ca550837055e87e48e99cc2e370acc7f3747473563be6a78ea53fa71ee4b3103` | `67b5113b848cf9b258b32039d817b35fdbf04abd6594ff88aed34734f91d0030` |
 | `sea-summer.webp` | 夏天晴朗午後的海灣沙灘 | `0b068ae6f1a90f6f557b010c297eb6d777b8f06368a5b47494657f715c69254c` | `4cea1915e91e59514c614d6030aaab88c9fe9c637308fcbeb2b6be9d9519498c` |
 | `school-hallway-spring.webp` | 春季校舍走廊；目前劇本無對應場景 | `fcd025ab483cca4299c361d80abad7bde28fd502cbd228ab433422ea7c6e0ba8` | `060fa9555dcb9dc1275c7cefa67b41bf318fa9a727e1193919b3bfdf184e1955` |
+| `asanagi-park-birthday-winter-afternoon.webp` | 2028-01-23 生日篇的朝凪公園冬日午後 | `6c1eec962e592b2238bf55c85d54561c07cbf8e971b1e19dca8a4c08914a4c55` | `1228ecfc7dc5c3ff9fe988a950f8657de122c36193ad1e65852f13ddbf2cf7f5` |
+| `yuuei-slope-birthday-winter-sunset.webp` | 2028-01-23 生日篇的夕映坂冬日日落 | `9209736c7e351a14a24043aebe85713aeb9af7d5f9d2b76605de24474fc86e6c` | `81ecf06f690458d1cf652ce26f631df8d572d0ef8cfc2e543ded98701fdbe468` |
 
 ## 2026-12-23｜雨季與海濱步道背景
 
@@ -128,6 +130,22 @@
 - 生成日期：2026-12-24；對話：https://gemini.google.com/app/4cdbd1de0a27d885?hl=zh-TW 。Gemini 帳戶方案與原作衍生作品的公開使用權利仍待確認，runtime manifest 保留 `pending` 與 `not_verified`。
 
 原始提示、畫面描述及生成對話見 [`prompts/gemini_runs/2026-12-24-asanagi-winter-morning.md`](../prompts/gemini_runs/2026-12-24-asanagi-winter-morning.md)。
+
+## 朝凪公園：生日篇冬日晴朗午後
+
+- `asanagi-park-birthday-winter-afternoon.webp`：Gemini Nano Banana 3 生成的無人物 2D 動畫背景，對應 `birthday` 章 2028-01-23 朝凪公園晴朗冬日下午；生日章專用，避免沿用其他公園季節圖。乾燥步道、長椅和冬季樹木呼應公園散步場景，右側留給角色立繪；花瓣粒子沿用原場景設定並在此冬景隱藏。
+- Gemini 原始 WebP `5aaca1a6-acca-4146-8eac-5274a69db1bc.webp` 為 1344×756，SHA-256 `6c1eec962e592b2238bf55c85d54561c07cbf8e971b1e19dca8a4c08914a4c55`；以 Pillow LANCZOS 等比例放大至 1600×900，未裁切，WebP 品質 88，輸出 SHA-256 `1228ecfc7dc5c3ff9fe988a950f8657de122c36193ad1e65852f13ddbf2cf7f5`。放大不增加原生細節。
+- 生成日期：2026-12-24；對話：https://gemini.google.com/app/4cdbd1de0a27d885?hl=zh-TW 。使用文字提示，未上傳使用者截圖或角色圖。Gemini 帳戶方案及原作衍生作品公開使用權利仍待確認，runtime manifest 保留 `pending` 與 `not_verified`。
+
+原始提示與輸出記錄見 [`prompts/gemini_runs/2026-12-24-asanagi-park-birthday-winter-afternoon.md`](../prompts/gemini_runs/2026-12-24-asanagi-park-birthday-winter-afternoon.md)。
+
+## 夕映坂：生日篇冬日晴朗日落
+
+- `yuuei-slope-birthday-winter-sunset.webp`：Gemini Nano Banana 3 生成的無人物 2D 動畫背景，對應 `birthday` 章 2028-01-23 夕映坂晴朗冬日黃昏。坡道交叉口、住宅、右側護欄與遠方海灣構成汐見市熟悉路線，右側為角色立繪保留視覺空間。
+- Gemini 原始 WebP `034385bc-d064-48c4-b88c-a595ae155f23.webp` 為 1344×756，SHA-256 `9209736c7e351a14a24043aebe85713aeb9af7d5f9d2b76605de24474fc86e6c`；以 Pillow LANCZOS 等比例放大至 1600×900，未裁切，WebP 品質 88，輸出 SHA-256 `81ecf06f690458d1cf652ce26f631df8d572d0ef8cfc2e543ded98701fdbe468`。放大不增加原生細節。
+- 生成日期：2026-12-24；對話：https://gemini.google.com/app/4cdbd1de0a27d885?hl=zh-TW 。使用文字提示，未上傳使用者截圖或角色圖。Gemini 帳戶方案及原作衍生作品公開使用權利仍待確認，runtime manifest 保留 `pending` 與 `not_verified`。
+
+原始提示與輸出記錄見 [`prompts/gemini_runs/2026-12-24-yuuei-slope-birthday-winter-sunset.md`](../prompts/gemini_runs/2026-12-24-yuuei-slope-birthday-winter-sunset.md)。
 
 執行 `node --test tests/background-art.test.mjs` 核對實際劇本選圖、fallback、檔案格式與 1600×900 輸出尺寸；設置 `BACKGROUND_STAGING_DIR` 後還可驗證本機保留的五張原始候選。另需在手機及桌面畫面確認實際裁切。先前的提示及原有紀錄見 `prompts/gemini_jobs.md`、`prompts/gemini_runs/2026-12-20-hoshino-art.md`。
 

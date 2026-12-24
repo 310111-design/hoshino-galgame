@@ -170,7 +170,7 @@ test("background illustrations follow the real story's place, season and weather
   assert.equal(selectBackgroundArt({ ...springRoad, weather: "雨" }, springChapter), "");
   assert.equal(selectBackgroundArt({ ...springRoad, time: "夜" }, springChapter), "");
   assert.equal(selectBackgroundArt(...sceneAt("habit", "朝凪公園・長椅")), "asanagi-park-spring");
-  assert.equal(selectBackgroundArt(...sceneAt("birthday", "朝凪公園")), "asanagi-park-winter");
+  assert.equal(selectBackgroundArt(...sceneAt("birthday", "朝凪公園")), "asanagi-park-birthday-winter-afternoon");
   assert.equal(selectBackgroundArt(...sceneAt("sea", "海灣沙灘")), "sea-summer");
   assert.equal(selectBackgroundArt(...sceneAt("first-date", "暮雨咖啡")), "murame-cafe-sunset");
   assert.equal(selectBackgroundArt(...sceneAt("first-date", "汐見中央站・約定地點")), "shiomi-station-autumn-morning");

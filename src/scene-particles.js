@@ -1,7 +1,7 @@
 // Pixi is loaded only when a scene actually needs an effect. The existing CSS
 // effects remain a fallback on devices where WebGL is unavailable.
 export function sceneParticleKind(effect, stage) {
-  if (stage.dataset.sceneArt === "asanagi-park-winter") return "";
+  if (["asanagi-park-winter", "asanagi-park-birthday-winter-afternoon"].includes(stage.dataset.sceneArt)) return "";
   if (stage.dataset.sceneArt === "classroom-winter-overcast" && effect.classList.contains("is-snow")) return "";
   return ["rain", "snow", "petals"].find((kind) => effect.classList.contains(`is-${kind}`)) || "";
 }
