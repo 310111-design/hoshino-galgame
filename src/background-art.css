@@ -45,6 +45,9 @@
 .stage[data-scene-art="yuuei-slope-spring"] .stage-sky {
   background-image: url("./assets/backgrounds/yuuei-slope-spring.webp"), linear-gradient(#f5d8c4, #61726e);
 }
+.stage[data-scene-art="yuuei-slope-march-afternoon"] .stage-sky {
+  background-image: url("./assets/backgrounds/yuuei-slope-march-afternoon.webp"), linear-gradient(#f5d8c4, #61726e);
+}
 .stage[data-scene-art="yuuei-slope-birthday-winter-sunset"] .stage-sky {
   background-image: url("./assets/backgrounds/yuuei-slope-birthday-winter-sunset.webp"), linear-gradient(#e7c4b0, #5b6e7d);
 }
@@ -74,6 +77,9 @@
 }
 .stage[data-scene-art="asanagi-park-spring"] .stage-sky {
   background-image: url("./assets/backgrounds/asanagi-park-spring.webp"), linear-gradient(#f5d8c4, #61726e);
+}
+.stage[data-scene-art="asanagi-park-march-afternoon"] .stage-sky {
+  background-image: url("./assets/backgrounds/asanagi-park-march-afternoon.webp"), linear-gradient(#f5d8c4, #61726e);
 }
 .stage[data-scene-art="asanagi-park-winter"] .stage-sky {
   background-image: url("./assets/backgrounds/asanagi-park-winter.webp"), linear-gradient(#e7d9cf, #5f7380);

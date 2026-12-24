@@ -234,9 +234,9 @@ test("scene backgrounds are local WebP images of the expected output size", asyn
     .filter((node) => node.type === "scene")
     .map((node) => selectBackgroundArt(node, chapter))
     .filter(Boolean)));
-  assert.equal(ids.size, 27);
-  // A hallway image is also available for a future matching scene, but none
-  // exists in the current story, so it must not be selected arbitrarily.
+  assert.equal(ids.size, 29);
+  // The winter park and hallway images are available for future matching scenes.
+  // Neither should be selected arbitrarily.
   ids.add("school-hallway-spring");
   const css = await readFile(new URL("../src/background-art.css", import.meta.url), "utf8");
   for (const id of ids) {
@@ -256,8 +256,9 @@ test("scene backgrounds are local WebP images of the expected output size", asyn
     } else {
       assert.fail(`${id} has unsupported WebP encoding ${encoding}`);
     }
-    assert.equal(width, 1600);
-    assert.equal(height, 900);
+    const nativeDimensions = ["asanagi-park-march-afternoon", "yuuei-slope-march-afternoon"].includes(id);
+    assert.equal(width, nativeDimensions ? 1344 : 1600);
+    assert.equal(height, nativeDimensions ? 756 : 900);
     assert.ok(image.length < 500_000, `${id} should remain reasonably small for phones`);
   }
 });

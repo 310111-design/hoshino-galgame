@@ -1528,6 +1528,56 @@
       "review_status": "not_verified"
     },
     {
+      "id": "background-asanagi-park-march-afternoon",
+      "type": "background",
+      "path": "src/assets/backgrounds/asanagi-park-march-afternoon.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的朝凪公園三月午後背景；用於《春先的回家路》相符場景。",
+        "file": "asanagi-park-march-afternoon.webp",
+        "sha256": "2f4534854cf54511025f652d92b8af5240239d1fc847278b324eef06b3d6c084",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "Gemini 原生 1344×756 WebP 直接使用；未裁切、重採樣或放大。",
+      "usage": "story_background",
+      "output_sha256": "2f4534854cf54511025f652d92b8af5240239d1fc847278b324eef06b3d6c084",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-yuuei-slope-march-afternoon",
+      "type": "background",
+      "path": "src/assets/backgrounds/yuuei-slope-march-afternoon.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini Nano Banana 3 生成的夕映坂三月午後背景；用於《春先的回家路》相符場景。",
+        "file": "yuuei-slope-march-afternoon.webp",
+        "sha256": "9c00fa8da68d380b6ce2e9196b60f1706608d21b9b8b9c636468f87d86b93ba3",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "Gemini 原生 1344×756 WebP 直接使用；未裁切、重採樣或放大。",
+      "usage": "story_background",
+      "output_sha256": "9c00fa8da68d380b6ce2e9196b60f1706608d21b9b8b9c636468f87d86b93ba3",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
       "id": "ui-notebook-paper",
       "type": "ui",
       "path": "src/assets/ui/notebook-paper.webp",

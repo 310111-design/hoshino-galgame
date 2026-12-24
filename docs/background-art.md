@@ -1,8 +1,8 @@
 # 背景圖來源與接線紀錄
 
-使用者要求將 Gemini 素材導入遊戲。本輪新增藤棚路口、朝凪台冬日與生日篇兩處冬日背景後，共有二十九張背景位於 `src/assets/backgrounds/`；二十八張用於相符的劇情場景，走廊圖因劇本沒有對應場景而保留備用。素材依使用者指示接入；帳戶方案及衍生角色作品的公開權利仍待確認，不能據此宣稱權利方已個別核可。
+目前共有三十一張背景位於 `src/assets/backgrounds/`；二十九張用於相符的劇情場景，冬季朝凪公園與春季走廊沒有相符場景而保留備用。素材依使用者指示接入；帳戶方案及衍生角色作品的公開權利仍待確認，不能據此宣稱權利方已個別核可。
 
-既有背景輸入為 1344×756 WebP，按原製作流程以 Pillow LANCZOS 等比例放大至 1600×900、無裁切並以品質 88 儲存；放大沒有增加原生細節。2026-12-23 新增的四張 Gemini 原圖也是 1344×756 WebP，已等比例輸出為 1600×900。2026-12-24 新增的四張背景原圖同為 1344×756：藤棚路口與朝凪台冬日使用 Sharp Lanczos3，生日篇朝凪公園與夕映坂使用 Pillow LANCZOS，均等比例輸出為 1600×900，品質 88 且未裁切。插值尺寸不代表原生解析度。個別檔案供場景切換時載入。
+既有背景輸入為 1344×756 WebP，按原製作流程以 Pillow LANCZOS 等比例放大至 1600×900、無裁切並以品質 88 儲存；放大沒有增加原生細節。2026-12-23 新增的四張 Gemini 原圖也是 1344×756 WebP，已等比例輸出為 1600×900。2026-12-24 新增的四張背景原圖同為 1344×756：藤棚路口與朝凪台冬日使用 Sharp Lanczos3，生日篇朝凪公園與夕映坂使用 Pillow LANCZOS，均等比例輸出為 1600×900，品質 88 且未裁切。另新增的兩張《春先的回家路》背景保留 Gemini 原生 1344×756 WebP，未裁切或放大。插值尺寸不代表原生解析度。個別檔案供場景切換時載入。
 
 | 遊戲檔案 | 使用範圍 | 輸入 SHA-256 | 輸出 SHA-256 |
 | --- | --- | --- | --- |
@@ -15,6 +15,8 @@
 | `school-hallway-spring.webp` | 春季校舍走廊；目前劇本無對應場景 | `fcd025ab483cca4299c361d80abad7bde28fd502cbd228ab433422ea7c6e0ba8` | `060fa9555dcb9dc1275c7cefa67b41bf318fa9a727e1193919b3bfdf184e1955` |
 | `asanagi-park-birthday-winter-afternoon.webp` | 2028-01-23 生日篇的朝凪公園冬日午後 | `6c1eec962e592b2238bf55c85d54561c07cbf8e971b1e19dca8a4c08914a4c55` | `1228ecfc7dc5c3ff9fe988a950f8657de122c36193ad1e65852f13ddbf2cf7f5` |
 | `yuuei-slope-birthday-winter-sunset.webp` | 2028-01-23 生日篇的夕映坂冬日日落 | `9209736c7e351a14a24043aebe85713aeb9af7d5f9d2b76605de24474fc86e6c` | `81ecf06f690458d1cf652ce26f631df8d572d0ef8cfc2e543ded98701fdbe468` |
+| `asanagi-park-march-afternoon.webp` | 《春先的回家路》三月午後朝凪公園 | `2f4534854cf54511025f652d92b8af5240239d1fc847278b324eef06b3d6c084` | `2f4534854cf54511025f652d92b8af5240239d1fc847278b324eef06b3d6c084` |
+| `yuuei-slope-march-afternoon.webp` | 《春先的回家路》三月午後夕映坂 | `9c00fa8da68d380b6ce2e9196b60f1706608d21b9b8b9c636468f87d86b93ba3` | `9c00fa8da68d380b6ce2e9196b60f1706608d21b9b8b9c636468f87d86b93ba3` |
 
 ## 2026-12-23｜雨季與海濱步道背景
 
@@ -150,3 +152,11 @@
 執行 `node --test tests/background-art.test.mjs` 核對實際劇本選圖、fallback、檔案格式與 1600×900 輸出尺寸；設置 `BACKGROUND_STAGING_DIR` 後還可驗證本機保留的五張原始候選。另需在手機及桌面畫面確認實際裁切。先前的提示及原有紀錄見 `prompts/gemini_jobs.md`、`prompts/gemini_runs/2026-12-20-hoshino-art.md`。
 
 原 `assets/import_manifest.json` 記錄的兩張背景採另一組 PNG 收件路徑與 `external_pending` 狀態，並非本次網站實際使用的 WebP 接線清單。其他實際使用的 WebP 請以 `assets/runtime_manifest.json` 為準，不要把尺寸轉換等同於完成權利或美術審核。
+
+## 《春先的回家路》三月午後背景
+
+- `asanagi-park-march-afternoon.webp`：Gemini Nano Banana 3 生成的朝凪公園三月午後無人物背景，對應春季午後的公園場景。
+- Gemini 原始 WebP 為 1344×756，SHA-256 `2f4534854cf54511025f652d92b8af5240239d1fc847278b324eef06b3d6c084`；遊戲直接使用原圖，未裁切、重採樣或放大。
+- `yuuei-slope-march-afternoon.webp`：Gemini Nano Banana 3 生成的夕映坂三月午後無人物背景，延續夕映坂既有海岸坡道地標。
+- Gemini 原始 WebP 為 1344×756，SHA-256 `9c00fa8da68d380b6ce2e9196b60f1706608d21b9b8b9c636468f87d86b93ba3`；遊戲直接使用原圖，未裁切、重採樣或放大。
+- 生成日期：2026-12-24；兩張圖來自既有的星野篇背景 Gemini 對話，依使用者要求接入遊戲。帳戶輸出權利狀態仍待確認，runtime manifest 保留 `pending`。
