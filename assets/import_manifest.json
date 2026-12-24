@@ -60,6 +60,34 @@
       "license_notes": "external_pending; verify applicable account and output terms before distribution.",
       "status": "external_pending",
       "fallback_path": null
+    },
+    {
+      "asset_id": "bg_asanagi_park_march_afternoon",
+      "tool": "gemini",
+      "file_name": "asanagi-park-march-afternoon.webp",
+      "target_path": "src/assets/backgrounds/asanagi-park-march-afternoon.webp",
+      "asset_type": "background",
+      "min_width": 1344,
+      "min_height": 756,
+      "min_aspect": 1.77,
+      "max_aspect": 1.79,
+      "seed_or_ref": "Gemini Nano Banana 3; generated 2026-12-24 in the existing Hoshino background conversation; March afternoon park prompt; project background style reference.",
+      "license_notes": "Gemini generated output; user directed import and GitHub Pages publication; provider output terms were not independently reviewed.",
+      "status": "staged"
+    },
+    {
+      "asset_id": "bg_yuuei_slope_march_afternoon",
+      "tool": "gemini",
+      "file_name": "yuuei-slope-march-afternoon.webp",
+      "target_path": "src/assets/backgrounds/yuuei-slope-march-afternoon.webp",
+      "asset_type": "background",
+      "min_width": 1344,
+      "min_height": 756,
+      "min_aspect": 1.77,
+      "max_aspect": 1.79,
+      "seed_or_ref": "Gemini Nano Banana 3; generated 2026-12-24 in the existing Hoshino background conversation; March afternoon coastal slope prompt; project background style reference.",
+      "license_notes": "Gemini generated output; user directed import and GitHub Pages publication; provider output terms were not independently reviewed.",
+      "status": "staged"
     }
   ]
 }

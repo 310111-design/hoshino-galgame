@@ -41,6 +41,11 @@ export function selectBackgroundArt(scene, chapter) {
       scene.weather === "雨") {
     return "yuuei-slope-rain";
   }
+  if (chapter.id === "march" && scene.background === "road" &&
+      location === "夕映坂" && season === "春" && month === "03" &&
+      scene.time === "午後" && scene.weather === "晴") {
+    return "yuuei-slope-march-afternoon";
+  }
 
   if (scene.weather !== "晴") return "";
 
@@ -120,6 +125,11 @@ export function selectBackgroundArt(scene, chapter) {
       scene.time === "午後") {
     return "sea-summer";
   }
+  if (chapter.id === "march" && scene.background === "park" &&
+      location === "朝凪公園" && season === "春" && month === "03" &&
+      scene.time === "午後" && scene.weather === "晴") {
+    return "asanagi-park-march-afternoon";
+  }
   if (scene.background === "park" && location.startsWith("朝凪公園")) {
     if (season === "春") return "asanagi-park-spring";
     if (season === "冬" && scene.time === "午後") return "asanagi-park-winter";
@@ -131,9 +141,9 @@ const BACKGROUNDS = new Set([
   "classroom-spring", "school-gate-spring", "yuuei-slope-summer", "sea-summer",
   "school-gate-rain", "yuuei-slope-rain", "shiomi-seaside-walk-summer-afternoon",
   "shiomi-seaside-walk-summer-sunset",
-  "school-hallway-spring", "asanagi-park-spring", "asanagi-park-winter",
+  "school-hallway-spring", "asanagi-park-spring", "asanagi-park-march-afternoon", "asanagi-park-winter",
   "asanagi-park-birthday-winter-afternoon", "murame-cafe-sunset",
-  "yuuei-slope-spring", "yuuei-slope-birthday-winter-sunset", "murame-cafe-overcast", "murame-cafe-snow-night",
+  "yuuei-slope-spring", "yuuei-slope-march-afternoon", "yuuei-slope-birthday-winter-sunset", "murame-cafe-overcast", "murame-cafe-snow-night",
   "shiomi-cinema-lobby-overcast", "classroom-festival-autumn", "school-courtyard-festival-autumn",
   "classroom-winter-overcast", "shiomi-station-autumn-morning", "shiomi-station-snow-night",
   "yuuei-slope-snow-night", "asanagi-dai-winter-morning", "wisteria-crossroads-spring-dusk",
