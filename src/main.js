@@ -418,6 +418,47 @@ function renderChapterTitle(chapterData) {
   $("portrait-wrap").hidden = portraitHiddenByScene(currentBackground(), chapterData);
 }
 
+function preloadLineVoice(chapterData, nodeIndex, injected = null) {
+  if (!settings.voiceEnabled || settings.voice <= 0) return;
+  const node = injected || chapterData.nodes[nodeIndex];
+  if (node?.type !== "line" || node.speaker !== "星野") return;
+  const key = voiceKeyFor(chapterData, nodeIndex, injected, personalize);
+  recordedAudio.preloadVoice(AUDIO_MANIFEST.voices[key]);
+}
+
+function preloadFollowingVoice(chapterData, startIndex) {
+  if (!settings.voiceEnabled || settings.voice <= 0) return;
+  for (let index = Math.max(0, startIndex); index < chapterData.nodes.length; index += 1) {
+    const node = chapterData.nodes[index];
+    if (node.type === "choice") {
+      node.options.forEach((option, optionIndex) => {
+        if ((option.speaker || "星野") === "星野") {
+          recordedAudio.preloadVoice(AUDIO_MANIFEST.voices[`${chapterData.id}:${index}:${optionIndex}`]);
+        }
+      });
+      return;
+    }
+    if (node.type === "line" && node.speaker === "星野") {
+      preloadLineVoice(chapterData, index);
+      return;
+    }
+  }
+}
+
+function preloadRunVoices() {
+  if (!settings.voiceEnabled || settings.voice <= 0) return;
+  const chapterData = STORY[activeRun?.chapterIndex];
+  if (!chapterData) return;
+  if (activeRun.nodeIndex === -1) {
+    preloadFollowingVoice(chapterData, 0);
+    return;
+  }
+  const currentNode = activeRun.injected || chapterData.nodes[activeRun.nodeIndex];
+  preloadLineVoice(chapterData, activeRun.nodeIndex, activeRun.injected);
+  preloadFollowingVoice(chapterData, currentNode?.type === "choice" && !activeRun.injected
+    ? activeRun.nodeIndex : activeRun.nodeIndex + 1);
+}
+
 function renderGame() {
   if (!activeRun || !STORY[activeRun.chapterIndex]) {
     showHome();
@@ -426,6 +467,7 @@ function renderGame() {
   normalizeRun();
   if ($("game-screen").hidden || $("modal-host").childElementCount) return;
   const chapterData = STORY[activeRun.chapterIndex];
+  preloadRunVoices();
   if (activeRun.nodeIndex === -1) {
     setScene(chapterData.nodes.find((node) => node.type === "scene"));
   } else {
@@ -638,6 +680,7 @@ function clearTimers() {
   toastTimer = null;
   isTyping = false;
   stopLineVoice();
+  recordedAudio.clearVoicePreloads();
   recordedAudio.stopMusic();
   stopSynthMusic();
   audioStarted = false;
@@ -882,8 +925,12 @@ function openSettings() {
       if (key === "music" && !$("game-screen").hidden) beginAudio();
       if (key === "voice") {
         recordedAudio.setVoiceVolume(settings.voice);
-        if (settings.voice <= 0) stopLineVoice();
+        if (settings.voice <= 0) {
+          stopLineVoice();
+          recordedAudio.clearVoicePreloads();
+        }
         else if (!recordedAudio.isVoicePlaying()) lastVoiceKey = "";
+        preloadRunVoices();
       }
       persistSettings();
     });
@@ -898,7 +945,11 @@ function openSettings() {
   voiceToggle.setAttribute("aria-label", "啟用日文角色語音");
   voiceToggle.addEventListener("change", () => {
     settings.voiceEnabled = voiceToggle.checked;
-    stopLineVoice();
+    if (settings.voiceEnabled) preloadRunVoices();
+    else {
+      stopLineVoice();
+      recordedAudio.clearVoicePreloads();
+    }
     persistSettings();
   });
   voiceRow.append(voiceToggle, el("span", "setting-value", "選用"));

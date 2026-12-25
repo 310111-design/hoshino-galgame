@@ -18,8 +18,42 @@ export function createRecordedAudio({ createAudio = (src) => new Audio(src), onM
   let musicFailed = false;
   let musicGeneration = 0;
   let voice = null;
+  let voiceSource = "";
   let voiceGeneration = 0;
   let voicePlaying = false;
+  const voicePreloads = new Map();
+
+  function releasePreload(audio) {
+    audio.pause?.();
+    if (typeof audio.removeAttribute === "function") {
+      audio.removeAttribute("src");
+      audio.load?.();
+    }
+  }
+
+  function preloadVoice(source) {
+    const requested = typeof source === "string" ? source : "";
+    if (!requested || (voice && requested === voiceSource) || voicePreloads.has(requested)) return false;
+    try {
+      const audio = createAudio(requested);
+      audio.preload = "auto";
+      audio.load?.();
+      voicePreloads.set(requested, audio);
+      while (voicePreloads.size > 3) {
+        const [oldestSource, oldestAudio] = voicePreloads.entries().next().value;
+        voicePreloads.delete(oldestSource);
+        releasePreload(oldestAudio);
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function clearVoicePreloads() {
+    for (const audio of voicePreloads.values()) releasePreload(audio);
+    voicePreloads.clear();
+  }
 
   function stopMusic() {
     musicGeneration += 1;
@@ -84,6 +118,7 @@ export function createRecordedAudio({ createAudio = (src) => new Audio(src), onM
     voiceGeneration += 1;
     voice?.pause();
     voice = null;
+    voiceSource = "";
     voicePlaying = false;
   }
 
@@ -95,8 +130,11 @@ export function createRecordedAudio({ createAudio = (src) => new Audio(src), onM
     }
     const generation = voiceGeneration;
     try {
-      const audio = createAudio(source);
+      const audio = voicePreloads.get(source) || createAudio(source);
+      voicePreloads.delete(source);
+      audio.preload = "auto";
       voice = audio;
+      voiceSource = source;
       voicePlaying = true;
       audio.volume = volumeValue(volume);
       let failed = false;
@@ -124,5 +162,14 @@ export function createRecordedAudio({ createAudio = (src) => new Audio(src), onM
     if (voice) voice.volume = volumeValue(volume);
   }
 
-  return { setMusic, stopMusic, playVoice, stopVoice, setVoiceVolume, isVoicePlaying: () => voicePlaying };
+  return {
+    setMusic,
+    stopMusic,
+    playVoice,
+    stopVoice,
+    preloadVoice,
+    clearVoicePreloads,
+    setVoiceVolume,
+    isVoicePlaying: () => voicePlaying
+  };
 }
