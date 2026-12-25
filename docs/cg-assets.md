@@ -59,3 +59,10 @@
 - 原始尺寸及接入尺寸均為 1344×756、16:9；原始 JPEG 直接複製為 `.jpg`，未裁切、轉檔或放大。SHA-256：`b9d7ed827ec5e637ad0eb371740f87f8dad69fc75589c312fb54ede2f1fa5fa3`。
 - 畫面為暮雨咖啡靠窗座位上的星野，穿米色針織上衣與棕色長裙，聽見稱讚後害羞；桌上只有飲料，未提前選定甜點。加入 `date` cue，從「平常只要跟著你走就好。今天我有一點在意，你會不會覺得我很可愛。」至「你想把哪份點心分給她？」
 - 權利狀態仍待核實；runtime manifest 保持 `rights_status: pending`、`review_status: not_verified`。
+
+## LINE 的第一個貼圖
+
+- 檔案：`src/assets/cg/line-first-sticker.webp`；從既有 Gemini 對話「星野篇背景生成」匯出，下載檔為 `783b04a5-476b-4b41-8cf2-9f3a6cd1c780.webp`。該對話先前已上傳原作星野圖作身份參考，原圖不放入 Repository。
+- 原始及使用尺寸均為 1344×756、16:9；Gemini 匯出的 WebP 直接複製，未裁切、放大或轉檔。SHA-256：`95991ea6309b4c4e98a5f4c5bb7b9785dac6bdf080c437452fdd32acad0b37e8`。
+- 畫面呈現晴朗黃昏的校門外，星野穿制服回頭等主角同行，沒有手機或文字，符合訊息約好後的放學時刻。加入 `line` cue，從「你看，我有準時起來。」至「你回她哪一句？」；該章回憶解鎖後可鑑賞。
+- 權利狀態仍待核實；runtime manifest 保持 `rights_status: pending`、`review_status: not_verified`。

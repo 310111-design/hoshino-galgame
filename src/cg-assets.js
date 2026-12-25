@@ -18,6 +18,14 @@ export const CG_ASSETS = {
     fromText: "其他人都回去了。她是睡著了，還是單純不想動？",
     throughText: "那只是句很隨意的話。我卻意外地不知道該怎麼接。"
   }],
+  line: [{
+    id: "first-sticker",
+    label: "第一個貼圖",
+    src: "./assets/cg/line-first-sticker.webp",
+    alt: "晴朗黃昏的校門外，星野穿著制服回頭等主角一起走回家",
+    fromText: "你看，我有準時起來。",
+    throughText: "你回她哪一句？"
+  }],
   habit: [{
     id: "shoulder-petal",
     label: "一起走成習慣・肩上花瓣",
