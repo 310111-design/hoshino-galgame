@@ -1,5 +1,42 @@
 const volumeValue = (value) => Math.max(0, Math.min(1, Number(value) || 0));
 
+export function shouldWaitForVoicePlayback(waitEnabled, recordedActive, browserSpeechActive) {
+  return Boolean(waitEnabled && (recordedActive || browserSpeechActive));
+}
+
+export function createSpeechTracker() {
+  let generation = 0;
+  let queued = false;
+  return {
+    speak(speechSynthesis, utterance) {
+      const currentGeneration = ++generation;
+      queued = true;
+      const finish = () => {
+        if (generation === currentGeneration) queued = false;
+      };
+      utterance.onstart = () => {
+        if (generation === currentGeneration) queued = true;
+      };
+      utterance.onend = finish;
+      utterance.onerror = finish;
+      try {
+        speechSynthesis.speak(utterance);
+      } catch (error) {
+        finish();
+        throw error;
+      }
+    },
+    cancel(speechSynthesis) {
+      generation += 1;
+      queued = false;
+      speechSynthesis?.cancel?.();
+    },
+    isActive(speechSynthesis) {
+      return queued || Boolean(speechSynthesis?.pending || speechSynthesis?.speaking);
+    }
+  };
+}
+
 export function voiceKeyFor(chapter, nodeIndex, injected, personalize = (text) => text) {
   let key = `${chapter.id}:${nodeIndex}`;
   if (injected) {

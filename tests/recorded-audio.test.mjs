@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createRecordedAudio, voiceKeyFor } from "../src/recorded-audio.js";
+import {
+  createRecordedAudio,
+  createSpeechTracker,
+  shouldWaitForVoicePlayback,
+  voiceKeyFor
+} from "../src/recorded-audio.js";
 
 function fakeAudioFactory() {
   const tracks = [];
@@ -12,6 +17,7 @@ function fakeAudioFactory() {
         source, volume: 1, paused: false,
         play() { return new Promise((resolve, rejectPlay) => { reject = rejectPlay; }); },
         pause() { this.paused = true; },
+        end() { this.onended?.(); },
         reject() { reject(new Error("audio unavailable")); }
       };
       tracks.push(track);
@@ -60,6 +66,62 @@ test("voice playback stops on a new line and falls back only for the current lin
   assert.equal(player.isVoicePlaying(), false);
   player.playVoice(null, 0.5, () => fallbacks++);
   assert.equal(fallbacks, 2);
+});
+
+test("recorded voice remains active until its ended event", () => {
+  const fake = fakeAudioFactory();
+  const player = createRecordedAudio({ createAudio: fake.createAudio });
+  player.playVoice("line.mp3", 0.5);
+  assert.equal(player.isVoicePlaying(), true);
+  fake.tracks[0].end();
+  assert.equal(player.isVoicePlaying(), false);
+});
+
+test("browser speech stays active while queued and clears only on end or error", () => {
+  const tracker = createSpeechTracker();
+  const synthesis = {
+    pending: false,
+    speaking: false,
+    speak(utterance) { this.utterance = utterance; },
+    cancel() {}
+  };
+  const first = {};
+  tracker.speak(synthesis, first);
+  assert.equal(tracker.isActive(synthesis), true);
+  synthesis.pending = true;
+  assert.equal(tracker.isActive(synthesis), true);
+  synthesis.pending = false;
+  synthesis.speaking = true;
+  first.onstart();
+  assert.equal(tracker.isActive(synthesis), true);
+  first.onend();
+  synthesis.speaking = false;
+  assert.equal(tracker.isActive(synthesis), false);
+
+  const second = {};
+  tracker.speak(synthesis, second);
+  second.onerror();
+  assert.equal(tracker.isActive(synthesis), false);
+});
+
+test("stale browser speech events cannot end a newer utterance", () => {
+  const tracker = createSpeechTracker();
+  const synthesis = { speak(utterance) { this.utterance = utterance; }, cancel() {} };
+  const oldUtterance = {};
+  const currentUtterance = {};
+  tracker.speak(synthesis, oldUtterance);
+  tracker.speak(synthesis, currentUtterance);
+  oldUtterance.onend();
+  assert.equal(tracker.isActive(synthesis), true);
+  currentUtterance.onend();
+  assert.equal(tracker.isActive(synthesis), false);
+});
+
+test("autoplay waits for recorded and browser speech until voice waiting is disabled", () => {
+  assert.equal(shouldWaitForVoicePlayback(true, true, false), true);
+  assert.equal(shouldWaitForVoicePlayback(true, false, true), true);
+  assert.equal(shouldWaitForVoicePlayback(true, false, false), false);
+  assert.equal(shouldWaitForVoicePlayback(false, true, true), false);
 });
 
 test("voice keys distinguish choice replies and recover option indices from older saves", () => {

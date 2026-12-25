@@ -5,7 +5,7 @@ import { manageGalleryDialog, mountGallery, renderStoryCG } from "./gallery.js";
 import { renderBackgroundArt, selectBackgroundArt } from "./background-art.js";
 import { renderPortrait } from "./portrait.js";
 import { AUDIO_MANIFEST } from "./audio-manifest.js";
-import { createRecordedAudio, voiceKeyFor } from "./recorded-audio.js";
+import { createRecordedAudio, createSpeechTracker, shouldWaitForVoicePlayback, voiceKeyFor } from "./recorded-audio.js";
 
 const PROGRESS_KEY = "hoshino-galgame-progress-v1";
 const SETTINGS_KEY = "hoshino-galgame-settings-v1";
@@ -57,6 +57,7 @@ const recordedAudio = createRecordedAudio({
     if (source === AUDIO_MANIFEST.bgm[currentBackground()]) startSynthMusic();
   }
 });
+const browserSpeech = createSpeechTracker();
 
 function readStorage(key, fallback) {
   const result = readStoredState(() => localStorage, key, fallback);
@@ -638,8 +639,8 @@ function finishTyping(text) {
 
 function stopLineVoice() {
   recordedAudio.stopVoice();
+  browserSpeech.cancel("speechSynthesis" in window ? window.speechSynthesis : null);
   lastVoiceKey = "";
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 }
 
 function speakLine(node, text, chapterData) {
@@ -662,12 +663,12 @@ function speakLine(node, text, chapterData) {
 
 function speakBrowserLine(text) {
   try {
-    window.speechSynthesis.cancel();
+    browserSpeech.cancel(window.speechSynthesis);
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "zh-TW";
     utterance.volume = Math.max(0, Math.min(1, Number(settings.voice)));
     utterance.rate = 0.88;
-    window.speechSynthesis.speak(utterance);
+    browserSpeech.speak(window.speechSynthesis, utterance);
   } catch {
     // Built-in browser voices vary by device; gameplay remains fully readable without them.
   }
@@ -990,8 +991,8 @@ function startAutoTimer() {
       return;
     }
     if (isTyping) return;
-    if (settings.waitForVoice && (recordedAudio.isVoicePlaying() ||
-        ("speechSynthesis" in window && window.speechSynthesis.speaking))) return;
+    if (shouldWaitForVoicePlayback(settings.waitForVoice, recordedAudio.isVoicePlaying(),
+        browserSpeech.isActive("speechSynthesis" in window ? window.speechSynthesis : null))) return;
     const node = activeRun?.injected || STORY[activeRun?.chapterIndex]?.nodes[activeRun?.nodeIndex];
     if (!node || node.type === "choice" || $("modal-host").childElementCount) return;
     advance();
