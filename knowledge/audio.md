@@ -2,7 +2,7 @@
 
 企劃版本：1.0  
 知識庫版本：1.1  
-製作狀態：Web Audio 合成提示旋律可用；正式 BGM/SE/錄製配音未提供，VO 盲測與 provenance manifest 已建立。
+製作狀態：Web Audio 合成提示旋律可用；正式 BGM/SE/錄製配音未提供。Fish Audio 日文 AI 語音 145/145 條已接入；125 條為「星野」/Drama 3，最新 20 條為帳戶所選「星野2」/S1。逐句授權仍為 `unverified`，需人工審查發布範圍與音質。
 
 ## 音樂方向
 
@@ -38,11 +38,11 @@
 
 先製作短篇試聽腳本，涵蓋慵懶、吐槽、撒嬌、害羞、吃醋、認真和生日感動。試聽用於評估情緒範圍、長篇舒適度、繁體中文發音、授權與製作成本。
 
-候選方案可以是真人配音、明確授權的合成語音，或取得授權的混合方案。不得仿製或未經授權複製原作聲優聲線。角色聲音方向是柔和、慵懶、調皮且情緒可辨；正式配音人選尚未確認。
+候選方案可以是真人配音、明確授權的合成語音，或取得授權的混合方案。不得仿製或未經授權複製原作聲優聲線。角色聲音方向是柔和、慵懶、調皮且情緒可辨；目前使用者選定 Fish Audio 的日文音色製作 AI 配音，發布權利仍待確認。
 
 主線對白、訊息、番外、重要場景及少量操作提示按預算分批製作。每條語音需有角色、場景、台詞、檔案、解鎖狀態及授權資訊。
 
-`prompts/vo_blind_test.json` 含 15 條慵懶日常、害羞、吃醋撒嬌、夕陽告白、生日感動和幸福收尾句，供合法且非模仿聲線的試聽比較。`assets/vo_manifest.json` 每筆記錄 provider、license tier、model id、generated date、purpose、status、target 和 notes。`inbox_vo/` 放待驗收音檔；填妥來源欄位後以 `npm run audio:import` 檢查 WAV/MP3/OGG/M4A signature 並導入為 placeholder，人工審查條款、聲線和混音後才可標 `verified`。缺語音時不得把裝置 TTS 說成正式角色配音。
+`prompts/vo_blind_test.json` 保留 15 條中文盲測文案。主線日文語音稿在 `assets/vo_script_ja.json`，逐句檔案、音色、模型及授權狀態在 `assets/fish-audio-production.json`；匯入器接受 `星野` 與 `星野2` 兩種下載檔名前綴，並保存逐筆模型來源。所有 Fish Audio 音檔仍標示 `license_status: unverified`、`generated_pending_review`，人工核對方案/音色權利並逐句聽檢後才能改為 `verified`。缺語音時不得把裝置 TTS 說成正式角色配音。
 
 ## 播放規則
 

@@ -43,12 +43,13 @@ async function main() {
   const script = JSON.parse(await readFile(scriptPath, "utf8"));
   if (!Array.isArray(script.entries)) throw new Error("Japanese voice script has no entries array.");
   const entriesByKey = new Map(script.entries.map((entry) => [entry.key, entry]));
-  const names = (await readdir(downloadsDir)).filter((name) => /^星野-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-.+\.mp3$/u.test(name));
+  const names = (await readdir(downloadsDir)).filter((name) => /^(?:星野2|星野)-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-.+\.mp3$/u.test(name));
   const candidates = [];
   const unmatched = [];
 
   for (const name of names) {
-    const transcript = name.replace(/^星野-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-/u, "").replace(/\.mp3$/u, "");
+    const filenameMatch = name.match(/^(?<voicePreset>星野2|星野)-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-(?<transcript>.+)\.mp3$/u);
+    const transcript = filenameMatch.groups.transcript;
     const forcedKey = overrides.get(transcript);
     const scores = script.entries.map((entry) => ({ entry, score: similarity(transcript, entry.text) })).sort((a, b) => b.score - a.score);
     const match = forcedKey ? { entry: entriesByKey.get(forcedKey), score: 1, method: "manual transcript match" } :
@@ -58,7 +59,7 @@ async function main() {
       continue;
     }
     const info = await stat(path.join(downloadsDir, name));
-    candidates.push({ key: match.entry.key, text: match.entry.text, spoken_text: transcript, source_filename: name,
+    candidates.push({ key: match.entry.key, text: match.entry.text, spoken_text: transcript, voice_preset: filenameMatch.groups.voicePreset, source_filename: name,
       source_path: path.join(downloadsDir, name), generated_at: info.mtime.toISOString(), mtime: info.mtimeMs,
       match_method: match.method, match_score: Number(match.score.toFixed(3)) });
   }
@@ -75,7 +76,13 @@ async function main() {
   for (const entry of script.entries) {
     const fresh = selectedByKey.get(entry.key);
     const old = oldByKey.get(entry.key);
-    generated.set(entry.key, fresh || (old && old.status === "generated_pending_review" ? old : null));
+    if (fresh) {
+      generated.set(entry.key, { ...fresh,
+        model: fresh.voice_preset === old?.voice_preset ? old.model : (script.pending_generation?.model || process.env.FISH_AUDIO_MODEL || script.model),
+        voice_preset: fresh.voice_preset });
+    } else {
+      generated.set(entry.key, old && old.status === "generated_pending_review" ? old : null);
+    }
   }
 
   if (!apply) {
@@ -93,23 +100,25 @@ async function main() {
   for (const entry of script.entries) {
     const selected = generated.get(entry.key);
     if (!selected) {
-      productionEntries.push({ key: entry.key, text: entry.text, provider: "Fish Audio", model: script.model,
-        voice_preset: script.voice_preset, spoken_language: script.spoken_language, license_status: "unverified",
+      productionEntries.push({ key: entry.key, text: entry.text, provider: "Fish Audio",
+        model: script.pending_generation?.model || process.env.FISH_AUDIO_MODEL || script.model,
+        voice_preset: script.pending_generation?.voice_preset || process.env.FISH_AUDIO_VOICE_PRESET || script.voice_preset,
+        spoken_language: script.spoken_language, license_status: "unverified",
         status: "planned", file: null });
       continue;
     }
     const targetName = keyFile(entry.key);
     const targetPath = path.join(audioDir, targetName);
     const targetRelative = `./assets/audio/vo/${targetName}`;
-    const sourcePath = selected.source_path || path.join(downloadsDir, selected.source_filename);
-    const buffer = await readFile(sourcePath);
-    if (buffer.length < 1024 || detectAudioFormat(buffer) !== "mp3") throw new Error(`${selected.source_filename} is not a valid MP3 file.`);
     const existing = await readFile(targetPath).catch(() => null);
+    const sourcePath = selected.source_path || path.join(downloadsDir, selected.source_filename);
+    const buffer = selected.source_path ? await readFile(sourcePath) : (existing || await readFile(sourcePath));
+    if (buffer.length < 1024 || detectAudioFormat(buffer) !== "mp3") throw new Error(`${selected.source_filename} is not a valid MP3 file.`);
     if (existing && !existing.equals(buffer)) throw new Error(`${targetRelative} already exists with different content; refusing to replace it.`);
     if (!existing) await copyFile(sourcePath, targetPath);
     voices[entry.key] = targetRelative;
     productionEntries.push({ key: entry.key, text: entry.text, spoken_text: selected.spoken_text,
-      provider: "Fish Audio", model: script.model, voice_preset: script.voice_preset,
+      provider: "Fish Audio", model: selected.model || script.model, voice_preset: selected.voice_preset || script.voice_preset,
       spoken_language: script.spoken_language, generated_at: selected.generated_at,
       source_filename: selected.source_filename, file: targetRelative,
       license_status: "unverified", status: "generated_pending_review", match_method: selected.match_method,
@@ -120,7 +129,7 @@ async function main() {
   const audioSource = `// Generated audio is registered here only after files have been produced.\nexport const AUDIO_MANIFEST = {\n  bgm: {},\n  voices: ${JSON.stringify(sortedVoices, null, 2)}\n};\n`;
   await writeFile(audioManifestPath, audioSource, "utf8");
   await writeFile(productionPath, JSON.stringify({ version: 1, provider: "Fish Audio", model: script.model,
-    voice_preset: script.voice_preset, spoken_language: script.spoken_language, license_status: "unverified",
+    voice_preset: script.voice_preset, pending_generation: script.pending_generation || null, spoken_language: script.spoken_language, license_status: "unverified",
     entries: productionEntries }, null, 2) + "\n", "utf8");
   const imported = productionEntries.filter((entry) => entry.status === "generated_pending_review").length;
   process.stdout.write(`Fish Audio import complete: ${imported}/${script.entries.length} Japanese voice files registered; ${candidates.length - selectedByKey.size} duplicate download(s) skipped. License status remains unverified.\n`);

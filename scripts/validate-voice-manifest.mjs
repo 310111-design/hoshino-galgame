@@ -1,9 +1,14 @@
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { readFile } from "node:fs/promises";
+import { detectAudioFormat } from "./import-voice.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const manifestPath = path.join(root, "assets/vo_manifest.json");
+const productionPath = path.join(root, "assets/fish-audio-production.json");
+const audioManifestPath = path.join(root, "src/audio-manifest.js");
+const sourceRoot = path.join(root, "src");
+const audioDir = path.join(sourceRoot, "assets/audio/vo");
 
 export async function validateVoiceManifest() {
   const errors = [];
@@ -34,14 +39,81 @@ export async function validateVoiceManifest() {
   return errors;
 }
 
+export async function validateFishAudioProduction() {
+  const errors = [];
+  let production;
+  let audioManifest;
+  try {
+    production = JSON.parse(await readFile(productionPath, "utf8"));
+  } catch (error) {
+    return [`assets/fish-audio-production.json: ${error.message}`];
+  }
+  try {
+    audioManifest = await import(`${pathToFileURL(audioManifestPath).href}?check=${Date.now()}`);
+  } catch (error) {
+    return [`src/audio-manifest.js: ${error.message}`];
+  }
+  if (!Array.isArray(production.entries)) return ["assets/fish-audio-production.json: entries must be an array"];
+  const voices = audioManifest.AUDIO_MANIFEST?.voices || {};
+  const keys = new Set();
+  const generatedKeys = new Set();
+  for (const [index, entry] of production.entries.entries()) {
+    const at = `assets/fish-audio-production.json entries[${index}]`;
+    if (typeof entry.key !== "string" || !entry.key) errors.push(`${at}: missing key`);
+    if (keys.has(entry.key)) errors.push(`${at}: duplicate key ${entry.key}`);
+    keys.add(entry.key);
+    for (const field of ["text", "provider", "model", "voice_preset", "spoken_language", "status", "license_status"]) {
+      if (typeof entry[field] !== "string" || !entry[field]) errors.push(`${at}: missing ${field}`);
+    }
+    if (!new Set(["planned", "generated_pending_review", "verified"]).has(entry.status)) errors.push(`${at}: invalid status`);
+    if (!new Set(["unverified", "verified"]).has(entry.license_status)) errors.push(`${at}: invalid license_status`);
+    if (entry.status === "verified" && entry.license_status !== "verified") errors.push(`${at}: verified audio requires verified license_status`);
+
+    if (entry.status === "planned") {
+      if (entry.file) errors.push(`${at}: planned entries must not have an audio file`);
+      if (voices[entry.key]) errors.push(`${at}: planned entry is unexpectedly in src/audio-manifest.js`);
+      continue;
+    }
+    generatedKeys.add(entry.key);
+    if (typeof entry.file !== "string" || !entry.file) {
+      errors.push(`${at}: generated entry is missing file`);
+      continue;
+    }
+    if (typeof entry.spoken_text !== "string" || !entry.spoken_text) errors.push(`${at}: generated entry is missing spoken_text`);
+    if (typeof entry.generated_at !== "string" || Number.isNaN(Date.parse(entry.generated_at))) errors.push(`${at}: generated entry has invalid generated_at`);
+    if (voices[entry.key] !== entry.file) errors.push(`${at}: audio manifest path does not match ${entry.file}`);
+
+    const relative = entry.file.replace(/^\.\//u, "");
+    const filePath = path.resolve(sourceRoot, relative);
+    if (!filePath.startsWith(audioDir + path.sep)) {
+      errors.push(`${at}: audio path must stay inside src/assets/audio/vo`);
+      continue;
+    }
+    try {
+      const buffer = await readFile(filePath);
+      if (buffer.length < 1024 || detectAudioFormat(buffer) !== "mp3") errors.push(`${at}: expected a valid MP3 file at ${entry.file}`);
+    } catch (error) {
+      errors.push(`${at}: ${entry.file}: ${error.message}`);
+    }
+  }
+  for (const key of Object.keys(voices)) {
+    if (!generatedKeys.has(key)) errors.push(`src/audio-manifest.js: ${key} has no generated Fish Audio production entry`);
+  }
+  return errors;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const errors = await validateVoiceManifest();
+  const errors = [...await validateVoiceManifest(), ...await validateFishAudioProduction()];
   if (errors.length) {
     process.stderr.write(errors.join("\n") + "\n");
     process.exitCode = 1;
   } else {
     const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
     const pending = manifest.entries.filter((entry) => entry.status !== "verified").length;
-    process.stdout.write(`Voice manifest valid: ${manifest.entries.length} entries; ${pending} pending external recording/licensing review.\n`);
+    const production = JSON.parse(await readFile(productionPath, "utf8"));
+    const generated = production.entries.filter((entry) => entry.status !== "planned").length;
+    const pendingRights = production.entries.filter((entry) => entry.license_status !== "verified").length;
+    process.stdout.write(`Voice pilot manifest valid: ${manifest.entries.length} entries; ${pending} pending external recording/licensing review.\n`);
+    process.stdout.write(`Fish Audio production valid: ${generated}/${production.entries.length} audio files registered; ${pendingRights} pending rights review.\n`);
   }
 }

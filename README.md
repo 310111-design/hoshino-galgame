@@ -16,7 +16,7 @@
 - 無分歧互動選項、LINE 訊息、逐字顯示、鍵鼠/觸控推進、自動播放、已讀跳過、對話歷史。
 - 五個手動存檔欄、自動存檔、快速存讀、章節重玩、回憶解鎖及設定（含小/標準/大對話字級）。
 - 本版已有 29 張場景背景，其中 28 張接入相符劇情、春日走廊圖保留備用；另有八款服裝與姿態立繪及 18 個表情圖層。秋日、春日私服與海邊赤腳圖使用完整單張立繪，其餘未對應場景或服裝保留 SVG/CSS 備援。花瓣、雨和雪使用 PixiJS 粒子效果，無法使用時保留 CSS 備援。
-- 已接入 125/145 條 Fish Audio 日文 AI 角色語音，可在設定中啟用；剩餘台詞仍待生成。缺檔時使用裝置語音朗讀備援；逐句清單及來源狀態見 `assets/fish-audio-production.json`。
+- 已接入 145/145 條 Fish Audio 日文 AI 角色語音，可在設定中啟用；缺檔時使用裝置語音朗讀備援。逐句模型、音色及授權狀態見 `assets/fish-audio-production.json`；全部生成項目仍待發布權利與逐句音質審查。
 - 回憶鑑賞支援季節篩選、台詞及現有插畫；海邊、雨天共傘及晴天生日 CG 用於相符正文及鑑賞，生日雪夜版保留為鑑賞變體。
 - GitHub Actions 會跑故事/經驗/素材/語音校驗，重建靜態檔後部署至 Pages。
 
@@ -43,13 +43,13 @@ npm run build
 
 ## 存檔與外部待補
 
-進度和設定儲存在目前瀏覽器的 `localStorage`，不會跨裝置/瀏覽器同步；清除網站資料會移除本機存檔。接入的生成素材尚待完整美術與權利確認；其餘場景、服裝和回憶插畫仍缺，Live2D、錄製 BGM/SE 與 20 條日文語音仍待補。
+進度和設定儲存在目前瀏覽器的 `localStorage`，不會跨裝置/瀏覽器同步；清除網站資料會移除本機存檔。接入的生成素材尚待完整美術與權利確認；其餘場景、服裝和回憶插畫仍缺，Live2D、錄製 BGM/SE 與逐句配音品質/發布權利審查仍待處理。
 
 既有背景原生 1344×756，已等比例放大至 1600×900；本輪新增四張背景原圖為 1344×756，亦等比例輸出為 1600×900，未裁切。插值放大不增加原生細節。現有 CG 保留原生 1344×756。五套分層立繪由 1024×1024 原圖處理，秋日、春日私服與海邊赤腳圖是 832×1248 完整單張立繪；放大不會增加原生細節。生日雪夜版與正文晴朗午後不同，僅供鑑賞。來源及處理詳見 [背景](docs/background-art.md)、[立繪](docs/portrait-provenance.md) 和 [CG](docs/cg-assets.md)。
 
 PixAI/Gemini 工單在 `prompts/`；已接入素材記錄於 `assets/runtime_manifest.json`，原收件工單仍由 `npm run assets:import` 檢查。語音盲測文案及來源 manifest 分別在 `prompts/vo_blind_test.json` 和 `assets/vo_manifest.json`。生成模型、參考來源和權利仍待確認；通過尺寸檢查不等於權利或美術驗收。
 
-Fish Audio 日文語音腳本在 `assets/vo_script_ja.json`，逐句來源和狀態在 `assets/fish-audio-production.json`；`node scripts/import-fish-voices.mjs` 預覽下載檔配對，加入 `--apply` 才會複製音檔並更新播放清單。ElevenLabs 舊流程仍見 [音訊製作](docs/elevenlabs-audio.md)。
+Fish Audio 日文語音腳本在 `assets/vo_script_ja.json`，逐句來源和狀態在 `assets/fish-audio-production.json`；`node scripts/import-fish-voices.mjs` 預覽下載檔配對，加入 `--apply` 才會複製音檔並更新播放清單。既有 125 條記錄為「星野」/Drama 3，本次 20 條使用帳戶所選「星野2」/S1；匯入器按逐筆來源保存模型資訊。ElevenLabs 舊流程仍見 [音訊製作](docs/elevenlabs-audio.md)。
 
 ## 專案文件
 

@@ -4,6 +4,10 @@
   "spoken_language": "ja-JP",
   "voice_preset": "星野",
   "model": "Fish Audio Drama 3",
+  "pending_generation": {
+    "voice_preset": "星野2",
+    "model": "Fish Audio S1"
+  },
   "scope": "主線非生日章節；生日企劃未讀取",
   "entries": [
     { "key": "prologue:3", "text": "今日は歩くのが早いんだね。" },

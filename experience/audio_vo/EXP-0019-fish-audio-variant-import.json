@@ -1,0 +1,13 @@
+{
+  "id": "EXP-0019",
+  "domain": "audio_vo",
+  "title": "匯入多個 Fish Audio 音色並保留逐句來源",
+  "date_verified": "2026-12-25",
+  "status": "active",
+  "context": "Fish Audio 依所選音色命名下載檔；同一主線可能有多個音色/模型批次，且舊音檔已經登錄在遊戲播放清單。",
+  "symptom_or_risk": "只匹配單一音色前綴會漏掉新批次，使用全域 model/voice 欄位重匯又會錯誤覆寫舊檔的逐句來源。",
+  "root_cause": "匯入器原本只認 `星野-日期-時間-台詞.mp3`，也以腳本頂層的音色/模型標記所有輸出。",
+  "solution_and_guardrail": "按允許的音色前綴解析下載名，以台詞映射劇情鍵，逐筆記錄音色和模型；既有生成項目沿用原 provenance，既有目標檔遇到不同音訊內容時拒絕覆蓋。匯入前先執行預覽，全部檔案仍保持 `license_status: unverified`，完成權利和逐句聽檢前不標為 verified。",
+  "verification": "預覽 149 個下載檔映射到 145 條劇情台詞，0 個未匹配、4 個重複候選；套用後 145/145 條音檔及播放清單均已登錄。Fish Audio Free 條款見 https://fish.audio/terms/；帳戶方案及音色模型發布權利仍須另行核查。",
+  "reusable_scope": ["Fish Audio TTS 匯入", "多音色批次 provenance", "視覺小說逐句音訊播放清單", "逐字稿和下載檔安全配對"]
+}

@@ -32,8 +32,9 @@
 | EXP-0016 | engine_ui | 回憶 CG 依台詞定位並沿用既有解鎖 | active | 2026-12-20 | `src/gallery.js`、`src/main.js` |
 | EXP-0017 | engine_ui | 非同步載圖時避免舊場景與佔位立繪閃現 | active | 2026-12-20 | `src/background-art.js`、`src/portrait.js`、`src/cg-assets.js` |
 | EXP-0018 | art_live2d | 將 Gemini 雨季與海濱步道背景接到相符場景 | active | 2026-12-23 | `src/background-art.js`、`assets/runtime_manifest.json`、`docs/background-art.md` |
+| EXP-0019 | audio_vo | 匯入多個 Fish Audio 音色並保留逐句來源 | active | 2026-12-25 | `scripts/import-fish-voices.mjs`、`assets/fish-audio-production.json` |
 
-卡片位於 `experience/engine_ui/`、`experience/story_consistency/` 和 `experience/research_snapshots/`；預留 `experience/art_live2d/`、`experience/audio_vo/`。驗證器檢查索引內卡片檔案、唯一 ID、欄位、日期、狀態和 reusable scope。
+卡片位於 `experience/engine_ui/`、`experience/story_consistency/`、`experience/research_snapshots/`、`experience/art_live2d/` 及 `experience/audio_vo/`。驗證器檢查索引內卡片檔案、唯一 ID、欄位、日期、狀態和 reusable scope。
 
 本輪實測設定頁時發現 4 秒被錯標為 400 秒，已把百分比、秒數與文字速度拆成純格式函式，並以測試鎖定輸出（EXP-0006）。
 
