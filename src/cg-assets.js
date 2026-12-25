@@ -18,6 +18,14 @@ export const CG_ASSETS = {
     fromText: "其他人都回去了。她是睡著了，還是單純不想動？",
     throughText: "那只是句很隨意的話。我卻意外地不知道該怎麼接。"
   }],
+  habit: [{
+    id: "shoulder-petal",
+    label: "一起走成習慣・肩上花瓣",
+    src: "./assets/cg/habit-shoulder-petal.webp",
+    alt: "春日黃昏，星野坐在朝凪公園長椅上，主角伸手替她拂去肩頭的櫻花瓣",
+    fromText: "她把書包放在長椅上，我替她把落在肩上的花瓣拿掉。",
+    throughText: "五月的風很輕。我們在長椅上多待了一會兒，誰也沒有急著結束這個下午。"
+  }],
   rain: [{
     id: "umbrella",
     label: "雨天共傘",
