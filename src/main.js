@@ -849,7 +849,7 @@ function openPauseMenu() {
 }
 
 function openSettings() {
-  const body = makeModal("遊戲設定", "顯示與音量只保存在這台裝置的瀏覽器中。");
+  const body = makeModal("遊戲設定", "顯示、播放與音量只保存在這台裝置的瀏覽器中。");
   const settingsList = [
     ["音樂音量", "music"],
     ["音效音量", "effects"],
@@ -903,7 +903,21 @@ function openSettings() {
   });
   voiceRow.append(voiceToggle, el("span", "setting-value", "選用"));
   body.append(voiceRow);
-  const note = el("p", "modal-copy", "角色語音由 Fish Audio AI 以日文合成；缺少音檔時使用裝置或瀏覽器的語音朗讀，音色會因裝置而異。");
+  const waitForVoiceRow = el("label", "setting-row");
+  waitForVoiceRow.append(el("span", "", "語音播完再接下句"));
+  const waitForVoiceToggle = document.createElement("input");
+  waitForVoiceToggle.type = "checkbox";
+  waitForVoiceToggle.checked = Boolean(settings.waitForVoice);
+  waitForVoiceToggle.setAttribute("aria-label", "自動播放等待語音播完再接下句");
+  const waitForVoiceValue = el("span", "setting-value", settings.waitForVoice ? "等待語音" : "不等待");
+  waitForVoiceToggle.addEventListener("change", () => {
+    settings.waitForVoice = waitForVoiceToggle.checked;
+    waitForVoiceValue.textContent = settings.waitForVoice ? "等待語音" : "不等待";
+    persistSettings();
+  });
+  waitForVoiceRow.append(waitForVoiceToggle, waitForVoiceValue);
+  body.append(waitForVoiceRow);
+  const note = el("p", "modal-copy", "角色語音由 Fish Audio AI 以日文合成；缺少音檔時使用裝置或瀏覽器語音朗讀。自動播放可選擇等語音結束再推進。");
   body.append(note);
   const controls = el("div", "modal-buttons");
   controls.append(makeButton("返回", closeModal));
