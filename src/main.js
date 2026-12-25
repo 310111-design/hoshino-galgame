@@ -891,11 +891,11 @@ function openSettings() {
     body.append(row);
   });
   const voiceRow = el("label", "setting-row");
-  voiceRow.append(el("span", "", "啟用角色語音"));
+  voiceRow.append(el("span", "", "啟用日文角色語音"));
   const voiceToggle = document.createElement("input");
   voiceToggle.type = "checkbox";
   voiceToggle.checked = Boolean(settings.voiceEnabled);
-  voiceToggle.setAttribute("aria-label", "啟用角色語音");
+  voiceToggle.setAttribute("aria-label", "啟用日文角色語音");
   voiceToggle.addEventListener("change", () => {
     settings.voiceEnabled = voiceToggle.checked;
     stopLineVoice();
@@ -903,7 +903,7 @@ function openSettings() {
   });
   voiceRow.append(voiceToggle, el("span", "setting-value", "選用"));
   body.append(voiceRow);
-  const note = el("p", "modal-copy", "有角色配音時優先播放配音；缺少音檔時使用裝置或瀏覽器的語音朗讀，音色會因裝置而異。");
+  const note = el("p", "modal-copy", "角色語音由 Fish Audio AI 以日文合成；缺少音檔時使用裝置或瀏覽器的語音朗讀，音色會因裝置而異。");
   body.append(note);
   const controls = el("div", "modal-buttons");
   controls.append(makeButton("返回", closeModal));
