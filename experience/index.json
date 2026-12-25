@@ -19,6 +19,7 @@
     "engine_ui/EXP-0016-gallery-cue-and-save-compatibility.json",
     "engine_ui/EXP-0017-async-art-loading-no-stale-scene.json",
     "art_live2d/EXP-0018-rain-and-sea-background-scene-routing.json",
-    "audio_vo/EXP-0019-fish-audio-variant-import.json"
+    "audio_vo/EXP-0019-fish-audio-variant-import.json",
+    "audio_vo/EXP-0020-gemini-bgm-integration.json"
   ]
 }

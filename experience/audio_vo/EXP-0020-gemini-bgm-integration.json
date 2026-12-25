@@ -1,0 +1,13 @@
+{
+  "id": "EXP-0020",
+  "domain": "audio_vo",
+  "title": "用 Gemini 生成並接入首支 BGM",
+  "date_verified": "2026-12-25",
+  "status": "active",
+  "context": "遊戲原先只有 Web Audio 合成提示旋律；使用者指定沿用 Gemini 對話生成原創背景音樂。",
+  "symptom_or_risk": "Gemini 以 MP4 容器交付帶封面畫面的音軌，MP3 匯出選項沒有在本機產生 MP3；帳戶方案與公開發布權利也尚未核實。",
+  "root_cause": "Gemini Music 的下載介面提供媒體檔而非直接顯示單獨音軌檔案，所選 MP3 匯出未能取得本機檔案。",
+  "solution_and_guardrail": "沿用 Gemini 實際提供且可播放的 MP4 容器，保留正確副檔名，接入現有 Audio 播放器並記錄提示詞、來源、長度與場景映射；授權狀態保留 `unverified`，確認 Gemini 帳戶條款和發布範圍前不改成 verified。",
+  "verification": "Gemini 播放器顯示曲長 173.792 秒；下載資產為 13,789,637 bytes。`npm run build` 成功，並將檔案複製到 site/。",
+  "reusable_scope": ["Gemini Music 生成與匯出", "依場景背景切換 HTML 音訊 BGM", "生成音樂來源與權利狀態紀錄"]
+}

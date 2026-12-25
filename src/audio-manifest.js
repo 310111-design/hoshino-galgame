@@ -1,6 +1,11 @@
 // Generated audio is registered here only after files have been produced.
 export const AUDIO_MANIFEST = {
-  bgm: {},
+  bgm: {
+    "classroom": "./assets/audio/bgm/hoshino-sea-theme.mp4",
+    "road": "./assets/audio/bgm/hoshino-sea-theme.mp4",
+    "park": "./assets/audio/bgm/hoshino-sea-theme.mp4",
+    "sea": "./assets/audio/bgm/hoshino-sea-theme.mp4"
+  },
   voices: {
   "anniversary:10": "./assets/audio/vo/anniversary-10.mp3",
   "anniversary:12": "./assets/audio/vo/anniversary-12.mp3",
