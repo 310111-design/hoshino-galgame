@@ -30,6 +30,7 @@ const defaultSettings = {
   textSize: 1,
   textSpeed: 38,
   autoDelay: 4,
+  autoPlay: false,
   waitForVoice: true,
   motion: true
 };
@@ -116,6 +117,7 @@ function showGame() {
   $("game-screen").hidden = false;
   $("modal-host").replaceChildren();
   renderGame();
+  startAutoTimer();
 }
 
 function updateContinueButton() {
@@ -673,10 +675,9 @@ function speakBrowserLine(text) {
 
 function clearTimers() {
   clearInterval(typingTimer);
-  clearInterval(autoTimer);
+  clearAutoTimer();
   clearTimeout(toastTimer);
   typingTimer = null;
-  autoTimer = null;
   toastTimer = null;
   isTyping = false;
   stopLineVoice();
@@ -975,21 +976,38 @@ function openSettings() {
   body.append(controls);
 }
 
-function toggleAuto() {
-  const active = $("auto-control").getAttribute("aria-pressed") !== "true";
-  $("auto-control").setAttribute("aria-pressed", String(active));
+function clearAutoTimer() {
   clearInterval(autoTimer);
   autoTimer = null;
-  if (active) {
-    autoTimer = window.setInterval(() => {
-      if (isTyping) return;
-      if (settings.waitForVoice && (recordedAudio.isVoicePlaying() ||
-          ("speechSynthesis" in window && window.speechSynthesis.speaking))) return;
-      const node = activeRun?.injected || STORY[activeRun?.chapterIndex]?.nodes[activeRun?.nodeIndex];
-      if (!node || node.type === "choice" || $("modal-host").childElementCount) return;
-      advance();
-    }, Math.max(1600, Number(settings.autoDelay) * 1000));
-  }
+}
+
+function startAutoTimer() {
+  if (!settings.autoPlay || autoTimer !== null || $("game-screen").hidden ||
+      $("modal-host").childElementCount) return;
+  autoTimer = window.setInterval(() => {
+    if (!settings.autoPlay || $("game-screen").hidden) {
+      clearAutoTimer();
+      return;
+    }
+    if (isTyping) return;
+    if (settings.waitForVoice && (recordedAudio.isVoicePlaying() ||
+        ("speechSynthesis" in window && window.speechSynthesis.speaking))) return;
+    const node = activeRun?.injected || STORY[activeRun?.chapterIndex]?.nodes[activeRun?.nodeIndex];
+    if (!node || node.type === "choice" || $("modal-host").childElementCount) return;
+    advance();
+  }, Math.max(1600, Number(settings.autoDelay) * 1000));
+}
+
+function setAutoPlayback(enabled) {
+  settings.autoPlay = Boolean(enabled);
+  $("auto-control").setAttribute("aria-pressed", String(settings.autoPlay));
+  clearAutoTimer();
+  if (settings.autoPlay) startAutoTimer();
+  persistSettings();
+}
+
+function toggleAuto() {
+  setAutoPlayback(!settings.autoPlay);
 }
 
 function skipRead() {
@@ -1081,5 +1099,6 @@ function bindUI() {
 }
 
 bindUI();
+$("auto-control").setAttribute("aria-pressed", String(Boolean(settings.autoPlay)));
 updateContinueButton();
 showHome();
