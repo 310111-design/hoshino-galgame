@@ -46,13 +46,6 @@
 - 畫面從後方呈現星野與主角並肩往夕映坂下坡行走，兩人朝向相同，沒有牽手，符合告白前日常。加入 `road` cue，從「放學後的夕映坂，我和星野總是走得比其他人慢一點。」至「嗯。明天也一起走。」
 - 權利狀態仍待核實；runtime manifest 保持 `rights_status: pending`、`review_status: not_verified`。
 
-## 一起走成習慣：肩上花瓣
-
-- 檔案：`src/assets/cg/habit-shoulder-petal.webp`；2026-12-25 在既有 Gemini 對話「星野篇背景生成」生成。初稿後以 Gemini 選取編輯修正手部和花瓣位置；最後匯出檔為 `0299c7e2-418e-4d7e-8056-56872ae30319.webp`。對話先前已上傳原作星野圖作角色身份參考，原作參考檔不放入 Repository。
-- 原始及使用尺寸均為 1344×756、16:9；Gemini 原始 WebP 直接複製，未裁切、放大或轉檔。SHA-256：`4c018094c5de10117989466275e904482e35e3fe449fa8f4939476fcc10fe3ba`。
-- 畫面為朝凪公園長椅與海灣夕照；主角手指位於星野肩頭旁，拂去一片淡粉花瓣。加入 `habit` cue，從「她把書包放在長椅上，我替她把落在肩上的花瓣拿掉。」至「五月的風很輕。我們在長椅上多待了一會兒，誰也沒有急著結束這個下午。」；該章回憶解鎖後可鑑賞。
-- 權利狀態仍待核實；runtime manifest 保持 `rights_status: pending`、`review_status: not_verified`。
-
 ## 第一次正式約會
 
 - 檔案：`src/assets/cg/first-date-cafe.jpg`；2026-12-25 在 Gemini 對話「星野篇背景生成」生成並下載。使用該對話先前上傳的原作星野圖作角色身份參考；原作參考檔不放入 Repository。下載檔：`Gemini_Generated_Image_8e3399d0ba04c44d.jpeg`。

@@ -1303,31 +1303,6 @@
       "review_status": "not_verified"
     },
     {
-      "id": "cg-habit-shoulder-petal",
-      "type": "cg",
-      "path": "src/assets/cg/habit-shoulder-petal.webp",
-      "source": {
-        "tool": "Gemini Nano Banana 3",
-        "description": "Gemini 對話「星野篇背景生成」生成後，以選取編輯修正主角手部和花瓣位置；過程見 docs/cg-assets.md",
-        "file": "0299c7e2-418e-4d7e-8056-56872ae30319.webp",
-        "sha256": "4c018094c5de10117989466275e904482e35e3fe449fa8f4939476fcc10fe3ba",
-        "native_dimensions": {
-          "width": 1344,
-          "height": 756
-        }
-      },
-      "output_dimensions": {
-        "width": 1344,
-        "height": 756
-      },
-      "processing": "Gemini 匯出的原始 WebP 直接複製，未裁切、放大或轉檔",
-      "usage": "story_and_gallery",
-      "output_sha256": "4c018094c5de10117989466275e904482e35e3fe449fa8f4939476fcc10fe3ba",
-      "use_decision": "user_requested",
-      "rights_status": "pending",
-      "review_status": "not_verified"
-    },
-    {
       "id": "cg-line-first-sticker",
       "type": "cg",
       "path": "src/assets/cg/line-first-sticker.webp",
