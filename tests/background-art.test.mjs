@@ -234,7 +234,7 @@ test("scene backgrounds are local WebP images of the expected output size", asyn
     .filter((node) => node.type === "scene")
     .map((node) => selectBackgroundArt(node, chapter))
     .filter(Boolean)));
-  assert.equal(ids.size, 29);
+  assert.equal(ids.size, 30);
   // The winter park and hallway images are available for future matching scenes.
   // Neither should be selected arbitrarily.
   ids.add("school-hallway-spring");
@@ -256,7 +256,7 @@ test("scene backgrounds are local WebP images of the expected output size", asyn
     } else {
       assert.fail(`${id} has unsupported WebP encoding ${encoding}`);
     }
-    const nativeDimensions = ["asanagi-park-march-afternoon", "yuuei-slope-march-afternoon"].includes(id);
+    const nativeDimensions = ["asanagi-park-march-afternoon", "yuuei-slope-march-afternoon", "birthday-shopping-street-noon"].includes(id);
     assert.equal(width, nativeDimensions ? 1344 : 1600);
     assert.equal(height, nativeDimensions ? 756 : 900);
     assert.ok(image.length < 500_000, `${id} should remain reasonably small for phones`);

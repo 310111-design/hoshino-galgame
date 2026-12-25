@@ -90,6 +90,9 @@
 .stage[data-scene-art="asanagi-dai-winter-morning"] .stage-sky {
   background-image: url("./assets/backgrounds/asanagi-dai-winter-morning.webp"), linear-gradient(#e9d9d0, #6c747d);
 }
+.stage[data-scene-art="birthday-shopping-street-noon"] .stage-sky {
+  background-image: url("./assets/backgrounds/birthday-shopping-street-noon.webp"), linear-gradient(#acd2eb, #88796d);
+}
 .stage[data-scene-art="murame-cafe-sunset"] .stage-sky {
   background-image: url("./assets/backgrounds/murame-cafe-sunset.webp"), linear-gradient(#edd6b8, #705847);
 }

@@ -4,5 +4,5 @@
 - 素材：`src/assets/backgrounds/birthday-shopping-street-noon.webp`
 - 劇情用途：生日篇「銀波商店街・約定地點」中午。
 - 原生尺寸：1344×756 WebP，直接使用，未裁切或重採樣。
-- SHA-256：`488978aafe805891425f0091f600d74c7aa4ce4c73ba2a2fd696cadca39c03f`
+- SHA-256：`488978aaafe805891425f0091f600d74c7aa4ce4c73ba2a2fd696cadca39c03f`
 - 使用決定：依使用者要求匯入遊戲；生成帳戶方案與公開使用權利待確認。

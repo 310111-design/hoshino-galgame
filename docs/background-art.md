@@ -164,7 +164,7 @@
 ## 生日篇：銀波商店街中午
 
 - `birthday-shopping-street-noon.webp`：Gemini 網頁版「星野篇背景生成」對話生成的無人物背景，對應生日篇「銀波商店街・約定地點」中午場景。
-- 原生 WebP 為 1344×756，SHA-256 `488978aafe805891425f0091f600d74c7aa4ce4c73ba2a2fd696cadca39c03f`；遊戲直接使用，未裁切、重採樣或放大。
+- 原生 WebP 為 1344×756，SHA-256 `488978aaafe805891425f0091f600d74c7aa4ce4c73ba2a2fd696cadca39c03f`；遊戲直接使用，未裁切、重採樣或放大。
 - 生成對話：[星野篇背景生成](https://gemini.google.com/app/6097f32941c95a4d)。帳戶方案及公開使用權利仍待確認；素材清單標記 `pending` / `not_verified`。
 
 提示及素材摘要見 [`prompts/gemini_runs/2026-12-26-birthday-shopping-street-noon.md`](../prompts/gemini_runs/2026-12-26-birthday-shopping-street-noon.md)。
