@@ -33,6 +33,7 @@
 | EXP-0017 | engine_ui | 非同步載圖時避免舊場景與佔位立繪閃現 | active | 2026-12-20 | `src/background-art.js`、`src/portrait.js`、`src/cg-assets.js` |
 | EXP-0018 | art_live2d | 將 Gemini 雨季與海濱步道背景接到相符場景 | active | 2026-12-23 | `src/background-art.js`、`assets/runtime_manifest.json`、`docs/background-art.md` |
 | EXP-0019 | audio_vo | 匯入多個 Fish Audio 音色並保留逐句來源 | active | 2026-12-25 | `scripts/import-fish-voices.mjs`、`assets/fish-audio-production.json` |
+| EXP-0021 | art_live2d | 初識教室 CG 沿用既有回憶錨點接入正文 | active | 2026-12-25 | `src/cg-assets.js`、`assets/runtime_manifest.json`、`docs/cg-assets.md` |
 
 卡片位於 `experience/engine_ui/`、`experience/story_consistency/`、`experience/research_snapshots/`、`experience/art_live2d/` 及 `experience/audio_vo/`。驗證器檢查索引內卡片檔案、唯一 ID、欄位、日期、狀態和 reusable scope。
 
@@ -57,6 +58,8 @@
 即使直接附了 Hoshino 遊戲立繪，首輪 Gemini AU 立繪仍未達到使用者要求的辨識度。逐項比對顯示提示雖列出髮色/髮束/眼神，卻沒有把原圖定為主要身份錨點，也沒有設定不相似退件標準。現已加上原作圖優先、比例/臉髮/眼神檢核、拒絕 Q 版偏差，以及只有通過人工驗收的 AU 圖才可當 CG 第二參考；修訂提示尚待 Gemini 實際生成及玩家檢視（EXP-0013）。
 
 Gemini 圖片在對話中可見，燈箱也有下載選項，但下載事件和自動化 UI 操作均逾時，素材檢查仍為 0 ready/4 pending。每次都要確認檔案實際到達收件匣後才能記錄尺寸或匯入；逾時時保留對話讓使用者手動匯出，不能從隱藏下載區繞行（EXP-0011）。
+
+2026-12-25 初識教室 CG 在燈箱下載後以 `downloadMedia()` 確認匯出檔落地，並核對原生尺寸與 SHA-256；它沿用既有 `classroom` cue 進正文和鑑賞，不新增存檔欄位。生成圖的公開權利仍保持 pending（EXP-0021）。
 
 桌機/手機的對話 CSS 字級原本是固定的響應值，不受遊戲設定控制。本輪加入小/標準/大三段檔位，normalize 函式把值約束在 0–2，輸入標籤與 `aria-valuetext` 使用同一中文名稱；遊戲對話、LINE 訊息與歷史回顧分別設定桌機/窄螢幕字級。單元測試已通過，觸控視窗和長文字版面仍需真瀏覽器驗收（EXP-0014）。
 

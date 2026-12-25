@@ -2,6 +2,14 @@
 // fromText/throughText constrain the illustration to its matching story moment;
 // galleryOnly keeps an illustration out of the story when its details differ.
 export const CG_ASSETS = {
+  classroom: [{
+    id: "first-five-minutes",
+    label: "教室裡的五分鐘",
+    src: "./assets/cg/classroom-first-meeting.webp",
+    alt: "春日放學後，星野靠在教室課桌上休息，主角只以制服袖子和手入鏡",
+    fromText: "其他人都回去了。她是睡著了，還是單純不想動？",
+    throughText: "那只是句很隨意的話。我卻意外地不知道該怎麼接。"
+  }],
   rain: [{
     id: "umbrella",
     label: "雨天共傘",

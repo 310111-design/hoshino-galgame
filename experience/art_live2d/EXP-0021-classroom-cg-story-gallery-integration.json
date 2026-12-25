@@ -1,0 +1,13 @@
+{
+  "id": "EXP-0021",
+  "domain": "art_live2d",
+  "title": "初識教室 CG 沿用既有回憶錨點接入正文",
+  "date_verified": "2026-12-25",
+  "status": "active",
+  "context": "classroom 章已有回憶鑑賞 cue，但缺少對應插畫；使用者要求續用 Gemini 對話補完 CG 並匯入遊戲。",
+  "symptom_or_risk": "Gemini 回覆生成完成不代表圖片已匯出；若新增另一套回憶 ID 或用節點數定位，會破壞既有存檔或讓圖片離開相符台詞。",
+  "root_cause": "素材檔案、回憶 cue 和故事登錄分開維護；生成頁只提供暫存的對話圖片，需要實際下載、核對檔案並接入既有 runtime asset manifest。",
+  "solution_and_guardrail": "每張含角色的 CG 附同一張原作角色圖作身份參考；將實際匯出的原生 WebP 放入 src/assets/cg/，核對尺寸與 SHA-256，記入 runtime_manifest.json，並在 CG_ASSETS 按既有 classroom cue 的真實台詞設定 fromText/throughText。沿用原 memory ID，不把生成或接入標記成權利已核實。",
+  "verification": "2026-12-25 在 Gemini 對話確認圖片就緒並使用燈箱匯出；本機 WebP 為 1344×756，SHA-256 與 runtime manifest 相符。並排目視原作參考和成品，檢查髮色、頭頂髮束、眼神、制服、教室時段與主角裁切；故事 cue 和 gallery 解鎖 ID 沿用既有資料。發布權利仍 pending。",
+  "reusable_scope": ["Gemini 角色 CG 匯出", "回憶鑑賞與正文共享素材", "既有存檔解鎖相容"]
+}

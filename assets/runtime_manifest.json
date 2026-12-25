@@ -1228,6 +1228,31 @@
       "review_status": "not_verified"
     },
     {
+      "id": "cg-classroom-first-meeting",
+      "type": "cg",
+      "path": "src/assets/cg/classroom-first-meeting.webp",
+      "source": {
+        "tool": "Gemini Nano Banana 3",
+        "description": "Gemini 對話「星野篇背景生成」生成；原作星野圖作身份參考，見 docs/cg-assets.md",
+        "file": "a8489e7a-410b-4b4c-9695-87dee7622974.webp",
+        "sha256": "cf888c5a954d96f5ea2649a954ffc3d47ba54faf46d9386cb3b856402ba0f082",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "原始 WebP 直接複製，未裁切、轉檔或放大",
+      "usage": "story_and_gallery",
+      "output_sha256": "cf888c5a954d96f5ea2649a954ffc3d47ba54faf46d9386cb3b856402ba0f082",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
       "id": "background-yuuei-slope-snow-night",
       "type": "background",
       "path": "src/assets/backgrounds/yuuei-slope-snow-night.webp",
