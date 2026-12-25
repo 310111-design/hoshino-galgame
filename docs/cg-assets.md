@@ -38,3 +38,17 @@
 - 原始及使用尺寸為 1344×756、16:9；原始 WebP 直接複製，未裁切、重採樣或放大。SHA-256：`cf888c5a954d96f5ea2649a954ffc3d47ba54faf46d9386cb3b856402ba0f082`。
 - 星野在春日放學後的靠窗課桌上休息，主角只以左下角的制服袖子和手入鏡。並排目視檢查確認淡粉白長髮、頭頂髮束、睏倦眼神和遊戲設定的畫面左金右藍異色瞳清晰；校服、桌椅和窗光符合初識章節。CG 使用現有 `classroom` 回憶錨點，從「其他人都回去了……」至「那只是句很隨意的話……」，不改動存檔或解鎖 ID。
 - 插入正文並加入回憶鑑賞；生成輸出及角色衍生作品的發布權利仍待核實，runtime manifest 保持 `rights_status: pending`、`review_status: not_verified`。本次接入不代表使用者已完成獨立美術或權利驗收。
+
+## 走慣的路
+
+- 檔案：`src/assets/cg/road-familiar-slope.jpg`；2026-12-25 在 Gemini 對話「星野篇背景生成」生成並下載。使用該對話先前上傳的原作星野圖作角色身份參考；原作參考檔不放入 Repository。下載檔：`Gemini_Generated_Image_dd5f4cabe2c61b07.jpeg`。
+- 原始尺寸及接入尺寸均為 1344×756、16:9；原始 JPEG 直接複製為 `.jpg`，未裁切、轉檔或放大。SHA-256：`266aaf0b16968681e8ea09c1f60b3c6b75bdb46bc6be9a6d7bbc2e36e0cab803`。
+- 畫面從後方呈現星野與主角並肩往夕映坂下坡行走，兩人朝向相同，沒有牽手，符合告白前日常。加入 `road` cue，從「放學後的夕映坂，我和星野總是走得比其他人慢一點。」至「嗯。明天也一起走。」
+- 權利狀態仍待核實；runtime manifest 保持 `rights_status: pending`、`review_status: not_verified`。
+
+## 第一次正式約會
+
+- 檔案：`src/assets/cg/first-date-cafe.jpg`；2026-12-25 在 Gemini 對話「星野篇背景生成」生成並下載。使用該對話先前上傳的原作星野圖作角色身份參考；原作參考檔不放入 Repository。下載檔：`Gemini_Generated_Image_8e3399d0ba04c44d.jpeg`。
+- 原始尺寸及接入尺寸均為 1344×756、16:9；原始 JPEG 直接複製為 `.jpg`，未裁切、轉檔或放大。SHA-256：`b9d7ed827ec5e637ad0eb371740f87f8dad69fc75589c312fb54ede2f1fa5fa3`。
+- 畫面為暮雨咖啡靠窗座位上的星野，穿米色針織上衣與棕色長裙，聽見稱讚後害羞；桌上只有飲料，未提前選定甜點。加入 `date` cue，從「平常只要跟著你走就好。今天我有一點在意，你會不會覺得我很可愛。」至「你想把哪份點心分給她？」
+- 權利狀態仍待核實；runtime manifest 保持 `rights_status: pending`、`review_status: not_verified`。

@@ -1253,6 +1253,56 @@
       "review_status": "not_verified"
     },
     {
+      "id": "cg-road-familiar-slope",
+      "type": "cg",
+      "path": "src/assets/cg/road-familiar-slope.jpg",
+      "source": {
+        "tool": "Gemini Nano Banana 3",
+        "description": "Gemini 對話「星野篇背景生成」生成；同對話已上傳的原作星野圖作身份參考，見 docs/cg-assets.md",
+        "file": "Gemini_Generated_Image_dd5f4cabe2c61b07.jpeg",
+        "sha256": "266aaf0b16968681e8ea09c1f60b3c6b75bdb46bc6be9a6d7bbc2e36e0cab803",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "原始 JPEG 直接複製，未裁切或放大",
+      "usage": "story_and_gallery",
+      "output_sha256": "266aaf0b16968681e8ea09c1f60b3c6b75bdb46bc6be9a6d7bbc2e36e0cab803",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "cg-first-date-cafe",
+      "type": "cg",
+      "path": "src/assets/cg/first-date-cafe.jpg",
+      "source": {
+        "tool": "Gemini Nano Banana 3",
+        "description": "Gemini 對話「星野篇背景生成」生成；同對話已上傳的原作星野圖作身份參考，見 docs/cg-assets.md",
+        "file": "Gemini_Generated_Image_8e3399d0ba04c44d.jpeg",
+        "sha256": "b9d7ed827ec5e637ad0eb371740f87f8dad69fc75589c312fb54ede2f1fa5fa3",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "原始 JPEG 直接複製，未裁切或放大",
+      "usage": "story_and_gallery",
+      "output_sha256": "b9d7ed827ec5e637ad0eb371740f87f8dad69fc75589c312fb54ede2f1fa5fa3",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
       "id": "background-yuuei-slope-snow-night",
       "type": "background",
       "path": "src/assets/backgrounds/yuuei-slope-snow-night.webp",

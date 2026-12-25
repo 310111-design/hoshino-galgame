@@ -2,6 +2,14 @@
 // fromText/throughText constrain the illustration to its matching story moment;
 // galleryOnly keeps an illustration out of the story when its details differ.
 export const CG_ASSETS = {
+  road: [{
+    id: "familiar-slope",
+    label: "走慣的路",
+    src: "./assets/cg/road-familiar-slope.jpg",
+    alt: "夕陽下的夕映坂上，星野和主角並肩朝下坡方向走回家",
+    fromText: "放學後的夕映坂，我和星野總是走得比其他人慢一點。",
+    throughText: "嗯。明天也一起走。"
+  }],
   classroom: [{
     id: "first-five-minutes",
     label: "教室裡的五分鐘",
@@ -33,6 +41,14 @@ export const CG_ASSETS = {
     alt: "日落的夕映坂上，穿深藍色浴衣的星野害羞地望向主角",
     fromText: "話說出口以後，周圍的聲音好像都遠了一點。",
     throughText: "嗯。那就說好了。"
+  }],
+  date: [{
+    id: "first-date-cafe",
+    label: "第一次正式約會",
+    src: "./assets/cg/first-date-cafe.jpg",
+    alt: "暮雨咖啡裡，星野穿著米色針織衫坐在桌旁，害羞地望向主角",
+    fromText: "平常只要跟著你走就好。今天我有一點在意，你會不會覺得我很可愛。",
+    throughText: "你想把哪份點心分給她？"
   }],
   birthday: [{
     id: "sunny-memory-book",

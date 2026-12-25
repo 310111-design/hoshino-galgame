@@ -32,6 +32,21 @@ function webpDimensions(data) {
   throw new Error(`unsupported WebP header: ${chunk}`);
 }
 
+function jpegDimensions(data) {
+  if (data.length < 4 || data[0] !== 0xff || data[1] !== 0xd8) throw new Error("not a JPEG file");
+  const frames = new Set([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf]);
+  let offset = 2;
+  while (offset + 9 < data.length) {
+    if (data[offset] !== 0xff) { offset += 1; continue; }
+    const marker = data[offset + 1];
+    const length = data.readUInt16BE(offset + 2);
+    if (frames.has(marker)) return { height: data.readUInt16BE(offset + 5), width: data.readUInt16BE(offset + 7) };
+    if (length < 2) break;
+    offset += length + 2;
+  }
+  throw new Error("JPEG dimensions not found");
+}
+
 export async function validateRuntimeAssets({ root = DEFAULT_ROOT, manifest } = {}) {
   const errors = [];
   if (!manifest) manifest = JSON.parse(await readFile(path.join(root, "assets/runtime_manifest.json"), "utf8"));
@@ -43,7 +58,9 @@ export async function validateRuntimeAssets({ root = DEFAULT_ROOT, manifest } = 
     ids.add(asset?.id);
     const file = asset?.path;
     const area = typeof file === "string" ? Object.keys(AREAS).find((base) => file.startsWith(base + "/")) : null;
-    if (!area || file.includes("..") || !file.endsWith(".webp") || file.includes("\\")) {
+    const extension = typeof file === "string" ? path.extname(file).toLowerCase() : "";
+    const supportedFormat = extension === ".webp" || (area === "src/assets/cg" && extension === ".jpg");
+    if (!area || file.includes("..") || !supportedFormat || file.includes("\\")) {
       errors.push(`${name}: invalid runtime path`);
       continue;
     }
@@ -64,7 +81,7 @@ export async function validateRuntimeAssets({ root = DEFAULT_ROOT, manifest } = 
     if (!hex64.test(asset.output_sha256 || "")) errors.push(`${name}: invalid output hash`);
     try {
       const bytes = await readFile(path.join(root, file));
-      const actual = webpDimensions(bytes);
+      const actual = extension === ".webp" ? webpDimensions(bytes) : jpegDimensions(bytes);
       if (actual.width !== asset.output_dimensions?.width || actual.height !== asset.output_dimensions?.height) errors.push(`${name}: output dimensions do not match file`);
       if (createHash("sha256").update(bytes).digest("hex") !== asset.output_sha256) errors.push(`${name}: output hash does not match file`);
     } catch (error) {
@@ -76,7 +93,8 @@ export async function validateRuntimeAssets({ root = DEFAULT_ROOT, manifest } = 
   // catches a newly added CG or portrait that lacks its provenance record.
   for (const area of Object.keys(AREAS)) {
     for (const entry of await readdir(path.join(root, area), { withFileTypes: true })) {
-      if (!entry.isFile() || !entry.name.endsWith(".webp")) continue;
+      const supportedFormat = entry.name.endsWith(".webp") || (area === "src/assets/cg" && entry.name.endsWith(".jpg"));
+      if (!entry.isFile() || !supportedFormat) continue;
       const file = `${area}/${entry.name}`;
       if (!paths.has(file)) errors.push(`packaged file missing from runtime manifest: ${file}`);
     }
