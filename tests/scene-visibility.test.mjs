@@ -25,6 +25,7 @@ async function makeRenderer(chapter) {
   const noop = () => {};
   const context = vm.createContext({
     STORY: [chapter], activeRun: { chapterIndex: 0, nodeIndex: -1 }, replayMode: false,
+    settings: { voiceEnabled: false, voice: 0 },
     document: { body: { dataset: {} } }, $, normalizeRun: noop, renderPortrait: noop,
     renderStoryCG: noop, renderBackgroundArt: noop, selectBackgroundArt: () => "", el: () => ({ append() {} }),
     showHome: noop, finishChapter: noop, showChoice: noop, showMessage: noop, showLine: noop,
