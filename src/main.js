@@ -54,10 +54,15 @@ let audioStarted = false;
 let lastVoiceKey = "";
 const recordedAudio = createRecordedAudio({
   onMusicUnavailable: (source) => {
-    if (source === AUDIO_MANIFEST.bgm[currentBackground()]) startSynthMusic();
+    if (source === AUDIO_MANIFEST.bgm[currentMusicKey()]) startSynthMusic();
   }
 });
 const browserSpeech = createSpeechTracker();
+
+function currentMusicKey() {
+  const season = STORY[activeRun?.chapterIndex]?.season;
+  return ({ "春": "spring", "夏": "summer", "秋": "autumn", "冬": "winter" })[season] || "spring";
+}
 
 function readStorage(key, fallback) {
   const result = readStoredState(() => localStorage, key, fallback);
@@ -322,7 +327,7 @@ function applyMusicVolume() {
     stopSynthMusic();
     return;
   }
-  const hasRecording = recordedAudio.setMusic(AUDIO_MANIFEST.bgm[currentBackground()], settings.music);
+  const hasRecording = recordedAudio.setMusic(AUDIO_MANIFEST.bgm[currentMusicKey()], settings.music);
   if (hasRecording) stopSynthMusic();
   else startSynthMusic();
 }

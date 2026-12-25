@@ -49,6 +49,11 @@ export function selectBackgroundArt(scene, chapter) {
 
   if (scene.weather !== "晴") return "";
 
+  if (chapter.id === "birthday" && scene.background === "cafe" &&
+      location === "銀波商店街・約定地點" && season === "冬" && month === "01" &&
+      scene.time === "中午") {
+    return "birthday-shopping-street-noon";
+  }
   if (chapter.id === "birthday" && scene.background === "birthday" &&
       location === "朝凪台・早晨" && season === "冬" && month === "01" &&
       scene.time === "上午") {
@@ -145,6 +150,7 @@ const BACKGROUNDS = new Set([
   "asanagi-park-birthday-winter-afternoon", "murame-cafe-sunset",
   "yuuei-slope-spring", "yuuei-slope-march-afternoon", "yuuei-slope-birthday-winter-sunset", "murame-cafe-overcast", "murame-cafe-snow-night",
   "shiomi-cinema-lobby-overcast", "classroom-festival-autumn", "school-courtyard-festival-autumn",
+  "birthday-shopping-street-noon",
   "classroom-winter-overcast", "shiomi-station-autumn-morning", "shiomi-station-snow-night",
   "yuuei-slope-snow-night", "asanagi-dai-winter-morning", "wisteria-crossroads-spring-dusk",
   "shiomi-summer-festival-sunset", "shiomi-summer-festival-fireworks",

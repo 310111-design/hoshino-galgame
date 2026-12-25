@@ -11,6 +11,7 @@ const audioManifestPath = path.join(root, "src/audio-manifest.js");
 const audioDir = path.join(root, "src/assets/audio/vo");
 const downloadsDir = process.env.FISH_AUDIO_DOWNLOADS || path.join(os.homedir(), "Downloads");
 const apply = process.argv.includes("--apply");
+const replace = process.argv.includes("--replace");
 
 const overrides = new Map([
   ["うん。もう少しだけ、帰るのを先延ばしにしたいな。", "classroom:10"],
@@ -77,8 +78,12 @@ async function main() {
     const fresh = selectedByKey.get(entry.key);
     const old = oldByKey.get(entry.key);
     if (fresh) {
+      const model = fresh.voice_preset === script.voice_preset ? script.model :
+        fresh.voice_preset === old?.voice_preset ? old.model :
+          script.pending_generation?.voice_preset === fresh.voice_preset ? script.pending_generation.model :
+            process.env.FISH_AUDIO_MODEL || script.model;
       generated.set(entry.key, { ...fresh,
-        model: fresh.voice_preset === old?.voice_preset ? old.model : (script.pending_generation?.model || process.env.FISH_AUDIO_MODEL || script.model),
+        model,
         voice_preset: fresh.voice_preset });
     } else {
       generated.set(entry.key, old && old.status === "generated_pending_review" ? old : null);
@@ -87,7 +92,15 @@ async function main() {
 
   if (!apply) {
     const duplicateGroups = [...new Set(candidates.map((item) => item.key))].filter((key) => candidates.filter((item) => item.key === key).length > 1);
+    const voiceCounts = [...selectedByKey.values()].reduce((counts, item) => {
+      counts[item.voice_preset] = (counts[item.voice_preset] || 0) + 1;
+      return counts;
+    }, {});
+    const changedVoiceKeys = [...selectedByKey.values()]
+      .filter((item) => oldByKey.get(item.key)?.voice_preset && oldByKey.get(item.key).voice_preset !== item.voice_preset)
+      .map((item) => ({ key: item.key, from: oldByKey.get(item.key).voice_preset, to: item.voice_preset, source_filename: item.source_filename }));
     process.stdout.write(JSON.stringify({ downloads: names.length, mapped_unique_lines: selectedByKey.size,
+      selected_voice_presets: voiceCounts, changed_voice_keys: changedVoiceKeys,
       duplicate_keys: duplicateGroups, unmatched_lines: script.entries.filter((entry) => !selectedByKey.has(entry.key)).length,
       first_unmapped: script.entries.filter((entry) => !selectedByKey.has(entry.key)).slice(0, 8).map((entry) => entry.key) }, null, 2) + "\n");
     return;
@@ -95,7 +108,9 @@ async function main() {
 
   const oldAudioModule = await import(`${pathToFileURL(audioManifestPath).href}?v=${Date.now()}`);
   const voices = { ...(oldAudioModule.AUDIO_MANIFEST.voices || {}) };
+  const bgm = { ...(oldAudioModule.AUDIO_MANIFEST.bgm || {}) };
   const productionEntries = [];
+  let replacedFiles = 0;
   await mkdir(audioDir, { recursive: true });
   for (const entry of script.entries) {
     const selected = generated.get(entry.key);
@@ -114,8 +129,11 @@ async function main() {
     const sourcePath = selected.source_path || path.join(downloadsDir, selected.source_filename);
     const buffer = selected.source_path ? await readFile(sourcePath) : (existing || await readFile(sourcePath));
     if (buffer.length < 1024 || detectAudioFormat(buffer) !== "mp3") throw new Error(`${selected.source_filename} is not a valid MP3 file.`);
-    if (existing && !existing.equals(buffer)) throw new Error(`${targetRelative} already exists with different content; refusing to replace it.`);
-    if (!existing) await copyFile(sourcePath, targetPath);
+    if (existing && !existing.equals(buffer) && !replace) throw new Error(`${targetRelative} already exists with different content; rerun with --replace to replace the registered audio.`);
+    if (!existing || !existing.equals(buffer)) {
+      if (existing) replacedFiles += 1;
+      await copyFile(sourcePath, targetPath);
+    }
     voices[entry.key] = targetRelative;
     productionEntries.push({ key: entry.key, text: entry.text, spoken_text: selected.spoken_text,
       provider: "Fish Audio", model: selected.model || script.model, voice_preset: selected.voice_preset || script.voice_preset,
@@ -126,13 +144,13 @@ async function main() {
   }
 
   const sortedVoices = Object.fromEntries(Object.entries(voices).sort(([a], [b]) => a.localeCompare(b)));
-  const audioSource = `// Generated audio is registered here only after files have been produced.\nexport const AUDIO_MANIFEST = {\n  bgm: {},\n  voices: ${JSON.stringify(sortedVoices, null, 2)}\n};\n`;
+  const audioSource = `// Generated audio is registered here only after files have been produced.\nexport const AUDIO_MANIFEST = {\n  bgm: ${JSON.stringify(bgm, null, 2)},\n  voices: ${JSON.stringify(sortedVoices, null, 2)}\n};\n`;
   await writeFile(audioManifestPath, audioSource, "utf8");
   await writeFile(productionPath, JSON.stringify({ version: 1, provider: "Fish Audio", model: script.model,
     voice_preset: script.voice_preset, pending_generation: script.pending_generation || null, spoken_language: script.spoken_language, license_status: "unverified",
     entries: productionEntries }, null, 2) + "\n", "utf8");
   const imported = productionEntries.filter((entry) => entry.status === "generated_pending_review").length;
-  process.stdout.write(`Fish Audio import complete: ${imported}/${script.entries.length} Japanese voice files registered; ${candidates.length - selectedByKey.size} duplicate download(s) skipped. License status remains unverified.\n`);
+  process.stdout.write(`Fish Audio import complete: ${imported}/${script.entries.length} Japanese voice files registered; ${replacedFiles} existing file(s) replaced; ${candidates.length - selectedByKey.size} duplicate download(s) skipped. License status remains unverified.\n`);
 }
 
 main().catch((error) => { process.stderr.write(`${error.message}\n`); process.exitCode = 1; });

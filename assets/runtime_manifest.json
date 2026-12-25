@@ -1703,6 +1703,31 @@
       "review_status": "not_verified"
     },
     {
+      "id": "background-birthday-shopping-street-noon",
+      "type": "background",
+      "path": "src/assets/backgrounds/birthday-shopping-street-noon.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini 網頁版「星野篇背景生成」對話生成的生日篇銀波商店街中午場景；見 docs/background-art.md 和 prompts/gemini_runs/2026-12-26-birthday-shopping-street-noon.md",
+        "file": "birthday-shopping-street-noon.webp",
+        "sha256": "488978aafe805891425f0091f600d74c7aa4ce4c73ba2a2fd696cadca39c03f",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "Gemini 原生 1344×756 WebP 直接使用；未裁切、重採樣或放大。",
+      "usage": "story_background",
+      "output_sha256": "488978aafe805891425f0091f600d74c7aa4ce4c73ba2a2fd696cadca39c03f",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
       "id": "ui-notebook-paper",
       "type": "ui",
       "path": "src/assets/ui/notebook-paper.webp",

@@ -1,10 +1,10 @@
 // Generated audio is registered here only after files have been produced.
 export const AUDIO_MANIFEST = {
   bgm: {
-    "classroom": "./assets/audio/bgm/hoshino-sea-theme.mp4",
-    "road": "./assets/audio/bgm/hoshino-sea-theme.mp4",
-    "park": "./assets/audio/bgm/hoshino-sea-theme.mp4",
-    "sea": "./assets/audio/bgm/hoshino-sea-theme.mp4"
+    "spring": "./assets/audio/bgm/hoshino-spring-theme.mp4",
+    "summer": "./assets/audio/bgm/hoshino-summer-theme.mp4",
+    "autumn": "./assets/audio/bgm/hoshino-autumn-theme.mp4",
+    "winter": "./assets/audio/bgm/hoshino-winter-theme.mp4"
   },
   voices: {
   "anniversary:10": "./assets/audio/vo/anniversary-10.mp3",
@@ -14,6 +14,20 @@ export const AUDIO_MANIFEST = {
   "anniversary:3": "./assets/audio/vo/anniversary-3.mp3",
   "anniversary:5": "./assets/audio/vo/anniversary-5.mp3",
   "anniversary:8": "./assets/audio/vo/anniversary-8.mp3",
+  "birthday:10": "./assets/audio/vo/birthday-10.mp3",
+  "birthday:13": "./assets/audio/vo/birthday-13.mp3",
+  "birthday:15": "./assets/audio/vo/birthday-15.mp3",
+  "birthday:17": "./assets/audio/vo/birthday-17.mp3",
+  "birthday:19": "./assets/audio/vo/birthday-19.mp3",
+  "birthday:2": "./assets/audio/vo/birthday-2.mp3",
+  "birthday:21": "./assets/audio/vo/birthday-21.mp3",
+  "birthday:22:0": "./assets/audio/vo/birthday-22-0.mp3",
+  "birthday:22:1": "./assets/audio/vo/birthday-22-1.mp3",
+  "birthday:25": "./assets/audio/vo/birthday-25.mp3",
+  "birthday:27": "./assets/audio/vo/birthday-27.mp3",
+  "birthday:4": "./assets/audio/vo/birthday-4.mp3",
+  "birthday:6": "./assets/audio/vo/birthday-6.mp3",
+  "birthday:8": "./assets/audio/vo/birthday-8.mp3",
   "christmas:11": "./assets/audio/vo/christmas-11.mp3",
   "christmas:12": "./assets/audio/vo/christmas-12.mp3",
   "christmas:14": "./assets/audio/vo/christmas-14.mp3",
