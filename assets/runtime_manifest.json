@@ -1353,6 +1353,31 @@
       "review_status": "not_verified"
     },
     {
+      "id": "cg-festival-reliable",
+      "type": "cg",
+      "path": "src/assets/cg/festival-reliable.webp",
+      "source": {
+        "tool": "Gemini Nano Banana 3",
+        "description": "Gemini 對話「星野篇背景生成」生成；同對話已上傳的原作星野圖作身份參考，見 docs/cg-assets.md",
+        "file": "4c3a994e-4c75-4d7f-85b1-855a6d8d7c82.webp",
+        "sha256": "56633969319189ecc3f26f52748394e2912ee365216917cda25e3c18e9d09386",
+        "native_dimensions": {
+          "width": 1344,
+          "height": 756
+        }
+      },
+      "output_dimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "processing": "Gemini 匯出的原始 WebP 直接複製，未裁切、放大或轉檔",
+      "usage": "story_and_gallery",
+      "output_sha256": "56633969319189ecc3f26f52748394e2912ee365216917cda25e3c18e9d09386",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
       "id": "background-yuuei-slope-snow-night",
       "type": "background",
       "path": "src/assets/backgrounds/yuuei-slope-snow-night.webp",

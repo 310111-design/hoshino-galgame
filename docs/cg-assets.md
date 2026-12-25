@@ -66,3 +66,10 @@
 - 原始及使用尺寸均為 1344×756、16:9；Gemini 匯出的 WebP 直接複製，未裁切、放大或轉檔。SHA-256：`95991ea6309b4c4e98a5f4c5bb7b9785dac6bdf080c437452fdd32acad0b37e8`。
 - 畫面呈現晴朗黃昏的校門外，星野穿制服回頭等主角同行，沒有手機或文字，符合訊息約好後的放學時刻。加入 `line` cue，從「你看，我有準時起來。」至「你回她哪一句？」；該章回憶解鎖後可鑑賞。
 - 權利狀態仍待核實；runtime manifest 保持 `rights_status: pending`、`review_status: not_verified`。
+
+## 星野今天很可靠：文化祭準備
+
+- 檔案：`src/assets/cg/festival-reliable.webp`；2026-12-25 在既有 Gemini 對話「星野篇背景生成」生成並匯出。該對話先前已上傳原作星野圖作角色身份參考，原圖不放入 Repository。匯出檔為 `4c3a994e-4c75-4d7f-85b1-855a6d8d7c82.webp`。
+- 原始及使用尺寸均為 1344×756、16:9；Gemini 原始 WebP 直接複製，未裁切、放大或轉檔。SHA-256：`56633969319189ecc3f26f52748394e2912ee365216917cda25e3c18e9d09386`。
+- 畫面呈現文化祭上午的二年 B 班教室：星野坐在窗邊整理工作表，主角遞上膠帶，教室有少量手作裝飾與秋色窗景。加入 `festival` cue，從「文化祭那天，二年 B 班的準備工作比預期多出不少。星野一早到校，默默把大家忘記收好的桌牌排整齊。」至「只是剛好有看到。」；該章回憶解鎖後可鑑賞。
+- 權利狀態仍待核實；runtime manifest 保持 `rights_status: pending`、`review_status: not_verified`。

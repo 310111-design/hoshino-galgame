@@ -66,6 +66,14 @@ export const CG_ASSETS = {
     fromText: "平常只要跟著你走就好。今天我有一點在意，你會不會覺得我很可愛。",
     throughText: "你想把哪份點心分給她？"
   }],
+  festival: [{
+    id: "reliable-festival",
+    label: "星野今天很可靠",
+    src: "./assets/cg/festival-reliable.webp",
+    alt: "文化祭上午的二年 B 班教室，星野整理工作表並接過主角遞來的膠帶",
+    fromText: "文化祭那天，二年 B 班的準備工作比預期多出不少。星野一早到校，默默把大家忘記收好的桌牌排整齊。",
+    throughText: "只是剛好有看到。"
+  }],
   birthday: [{
     id: "sunny-memory-book",
     label: "生日回憶冊・晴天",
