@@ -3,13 +3,14 @@
 企劃版本：1.0  
 知識庫版本：1.1  
 更新日期：2026-12-25
-更新狀態：已生成並接入全部 145 條 Fish Audio 日文角色語音；125 條沿用「星野」/Drama 3，最後 20 條使用帳戶選定的「星野2」/S1。授權狀態仍為 unverified；本輪程式、素材及部署以後續 GitHub Actions 和 Pages 結果記錄。
+更新狀態：已生成並接入全部 145 條 Fish Audio 日文角色語音；125 條沿用「星野」/Drama 3，最後 20 條使用帳戶選定的「星野2」/S1。Actions run #41 對提交 `34433b7` 成功，正式頁面與語音資產 HTTP 200；授權狀態仍為 unverified。
 
 ## 部署紀錄
 
 - Repository：[310111-design/hoshino-galgame](https://github.com/310111-design/hoshino-galgame)
 - GitHub Pages：[正式遊玩網址](https://310111-design.github.io/hoshino-galgame/)
 - 已驗證回憶鑑賞部署提交：`f03e88c66cc02c641263f02a2a1e82ea38ba452a`；[GitHub Actions run #22 成功](https://github.com/310111-design/hoshino-galgame/actions/runs/50610279838)。本版背景、立繪與 CG 以對應部署紀錄為準。
+- Fish Audio 語音提交 `34433b7cd263eb25a726f5936d63401cd8a6de69` 已由 [GitHub Actions run #41](https://github.com/310111-design/hoshino-galgame/actions/runs/51731824941) 部署成功；正式首頁、音訊播放清單及新增語音檔回應 HTTP 200。
 - 正式站冒煙：首頁、新遊戲、對話推進、手動存檔、重新整理後顯示「繼續遊戲」並恢復進度均已在桌面瀏覽器確認。
 - 回憶鑑賞發布前的隔離版測試 27/27，劇本 15 章／374 節點、經驗庫 16 卡，素材與語音檢查、build 和 `git diff --check` 均通過；run #22 對 `f03e88c` 部署成功，正式首頁與鑑賞模組回應 HTTP 200。本版美術以對應提交的驗證和正式站結果為準。
 - 手機 390x844 直向與 844x390 橫向視窗的本機版型已驗收；iPhone Safari、Android Chrome、iPad 真機仍待設備實測。

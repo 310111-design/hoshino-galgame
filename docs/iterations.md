@@ -5,7 +5,8 @@
 - 依使用者指示在已登入的 Fish Audio 帳戶生成最後 20 條日文台詞；既有 125 條為「星野」/Fish Audio Drama 3，本次選用帳戶中的「星野2」/Fish Audio S1，逐筆記錄來源以免混淆。
 - 擴充匯入器以接受兩種音色下載檔名前綴、按逐句台詞自動配對並保留舊項目的 provenance；預覽 149 個下載檔映射到 145 條唯一台詞，4 個重複候選略過，0 個未匹配。匯入完成後 `src/assets/audio/vo/` 與播放清單均為 145 條。
 - 全部音檔仍標記 `license_status: unverified` / `generated_pending_review`；Fish Audio Free 條款、選定音色模型的公開分發權利和逐句音質尚未核驗，未宣稱已授權或完成聽檢。
-- 新增 EXP-0019，更新本文件、README、RUNBOOK、語音規格及開發計畫；本輪驗證與 Pages 部署結果於下方追加。
+- 新增 EXP-0019，更新本文件、README、RUNBOOK、語音規格及開發計畫；`audio:check` 驗證 145/145 MP3 與播放清單映射、`validate:experience` 19 卡、build 產生含 145 個 MP3 的 9 個必要檔案、`git diff --check` 通過。
+- 提交 `34433b7cd263eb25a726f5936d63401cd8a6de69` 的 GitHub Actions run #41 成功；正式首頁、`audio-manifest.js` 和兩個新增語音檔均回應 HTTP 200。
 
 ## 2026-12-24｜補上生日篇公園午後與夕映坂冬日日落背景
 
