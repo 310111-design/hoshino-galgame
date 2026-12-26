@@ -21,6 +21,9 @@
 .stage[data-scene-art="classroom-spring"] .stage-sky {
   background-image: url("./assets/backgrounds/classroom-spring.webp"), linear-gradient(#f5d8c4, #61726e);
 }
+.stage[data-scene-art="classroom-summer"] .stage-sky {
+  background-image: url("./assets/backgrounds/classroom-summer.webp"), linear-gradient(#e7c98e, #527459);
+}
 .stage[data-scene-art="classroom-festival-autumn"] .stage-sky {
   background-image: url("./assets/backgrounds/classroom-festival-autumn.webp"), linear-gradient(#e5d4b8, #82735f);
 }
@@ -41,6 +44,9 @@
 }
 .stage[data-scene-art="yuuei-slope-summer"] .stage-sky {
   background-image: url("./assets/backgrounds/yuuei-slope-summer.webp"), linear-gradient(#f5d8c4, #61726e);
+}
+.stage[data-scene-art="yuuei-slope-autumn"] .stage-sky {
+  background-image: url("./assets/backgrounds/yuuei-slope-autumn.webp"), linear-gradient(#e6bd87, #5d5c60);
 }
 .stage[data-scene-art="yuuei-slope-spring"] .stage-sky {
   background-image: url("./assets/backgrounds/yuuei-slope-spring.webp"), linear-gradient(#f5d8c4, #61726e);
@@ -77,6 +83,15 @@
 }
 .stage[data-scene-art="asanagi-park-spring"] .stage-sky {
   background-image: url("./assets/backgrounds/asanagi-park-spring.webp"), linear-gradient(#f5d8c4, #61726e);
+}
+.stage[data-scene-art="asanagi-park-summer"] .stage-sky {
+  background-image: url("./assets/backgrounds/asanagi-park-summer.webp"), linear-gradient(#bad48e, #547657);
+}
+.stage[data-scene-art="asanagi-park-summer-dusk"] .stage-sky {
+  background-image: url("./assets/backgrounds/asanagi-park-summer-dusk.webp"), linear-gradient(#e7ad8e, #47516e);
+}
+.stage[data-scene-art="asanagi-park-autumn"] .stage-sky {
+  background-image: url("./assets/backgrounds/asanagi-park-autumn.webp"), linear-gradient(#d8ad70, #5a514d);
 }
 .stage[data-scene-art="asanagi-park-march-afternoon"] .stage-sky {
   background-image: url("./assets/backgrounds/asanagi-park-march-afternoon.webp"), linear-gradient(#f5d8c4, #61726e);

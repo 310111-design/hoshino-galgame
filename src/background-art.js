@@ -3,11 +3,11 @@
 const DAILY_SCENE_ART = Object.freeze({
   "quiz-afternoon": { "汐見丘高校・二年 B 班": "classroom-spring", "夕映坂": "yuuei-slope-spring" },
   "after-class-duty": { "汐見丘高校・二年 B 班": "classroom-spring", "夕映坂": "yuuei-slope-spring" },
-  "club-open-day": { "汐見丘高校・二年 B 班": "classroom-spring", "朝凪公園": "asanagi-park-spring" },
-  tanabata: { "汐見丘高校・二年 B 班": "classroom-spring", "朝凪公園": "asanagi-park-spring", "夕映坂": "yuuei-slope-summer" },
-  "newly-dating": { "朝凪公園": "asanagi-park-spring", "暮雨咖啡": "murame-cafe-sunset", "夕映坂": "yuuei-slope-summer" },
-  "cultural-helper": { "汐見丘高校・二年 B 班": "classroom-festival-autumn", "夕映坂": "yuuei-slope-birthday-winter-sunset" },
-  "quiet-after-school": { "汐見丘高校・二年 B 班": "classroom-festival-autumn", "朝凪公園": "asanagi-park-march-afternoon" },
+  "club-open-day": { "汐見丘高校・二年 B 班": "classroom-summer", "朝凪公園": "asanagi-park-summer-dusk" },
+  tanabata: { "汐見丘高校・二年 B 班": "classroom-summer", "朝凪公園": "asanagi-park-summer-dusk", "夕映坂": "yuuei-slope-summer" },
+  "newly-dating": { "朝凪公園": "asanagi-park-summer", "暮雨咖啡": "murame-cafe-sunset", "夕映坂": "yuuei-slope-summer" },
+  "cultural-helper": { "汐見丘高校・二年 B 班": "classroom-festival-autumn", "夕映坂": "yuuei-slope-autumn" },
+  "quiet-after-school": { "汐見丘高校・二年 B 班": "classroom-festival-autumn", "朝凪公園": "asanagi-park-autumn" },
   "winter-study": { "汐見丘高校・二年 B 班": "classroom-winter-overcast", "夕映坂": "yuuei-slope-birthday-winter-sunset" },
   "valentines-chocolate": { "汐見丘高校・二年 B 班": "classroom-winter-overcast", "夕映坂": "yuuei-slope-birthday-winter-sunset" },
   "memory-book-blank": { "汐見丘高校・二年 B 班": "classroom-spring", "朝凪公園": "asanagi-park-spring" }
@@ -159,10 +159,10 @@ export function selectBackgroundArt(scene, chapter) {
 }
 
 const BACKGROUNDS = new Set([
-  "classroom-spring", "school-gate-spring", "yuuei-slope-summer", "sea-summer",
+  "classroom-spring", "classroom-summer", "school-gate-spring", "yuuei-slope-summer", "yuuei-slope-autumn", "sea-summer",
   "school-gate-rain", "yuuei-slope-rain", "shiomi-seaside-walk-summer-afternoon",
   "shiomi-seaside-walk-summer-sunset",
-  "school-hallway-spring", "asanagi-park-spring", "asanagi-park-march-afternoon", "asanagi-park-winter",
+  "school-hallway-spring", "asanagi-park-spring", "asanagi-park-summer", "asanagi-park-summer-dusk", "asanagi-park-autumn", "asanagi-park-march-afternoon", "asanagi-park-winter",
   "asanagi-park-birthday-winter-afternoon", "murame-cafe-sunset",
   "yuuei-slope-spring", "yuuei-slope-march-afternoon", "yuuei-slope-birthday-winter-sunset", "murame-cafe-overcast", "murame-cafe-snow-night",
   "shiomi-cinema-lobby-overcast", "classroom-festival-autumn", "school-courtyard-festival-autumn",

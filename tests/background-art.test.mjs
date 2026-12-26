@@ -227,6 +227,13 @@ test("background illustrations follow the real story's place, season and weather
   const [winterClassroom, winterChapter] = sceneAt("ordinary", "二年 B 班教室");
   assert.equal(selectBackgroundArt({ ...winterClassroom, weather: "晴" }, winterChapter), "");
   assert.equal(selectBackgroundArt({ ...winterClassroom, time: "夜" }, winterChapter), "");
+  assert.equal(selectBackgroundArt(...sceneAt("club-open-day", "汐見丘高校・二年 B 班")), "classroom-summer");
+  assert.equal(selectBackgroundArt(...sceneAt("club-open-day", "朝凪公園")), "asanagi-park-summer-dusk");
+  assert.equal(selectBackgroundArt(...sceneAt("tanabata", "汐見丘高校・二年 B 班")), "classroom-summer");
+  assert.equal(selectBackgroundArt(...sceneAt("tanabata", "朝凪公園")), "asanagi-park-summer-dusk");
+  assert.equal(selectBackgroundArt(...sceneAt("newly-dating", "朝凪公園")), "asanagi-park-summer");
+  assert.equal(selectBackgroundArt(...sceneAt("cultural-helper", "夕映坂")), "yuuei-slope-autumn");
+  assert.equal(selectBackgroundArt(...sceneAt("quiet-after-school", "朝凪公園")), "asanagi-park-autumn");
 });
 
 test("scene backgrounds are local WebP images of the expected output size", async () => {
@@ -234,9 +241,8 @@ test("scene backgrounds are local WebP images of the expected output size", asyn
     .filter((node) => node.type === "scene")
     .map((node) => selectBackgroundArt(node, chapter))
     .filter(Boolean)));
-  assert.equal(ids.size, 30);
-  // The winter park and hallway images are available for future matching scenes.
-  // Neither should be selected arbitrarily.
+  assert.equal(ids.size, 35);
+  // The hallway image remains available for a future matching scene.
   ids.add("school-hallway-spring");
   const css = await readFile(new URL("../src/background-art.css", import.meta.url), "utf8");
   for (const id of ids) {
@@ -256,7 +262,10 @@ test("scene backgrounds are local WebP images of the expected output size", asyn
     } else {
       assert.fail(`${id} has unsupported WebP encoding ${encoding}`);
     }
-    const nativeDimensions = ["asanagi-park-march-afternoon", "yuuei-slope-march-afternoon", "birthday-shopping-street-noon"].includes(id);
+    const nativeDimensions = [
+      "asanagi-park-march-afternoon", "yuuei-slope-march-afternoon", "birthday-shopping-street-noon",
+      "classroom-summer", "asanagi-park-summer", "asanagi-park-summer-dusk", "asanagi-park-autumn", "yuuei-slope-autumn"
+    ].includes(id);
     assert.equal(width, nativeDimensions ? 1344 : 1600);
     assert.equal(height, nativeDimensions ? 756 : 900);
     assert.ok(image.length < 500_000, `${id} should remain reasonably small for phones`);

@@ -1728,6 +1728,101 @@
       "review_status": "not_verified"
     },
     {
+      "id": "background-classroom-summer",
+      "type": "background",
+      "path": "src/assets/backgrounds/classroom-summer.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini 網頁版生成的汐見丘高校初夏教室空景；用於社團體驗日與七夕篇的夏季午後教室，提示與場景對應見 prompts/gemini_runs/2026-12-26-seasonal-background-corrections.md",
+        "file": "watermarked_img_9461548882272630902.webp",
+        "sha256": "4380ab308d300498af66cecb535a25328ccac9682eb0c3da243720e0c8b39a62",
+        "native_dimensions": { "width": 1344, "height": 756 }
+      },
+      "output_dimensions": { "width": 1344, "height": 756 },
+      "processing": "Gemini 原生 1344×756 WebP 直接使用；未裁切、重採樣或放大。",
+      "usage": "story_background",
+      "output_sha256": "4380ab308d300498af66cecb535a25328ccac9682eb0c3da243720e0c8b39a62",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-asanagi-park-summer",
+      "type": "background",
+      "path": "src/assets/backgrounds/asanagi-park-summer.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini 網頁版生成的朝凪公園盛夏白日空景；用於交往初期的夏季午後散步，提示與場景對應見 prompts/gemini_runs/2026-12-26-seasonal-background-corrections.md",
+        "file": "watermarked_img_5657367335253105065.webp",
+        "sha256": "402159692e789c58b0c3165f642c7738e54f902930fca48ae7ae926a53e691ee",
+        "native_dimensions": { "width": 1344, "height": 756 }
+      },
+      "output_dimensions": { "width": 1344, "height": 756 },
+      "processing": "Gemini 原生 1344×756 WebP 直接使用；未裁切、重採樣或放大。",
+      "usage": "story_background",
+      "output_sha256": "402159692e789c58b0c3165f642c7738e54f902930fca48ae7ae926a53e691ee",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-asanagi-park-summer-dusk",
+      "type": "background",
+      "path": "src/assets/backgrounds/asanagi-park-summer-dusk.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini 網頁版以同系列盛夏公園為基礎生成的七夕傍晚空景；也適用於社團體驗日的夏季傍晚公園場景，提示與場景對應見 prompts/gemini_runs/2026-12-26-seasonal-background-corrections.md",
+        "file": "watermarked_img_3684099443705805264.webp",
+        "sha256": "3754ce882128c6c4b2bc4534a9a3f80b255b2deb743d902c0127b922ec5715c9",
+        "native_dimensions": { "width": 1344, "height": 756 }
+      },
+      "output_dimensions": { "width": 1344, "height": 756 },
+      "processing": "Gemini 原生 1344×756 WebP 直接使用；未裁切、重採樣或放大。",
+      "usage": "story_background",
+      "output_sha256": "3754ce882128c6c4b2bc4534a9a3f80b255b2deb743d902c0127b922ec5715c9",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-asanagi-park-autumn",
+      "type": "background",
+      "path": "src/assets/backgrounds/asanagi-park-autumn.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini 網頁版生成的朝凪公園深秋午後空景；用於不說話也算一起篇的秋日傍晚長椅場景，提示與場景對應見 prompts/gemini_runs/2026-12-26-seasonal-background-corrections.md",
+        "file": "watermarked_img_9209964718432255979.webp",
+        "sha256": "792995701d2f30c98e2f1d9b93287ceddcd92322ab584cd7840e6c699ed8d6e5",
+        "native_dimensions": { "width": 1344, "height": 756 }
+      },
+      "output_dimensions": { "width": 1344, "height": 756 },
+      "processing": "Gemini 原生 1344×756 WebP 直接使用；未裁切、重採樣或放大。",
+      "usage": "story_background",
+      "output_sha256": "792995701d2f30c98e2f1d9b93287ceddcd92322ab584cd7840e6c699ed8d6e5",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
+      "id": "background-yuuei-slope-autumn",
+      "type": "background",
+      "path": "src/assets/backgrounds/yuuei-slope-autumn.webp",
+      "source": {
+        "tool": "Gemini",
+        "description": "Gemini 第二帳號生成的夕映坂秋日放學路空景；用於文化祭前幫手篇的秋季黃昏坡道，提示摘要與場景對應見 prompts/gemini_runs/2026-12-26-seasonal-background-corrections.md",
+        "file": "5cf1e137-f46e-46b9-b315-0036c1ee99e5.webp",
+        "sha256": "afaa3d0d45c33c76cebb3540013f5ae67e09193b7afa4f321803687f82b7ace6",
+        "native_dimensions": { "width": 1344, "height": 756 }
+      },
+      "output_dimensions": { "width": 1344, "height": 756 },
+      "processing": "Gemini 原生 1344×756 WebP 直接使用；未裁切、重採樣或放大。",
+      "usage": "story_background",
+      "output_sha256": "afaa3d0d45c33c76cebb3540013f5ae67e09193b7afa4f321803687f82b7ace6",
+      "use_decision": "user_requested",
+      "rights_status": "pending",
+      "review_status": "not_verified"
+    },
+    {
       "id": "ui-notebook-paper",
       "type": "ui",
       "path": "src/assets/ui/notebook-paper.webp",
