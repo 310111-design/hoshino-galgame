@@ -5,7 +5,7 @@
 - 完成 10 篇新增日常章節的 91 條日文配音生成與匯入；與原有主線／生日篇 159 條合計 250 條，均使用「星野」/Fish Audio Drama 3。
 - 91 個新音檔放入 `src/assets/audio/vo/`，並加入 `src/audio-manifest.js` 和 `assets/fish-audio-production.json`；新增章節、台詞及音訊在此批次一併發布。
 - 製作清單中的 250 條均保留 `generated_pending_review`，`license_status` 均為 `unverified`；尚未宣稱逐句聽檢或授權審查完成。
-- 發布前 `audio:check` 確認 250/250 檔案已登錄；`validate:story` 確認 25 章／567 節點；`npm run build` 成功產生 9 個 Pages 必要檔案。GitHub Actions 與 Pages 的發布結果待本輪追加。
+- 發布前 `audio:check` 確認 250/250 檔案已登錄；`validate:story` 確認 25 章／567 節點；`npm run build` 成功產生 9 個 Pages 必要檔案。提交 `c3e18c0095ab6ad723ac0e46e5a9aa2164348ac5` 的 Actions run `51897886338` 成功；正式站首頁、播放清單、劇本和抽查 MP3 均 HTTP 200，遠端清單含 250 條語音及 91 條新日常篇配音。
 
 ## 2026-12-26｜生日篇素材與目前音色
 
