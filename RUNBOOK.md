@@ -3,16 +3,16 @@
 ## 目前狀態
 
 - 本機原生 HTML/CSS/JS 遊戲來源在 `src/`；GitHub Pages 的 `site/` 由建置步驟產生且已加入 `.gitignore`。
-- 15 章/374 個節點的劇本以 `src/story.js` 為準；劇情對話演出維持傳統 Galgame 名稱列和對話框。
+- 25 章/567 個節點的劇本以 `src/story.js` 為準，含原有 15 章和新增 10 篇日常；劇情對話演出維持傳統 Galgame 名稱列和對話框。
 - GitHub Actions workflow 位於 `.github/workflows/deploy-pages.yml`，對 `main` push 及手動觸發執行驗證、建置及 Pages 發布。
 - 瀏覽器視窗冒煙：390x844 和 844x390 已完成選項、存檔/續讀、設定頁和首頁檢查；橫向首頁修正後選單按鈕皆在首屏，真機 Safari/Chrome 仍待設備。
 - Pages 已啟用 GitHub Actions source，正式站可玩且桌面續讀冒煙通過；GitHub Pages 正式 URL：`https://310111-design.github.io/hoshino-galgame/`。
 - 已驗證回憶鑑賞提交 `f03e88c66cc02c641263f02a2a1e82ea38ba452a` 的 Actions run #22 成功，正式首頁及鑑賞模組回應 HTTP 200；本版美術的部署結果以對應 Actions 紀錄為準。
-- 最新語音提交 `34433b7cd263eb25a726f5936d63401cd8a6de69` 的 Actions run #41 成功；正式首頁、音訊播放清單與新增 MP3 檔均回應 HTTP 200。
+- 最新已部署的語音提交 `34433b7cd263eb25a726f5936d63401cd8a6de69` 的 Actions run #41 成功；正式首頁、音訊播放清單與新增 MP3 檔均回應 HTTP 200。本次新增 91 條日常篇語音已在本地接入，併入發布後更新部署結果。
 - 原始碼登錄 29 張背景：28 張用於相符的劇情場景，其中春日夕映坂也用作首頁背景；另有一張走廊圖備用。角色素材包含 8 張劇情立繪、1 張首頁立繪與 18 個表情圖層。
 - 5 張 CG 中，雨天共傘、海邊、晴天生日回憶冊及夕映坂告白用於相符正文與鑑賞；雪夜生日回憶冊與正文時段及角色眼色不同，僅供鑑賞。
 - 背景與 CG 原圖尺寸均為 1344×756；背景以等比例輸出 1600×900，本輪新增的藤棚路口與朝凪台背景也從 1344×756 放大，CG 保留原尺寸。部分立繪由 1024×1024 雙視圖擷取並放大，其他立繪為 832×1248 單人圖；表情由 1024×1024 九宮格擷取。放大不增加原生細節。來源與差異見 `docs/background-art.md`、`docs/portrait-provenance.md`、`docs/cg-assets.md` 及 `assets/runtime_manifest.json`。
-- Fish Audio 145/145 條日文角色語音已接入劇情；缺檔仍有裝置 TTS 備援。逐句來源保留在 `assets/fish-audio-production.json`；生成音檔的發布權利及逐句音質仍待人工審查，狀態維持 `unverified`。
+- Fish Audio 250 條日文角色語音已接入劇情清單，包含既有主線／生日篇 159 條及新增日常篇 91 條；缺檔仍有裝置 TTS 備援。逐句來源保留在 `assets/fish-audio-production.json`；音檔均為 `generated_pending_review`，發布權利和逐句音質仍待人工審查，授權狀態維持 `unverified`。
 
 ## 常用指令
 
@@ -34,7 +34,7 @@ npm start
 - 其他場景、服裝和回憶插畫尚未全部完成；缺圖情境保留既有 SVG/CSS 與文字回憶。
 - 依使用者要求接入圖片；角色相似度、直橫屏裁切、生成服務及原作角色的公開使用權利仍需確認，不因接入或放大而標記 `verified`。
 - Live2D：分層源檔、綁定、runtime 和授權尚未交付；現有角色為靜態立繪與表情圖層。
-- VO：145 條 Fish Audio 日文 AI 語音已接入；Fish Audio 條款及各音色權利仍未完成逐項核實，manifest 維持 `license_status: unverified`。使用者說明遊戲非商業；正式權利清查與逐句音質審聽仍待辦。
+- VO：250 條 Fish Audio 日文 AI 語音已接入；Fish Audio 條款及音色權利仍未完成逐項核實，manifest 維持 `license_status: unverified`。使用者說明遊戲非商業；正式權利清查與逐句音質審聽仍待辦。
 
 ## 自動續跑步驟
 

@@ -9,12 +9,20 @@ import { createRecordedAudio, createSpeechTracker, shouldWaitForVoicePlayback, v
 
 const PROGRESS_KEY = "hoshino-galgame-progress-v1";
 const SETTINGS_KEY = "hoshino-galgame-settings-v1";
+const STORY_DATA_VERSION = 3;
+const LEGACY_CHAPTER_ORDER = [
+  "prologue", "classroom", "line", "habit", "rain", "sea", "confession",
+  "first-date", "festival", "movie-date", "christmas", "birthday", "ordinary",
+  "march", "anniversary"
+];
 const $ = (id) => document.getElementById(id);
 let storageWarningShown = false;
 
 const defaults = {
   started: false,
   playerName: "",
+  storyDataVersion: 1,
+  skipChapterTransitions: false,
   unlockedChapters: ["prologue"],
   completedChapters: [],
   unlockedMemories: [],
@@ -36,6 +44,13 @@ const defaultSettings = {
 };
 
 let progress = readStorage(PROGRESS_KEY, defaults);
+if ((progress.storyDataVersion || 1) < STORY_DATA_VERSION) {
+  const legacyId = LEGACY_CHAPTER_ORDER[progress.mainRun?.chapterIndex];
+  const migratedIndex = STORY.findIndex((chapterData) => chapterData.id === legacyId);
+  if (migratedIndex >= 0) progress.mainRun.chapterIndex = migratedIndex;
+  progress.storyDataVersion = STORY_DATA_VERSION;
+  writeStorage(PROGRESS_KEY, progress);
+}
 let settings = readStorage(SETTINGS_KEY, defaultSettings);
 document.documentElement.dataset.textSize = String(normalizeTextSize(settings.textSize));
 let activeRun = progress.mainRun || structuredClone(defaults.mainRun);
@@ -204,6 +219,7 @@ function askPlayerName() {
 
 function beginNewGame(name) {
   progress = structuredClone(defaults);
+  progress.storyDataVersion = STORY_DATA_VERSION;
   progress.started = true;
   progress.playerName = name || "你";
   activeRun = { chapterIndex: 0, nodeIndex: -1, injected: null, history: [] };
@@ -772,9 +788,31 @@ function finishChapter() {
     body.append(actions);
     return;
   }
+  if (progress.skipChapterTransitions) {
+    activeRun = progress.mainRun;
+    replayMode = false;
+    showGame();
+    beginAudio();
+    return;
+  }
   const nextChapter = STORY[nextIndex];
   const body = makeModal("本章完成", "「" + chapterData.title + "」已加入回憶。");
   body.append(el("p", "modal-copy", "接下來：" + nextChapter.title + " · " + nextChapter.date));
+  const skipLabel = el("label", "transition-skip-option");
+  const skipCheckbox = el("input");
+  skipCheckbox.type = "checkbox";
+  skipCheckbox.checked = false;
+  skipCheckbox.addEventListener("change", () => {
+    if (!skipCheckbox.checked) return;
+    progress.skipChapterTransitions = true;
+    writeStorage(PROGRESS_KEY, progress);
+    activeRun = progress.mainRun;
+    replayMode = false;
+    showGame();
+    beginAudio();
+  });
+  skipLabel.append(skipCheckbox, el("span", "", "之後不再顯示章節過渡"));
+  body.append(skipLabel);
   const actions = el("div", "modal-buttons");
   actions.append(makeButton("回主選單", showHome, "button button-quiet"));
   actions.append(makeButton("繼續故事", () => {
@@ -787,7 +825,7 @@ function finishChapter() {
 }
 
 function openChapterMenu() {
-  const body = makeModal("章節選擇", "已完成的主線進度會保留；重玩章節不會覆蓋主線存檔。");
+  const body = makeModal("章節選擇", "可直接進入任一篇章檢查；重玩章節不會覆蓋主線存檔。");
   const list = el("div", "modal-list");
   STORY.forEach((chapterData, index) => {
     const row = el("div", "modal-row");
@@ -795,8 +833,7 @@ function openChapterMenu() {
     label.append(el("strong", "", chapterData.title));
     label.append(el("small", "", chapterData.season + " · " + chapterData.date));
     row.append(label);
-    const open = progress.unlockedChapters.includes(chapterData.id);
-    row.append(makeButton(open ? "重玩" : "未解鎖", () => startChapter(index, true), "secondary", !open));
+    row.append(makeButton("進入篇章", () => startChapter(index, true), "secondary"));
     list.append(row);
   });
   body.append(list);
@@ -824,6 +861,7 @@ function writeSaveSlot(key) {
     body.append(makeButton("知道了", closeModal));
     return;
   }
+  slot.storyDataVersion = STORY_DATA_VERSION;
   const slots = saveSlots();
   slots[key] = slot;
   if (!writeStorage("hoshino-galgame-saves-v1", slots)) {
@@ -834,7 +872,15 @@ function writeSaveSlot(key) {
 }
 
 function loadSaveSlot(key) {
-  const slot = saveSlots()[key];
+  const slots = saveSlots();
+  const slot = slots[key];
+  if (slot && (slot.storyDataVersion || 1) < STORY_DATA_VERSION) {
+    const legacyId = LEGACY_CHAPTER_ORDER[slot.run?.chapterIndex];
+    const migratedIndex = STORY.findIndex((chapterData) => chapterData.id === legacyId);
+    if (migratedIndex >= 0) slot.run.chapterIndex = migratedIndex;
+    slot.storyDataVersion = STORY_DATA_VERSION;
+    writeStorage("hoshino-galgame-saves-v1", slots);
+  }
   const restoredRun = restoreSaveSlot(progress, slot);
   if (!restoredRun) return;
   activeRun = restoredRun;

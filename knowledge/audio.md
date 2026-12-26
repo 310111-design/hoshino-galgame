@@ -2,7 +2,7 @@
 
 企劃版本：1.0  
 知識庫版本：1.1  
-製作狀態：Gemini 已生成一首原創純器樂 BGM《海風與星光》，接入教室、夕映坂、公園及海邊場景；BGM 權利仍為 `unverified`。其他場景使用 Web Audio 合成備援。Fish Audio 日文 AI 語音 145/145 條已接入；125 條為「星野」/Drama 3，最新 20 條為帳戶所選「星野2」/S1。逐句授權仍為 `unverified`，需人工審查發布範圍與音質。SE 與錄製配音未提供。
+製作狀態：Gemini 已生成春、夏、秋、冬四首原創純器樂 BGM，按章節季節播放；BGM 發布權利仍為 `unverified`。其他場景使用 Web Audio 合成備援。Fish Audio 日文 AI 語音共 250 條已接入遊戲：原有主線／生日篇 159 條，新增 10 篇日常 91 條；全部使用「星野」/Fish Audio Drama 3，生成狀態為 `generated_pending_review`。逐句授權仍為 `unverified`，需人工審查發布範圍與音質。SE 與錄製配音未提供。
 
 ## 音樂方向
 
@@ -10,8 +10,7 @@
 
 ### 已生成曲目
 
-- **海風與星光**：Gemini 生成的柔和鋼琴、輕指彈木吉他、鐘琴與淡弦樂純器樂，長度約 2 分 54 秒。檔案為帶封面畫面的 MP4 容器，遊戲透過既有音訊播放器循環播放；目前套用到 `classroom`、`road`、`park`、`sea` 背景。
-- 來源、提示詞、檔案資訊及權利狀態記錄在 `assets/gemini-bgm-production.json`。Google Gemini 的帳戶方案與發布權利尚未核實，故狀態保留為 `unverified`。
+春《春風與歸途》、夏《夏潮與午後》、秋《金葉放學路》、冬《窗邊的暖意》四首 Gemini 背景音樂已按章節季節接入。檔案、時長、來源和權利狀態記錄在 `docs/audio-assets.md` 與 `assets/gemini-bgm-production.json`。Google Gemini 的帳戶方案與發布權利尚未核實，故狀態保留為 `unverified`。
 
 ### 建議曲目清單
 
@@ -47,7 +46,7 @@
 
 主線對白、訊息、番外、重要場景及少量操作提示按預算分批製作。每條語音需有角色、場景、台詞、檔案、解鎖狀態及授權資訊。
 
-`prompts/vo_blind_test.json` 保留 15 條中文盲測文案。主線日文語音稿在 `assets/vo_script_ja.json`，逐句檔案、音色、模型及授權狀態在 `assets/fish-audio-production.json`；匯入器接受 `星野` 與 `星野2` 兩種下載檔名前綴，並保存逐筆模型來源。所有 Fish Audio 音檔仍標示 `license_status: unverified`、`generated_pending_review`，人工核對方案/音色權利並逐句聽檢後才能改為 `verified`。缺語音時不得把裝置 TTS 說成正式角色配音。
+`prompts/vo_blind_test.json` 保留 15 條中文盲測文案。日文語音逐句台詞、來源檔、音色、模型及授權狀態在 `assets/fish-audio-production.json`；250 條都使用「星野」/Fish Audio Drama 3。新增日常篇的 91 條已生成並接入。所有 Fish Audio 音檔仍標示 `license_status: unverified`、`generated_pending_review`，人工核對方案/音色權利並逐句聽檢後才能更改狀態。缺語音時不得把裝置 TTS 說成正式角色配音。
 
 ## 播放規則
 

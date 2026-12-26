@@ -247,6 +247,23 @@ button:focus-visible, input:focus-visible, select:focus-visible,
 .modal-close { color: #3f5969; background: #efe3da; }
 .modal-close:hover { color: #fff; background: #754055; }
 .modal-copy { color: #526a7a; }
+.transition-skip-option {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  margin: 18px auto 0;
+  color: #526a7a;
+  font-size: .92rem;
+  cursor: pointer;
+}
+.transition-skip-option input {
+  width: 18px;
+  height: 18px;
+  accent-color: #bb7d88;
+  cursor: pointer;
+}
 .modal-row {
   border-color: #e0cfc2;
   border-radius: 3px 12px 3px 12px;
