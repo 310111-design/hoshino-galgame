@@ -5,7 +5,7 @@
 - 為 10 篇日常補篇的 22 個場景接上現有背景圖；10 篇全部使用既有角色服裝立繪及表情圖層，未新增圖片檔。
 - 依春夏秋冬為每個場景加入 PixiJS 花瓣、陽光微粒、螢火、落葉或霜光效果，並保留 CSS 後備效果。
 - 靜態映射檢查確認 10 篇／22 場景皆有可用的背景檔、角色服裝和粒子效果；瀏覽器實際確認春季花瓣及夏季陽光微粒已啟用 PixiJS。
-- `validate:story` 確認 25 章／567 節點，`npm run build` 成功產生 9 個 Pages 必要檔案；部署狀態待本輪補記。
+- `validate:story` 確認 25 章／567 節點，`npm run build` 成功產生 9 個 Pages 必要檔案。提交 `80f3f7ec55a4d711802afb5ab6a059804b9fdc06` 的 Actions run `51901583034` 成功；Pages 首頁、`story.js`、`background-art.js`、`portrait.js`、`scene-particles.js`、`styles.css` 及抽查背景圖均回應 HTTP 200。
 
 ## 2026-12-26｜完成日常篇 Fish Audio 配音
 
