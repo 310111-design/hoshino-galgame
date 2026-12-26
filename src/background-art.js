@@ -1,5 +1,18 @@
 // Select an illustration only when its place, season, weather and lighting fit.
 // The story's existing background IDs and save format remain unchanged.
+const DAILY_SCENE_ART = Object.freeze({
+  "quiz-afternoon": { "汐見丘高校・二年 B 班": "classroom-spring", "夕映坂": "yuuei-slope-spring" },
+  "after-class-duty": { "汐見丘高校・二年 B 班": "classroom-spring", "夕映坂": "yuuei-slope-spring" },
+  "club-open-day": { "汐見丘高校・二年 B 班": "classroom-spring", "朝凪公園": "asanagi-park-spring" },
+  tanabata: { "汐見丘高校・二年 B 班": "classroom-spring", "朝凪公園": "asanagi-park-spring", "夕映坂": "yuuei-slope-summer" },
+  "newly-dating": { "朝凪公園": "asanagi-park-spring", "暮雨咖啡": "murame-cafe-sunset", "夕映坂": "yuuei-slope-summer" },
+  "cultural-helper": { "汐見丘高校・二年 B 班": "classroom-festival-autumn", "夕映坂": "yuuei-slope-birthday-winter-sunset" },
+  "quiet-after-school": { "汐見丘高校・二年 B 班": "classroom-festival-autumn", "朝凪公園": "asanagi-park-march-afternoon" },
+  "winter-study": { "汐見丘高校・二年 B 班": "classroom-winter-overcast", "夕映坂": "yuuei-slope-birthday-winter-sunset" },
+  "valentines-chocolate": { "汐見丘高校・二年 B 班": "classroom-winter-overcast", "夕映坂": "yuuei-slope-birthday-winter-sunset" },
+  "memory-book-blank": { "汐見丘高校・二年 B 班": "classroom-spring", "朝凪公園": "asanagi-park-spring" }
+});
+
 export function selectBackgroundArt(scene, chapter) {
   if (!scene || !chapter) return "";
   const location = scene.location || "";
@@ -46,6 +59,9 @@ export function selectBackgroundArt(scene, chapter) {
       scene.time === "午後" && scene.weather === "晴") {
     return "yuuei-slope-march-afternoon";
   }
+
+  const dailyArt = DAILY_SCENE_ART[chapter.id]?.[location];
+  if (dailyArt) return dailyArt;
 
   if (scene.weather !== "晴") return "";
 

@@ -9,10 +9,11 @@
 - Pages 已啟用 GitHub Actions source，正式站可玩且桌面續讀冒煙通過；GitHub Pages 正式 URL：`https://310111-design.github.io/hoshino-galgame/`。
 - 已驗證回憶鑑賞提交 `f03e88c66cc02c641263f02a2a1e82ea38ba452a` 的 Actions run #22 成功，正式首頁及鑑賞模組回應 HTTP 200；本版美術的部署結果以對應 Actions 紀錄為準。
 - 最新語音提交 `c3e18c0095ab6ad723ac0e46e5a9aa2164348ac5` 的 Actions run `51897886338` 成功；正式首頁、`audio-manifest.js`、`story.js` 與抽查的新增 MP3 均回應 HTTP 200。線上播放清單共 250 條，其中 91 條為日常篇。
-- 原始碼登錄 29 張背景：28 張用於相符的劇情場景，其中春日夕映坂也用作首頁背景；另有一張走廊圖備用。角色素材包含 8 張劇情立繪、1 張首頁立繪與 18 個表情圖層。
+- 原始碼登錄 32 張背景：30 張對應劇情場景（包括新增日常篇沿用的場景圖），冬季朝凪公園與春季走廊保留備用。角色素材包含 8 張劇情立繪、1 張首頁立繪與 18 個表情圖層。
 - 5 張 CG 中，雨天共傘、海邊、晴天生日回憶冊及夕映坂告白用於相符正文與鑑賞；雪夜生日回憶冊與正文時段及角色眼色不同，僅供鑑賞。
 - 背景與 CG 原圖尺寸均為 1344×756；背景以等比例輸出 1600×900，本輪新增的藤棚路口與朝凪台背景也從 1344×756 放大，CG 保留原尺寸。部分立繪由 1024×1024 雙視圖擷取並放大，其他立繪為 832×1248 單人圖；表情由 1024×1024 九宮格擷取。放大不增加原生細節。來源與差異見 `docs/background-art.md`、`docs/portrait-provenance.md`、`docs/cg-assets.md` 及 `assets/runtime_manifest.json`。
 - Fish Audio 250 條日文角色語音已接入劇情清單，包含既有主線／生日篇 159 條及新增日常篇 91 條；缺檔仍有裝置 TTS 備援。逐句來源保留在 `assets/fish-audio-production.json`；音檔均為 `generated_pending_review`，發布權利和逐句音質仍待人工審查，授權狀態維持 `unverified`。
+- 新增的 10 篇日常章節已有 22 個場景背景映射、既有季節立繪及 PixiJS 粒子效果；場景用圖和穿搭映射分別見 `docs/background-art.md`、`docs/portrait-provenance.md`。
 
 ## 常用指令
 

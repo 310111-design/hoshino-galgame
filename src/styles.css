@@ -83,6 +83,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex="0"]:
 .scene-effect.is-rain { opacity: .22; background: repeating-linear-gradient(105deg, transparent 0 28px, rgba(220,237,244,.58) 29px 30px, transparent 31px 45px); animation: rain 1s linear infinite; }
 .scene-effect.is-snow { opacity: .62; background-image: radial-gradient(circle, #fff 1px, transparent 2px), radial-gradient(circle, rgba(255,255,255,.8) 2px, transparent 3px); background-size: 62px 62px, 97px 97px; animation: snow 8s linear infinite; }
 .scene-effect.is-petals { opacity: .56; background-image: radial-gradient(ellipse, rgba(255,209,219,.88) 0 3px, transparent 4px); background-size: 62px 81px; animation: snow 12s linear infinite; }
+.scene-effect.is-leaves { opacity: .48; background-image: radial-gradient(ellipse 3px 6px at 18px 24px, rgba(195,108,62,.9) 0 70%, transparent 74%), radial-gradient(ellipse 2px 5px at 58px 63px, rgba(224,173,96,.88) 0 70%, transparent 74%); background-size: 104px 126px; animation: snow 14s linear infinite; }
+.scene-effect.is-sun-motes { opacity: .42; background-image: radial-gradient(circle, rgba(255,231,174,.82) 0 1px, transparent 2px); background-size: 78px 93px; animation: snow 16s linear infinite; }
+.scene-effect.is-fireflies { opacity: .52; background-image: radial-gradient(circle, rgba(255,244,180,.95) 0 2px, transparent 4px), radial-gradient(circle, rgba(255,217,111,.8) 0 2px, transparent 4px); background-size: 113px 89px, 157px 129px; animation: fireflies 4s ease-in-out infinite alternate; }
+.scene-effect.is-frost { opacity: .4; background-image: radial-gradient(circle, rgba(219,240,255,.85) 0 1px, transparent 2px), radial-gradient(circle, rgba(255,255,255,.58) 0 1px, transparent 2px); background-size: 83px 92px, 121px 107px; animation: snow 13s linear infinite; }
 .scene-effect[data-pixi-active="true"] { opacity: 1; background: none; animation: none; }
 .scene-particle-canvas { display: none; width: 100%; height: 100%; pointer-events: none; }
 .scene-effect[data-pixi-active="true"] .scene-particle-canvas { display: block; }
@@ -175,6 +179,7 @@ html[data-text-size="2"] .history-entry p { font-size: 1.16rem; }
 @keyframes drift { from { transform: translateX(-15%); } to { transform: translateX(25%); } }
 @keyframes rain { from { transform: translateY(-18px); } to { transform: translateY(18px); } }
 @keyframes snow { from { transform: translateY(-8%); } to { transform: translateY(8%); } }
+@keyframes fireflies { from { opacity: .24; } to { opacity: .68; } }
 @keyframes toast-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 
 /* Scene palettes are light-weight CSS art, so the game has no remote image dependencies. */

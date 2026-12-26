@@ -5,7 +5,11 @@ const OUTFITS = Object.freeze({
   prologue: 'summer', classroom: 'school', line: 'school', habit: 'school', rain: 'school',
   confession: 'yukata', festival: 'school', christmas: 'winter', birthday: 'winter',
   ordinary: 'school', anniversary: 'school', 'first-date': 'autumn-casual', 'movie-date': 'autumn-casual',
-  march: 'spring-casual'
+  march: 'spring-casual',
+  'quiz-afternoon': 'school', 'after-class-duty': 'school', 'club-open-day': 'summer',
+  tanabata: 'summer', 'newly-dating': 'summer', 'cultural-helper': 'school',
+  'quiet-after-school': 'school', 'winter-study': 'winter', 'valentines-chocolate': 'winter',
+  'memory-book-blank': 'school'
 });
 const STANDALONE_DIMENSIONS = Object.freeze({
   'autumn-casual': { width: 832, height: 1248 },
