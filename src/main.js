@@ -17,6 +17,7 @@ const LEGACY_CHAPTER_ORDER = [
 ];
 const $ = (id) => document.getElementById(id);
 let storageWarningShown = false;
+let modalReturnFocus = null;
 
 const defaults = {
   started: false,
@@ -151,6 +152,7 @@ function updateContinueButton() {
 
 function makeModal(title, description = "") {
   const host = $("modal-host");
+  if (!host.childElementCount) modalReturnFocus = document.activeElement;
   host.replaceChildren();
   const backdrop = el("div", "modal-backdrop");
   backdrop.addEventListener("click", (event) => {
@@ -160,6 +162,26 @@ function makeModal(title, description = "") {
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-modal", "true");
   panel.setAttribute("aria-label", title);
+  panel.tabIndex = -1;
+  panel.addEventListener("keydown", (event) => {
+    if (event.target.closest?.(".gallery-fullscreen") || event.key !== "Tab") return;
+    const focusable = [...panel.querySelectorAll(
+      'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])'
+    )].filter((item) => !item.hidden && item.getAttribute("aria-hidden") !== "true");
+    if (!focusable.length) {
+      event.preventDefault();
+      panel.focus();
+      return;
+    }
+    const index = focusable.indexOf(document.activeElement);
+    if (event.shiftKey && index <= 0) {
+      event.preventDefault();
+      focusable[focusable.length - 1].focus();
+    } else if (!event.shiftKey && (index < 0 || index === focusable.length - 1)) {
+      event.preventDefault();
+      focusable[0].focus();
+    }
+  });
   const header = el("div", "modal-header");
   header.append(el("h2", "modal-title", title));
   header.append(makeButton("✕", closeModal, "modal-close"));
@@ -169,11 +191,15 @@ function makeModal(title, description = "") {
   panel.append(body);
   backdrop.append(panel);
   host.append(backdrop);
+  panel.focus({ preventScroll: true });
   return body;
 }
 
 function closeModal() {
   $("modal-host").replaceChildren();
+  const previous = modalReturnFocus;
+  modalReturnFocus = null;
+  if (previous?.isConnected && !previous.closest("[hidden]")) previous.focus({ preventScroll: true });
 }
 
 function confirmModal(title, description, confirmLabel, onConfirm) {
@@ -388,6 +414,18 @@ function setScene(sceneNode) {
 function normalizeRun() {
   const chapterData = STORY[activeRun.chapterIndex];
   if (!chapterData) return;
+  if (!Number.isInteger(activeRun.nodeIndex) || activeRun.nodeIndex < -1 ||
+      activeRun.nodeIndex > chapterData.nodes.length) {
+    activeRun.nodeIndex = -1;
+    activeRun.injected = null;
+  }
+  if (!Array.isArray(activeRun.history)) activeRun.history = [];
+  if (activeRun.injected && (activeRun.nodeIndex < 0 ||
+      chapterData.nodes[activeRun.nodeIndex]?.type !== "choice" ||
+      activeRun.injected.type !== "line" || typeof activeRun.injected.text !== "string" ||
+      typeof activeRun.injected.speaker !== "string" || runOptionIndex(activeRun) < 0)) {
+    activeRun.injected = null;
+  }
   let safety = 0;
   while (activeRun.nodeIndex >= 0 && activeRun.nodeIndex < chapterData.nodes.length &&
          safety < chapterData.nodes.length + 3) {
@@ -445,7 +483,9 @@ function renderChapterTitle(chapterData) {
 function preloadLineVoice(chapterData, nodeIndex, injected = null) {
   if (!settings.voiceEnabled || settings.voice <= 0) return;
   const node = injected || chapterData.nodes[nodeIndex];
-  if (node?.type !== "line" || node.speaker !== "星野") return;
+  if (!node || !["line", "message"].includes(node.type)) return;
+  const speaker = node.type === "message" ? node.from : node.speaker;
+  if (speaker !== "星野") return;
   const key = voiceKeyFor(chapterData, nodeIndex, injected, personalize);
   recordedAudio.preloadVoice(AUDIO_MANIFEST.voices[key]);
 }
@@ -541,7 +581,12 @@ function recordNode(key, chapterData, speaker, text, kind = "line") {
   if (renderedNodeKey === key) return;
   renderedNodeKey = key;
   if (!activeRun.history.some((entry) => entry._key === key)) {
-    activeRun.history.push({
+    const legacyKey = activeRun.injected ? legacyInjectedReadKey(activeRun) : null;
+    const legacyEntry = legacyKey && activeRun.history.find((entry) =>
+      entry?._key === legacyKey && entry.text === text
+    );
+    if (legacyEntry) legacyEntry._key = key;
+    else activeRun.history.push({
       chapter: chapterData.title,
       date: chapterData.date,
       speaker,
@@ -563,9 +608,34 @@ function personalize(text) {
   return String(text).replaceAll("{{player}}", progress.playerName || "你");
 }
 
+function runOptionIndex(run) {
+  if (Number.isInteger(run.injected?.optionIndex)) return run.injected.optionIndex;
+  const options = STORY[run.chapterIndex]?.nodes[run.nodeIndex]?.options || [];
+  return options.findIndex((option) => personalize(option.text) === run.injected?.text);
+}
+
+function runNodeReadKey(run) {
+  if (!run.injected) return run.chapterIndex + "-" + run.nodeIndex;
+  const resolvedIndex = runOptionIndex(run);
+  const optionIndex = resolvedIndex >= 0 ? resolvedIndex : "legacy";
+  return "injected-" + run.chapterIndex + "-" + run.nodeIndex + "-" + optionIndex;
+}
+
+function legacyInjectedReadKey(run) {
+  return "injected-" + run.chapterIndex + "-" + run.nodeIndex;
+}
+
+function hasReadRunNode(key, node) {
+  if (progress.readKeys.includes(key)) return true;
+  if (!activeRun.injected || runOptionIndex(activeRun) < 0) return false;
+  const legacyKey = legacyInjectedReadKey(activeRun);
+  return progress.readKeys.includes(legacyKey) && activeRun.history.some((entry) =>
+    entry?._key === legacyKey && entry.text === personalize(node.text)
+  );
+}
+
 function showLine(node, chapterData) {
-  const key = activeRun.injected ? "injected-" + activeRun.chapterIndex + "-" + activeRun.nodeIndex
-    : activeRun.chapterIndex + "-" + activeRun.nodeIndex;
+  const key = runNodeReadKey(activeRun);
   const text = personalize(node.text);
   $("speaker-name").textContent = node.speaker === "主角・內心" ? "" : node.speaker;
   $("dialog-box").dataset.speaker = node.speaker;
@@ -587,6 +657,7 @@ function showMessage(node, chapterData) {
   bubble.textContent = text;
   $("dialog-text").append(bubble);
   recordNode(key, chapterData, node.from === "你" ? "主角的 LINE" : "星野的 LINE", text, "message");
+  if (node.from === "星野") speakLine({ type: "line", speaker: "星野" }, text, chapterData);
   $("portrait-wrap").hidden = true;
   if (!activeRun.injected) {
     $("toast-message").textContent = text;
@@ -595,7 +666,7 @@ function showMessage(node, chapterData) {
     clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => { $("toast").hidden = true; }, 3600);
   }
-  $("live-region").textContent = "收到星野的訊息：" + text;
+  $("live-region").textContent = (node.from === "你" ? "你送出訊息：" : "收到星野的訊息：") + text;
 }
 
 function showChoice(node, chapterData) {
@@ -849,7 +920,31 @@ function openMemoryMenu() {
 }
 
 function saveSlots() {
-  return readStorage("hoshino-galgame-saves-v1", {});
+  const keys = ["slot-1", "slot-2", "slot-3", "slot-4", "slot-5", "quick"];
+  const slots = readStorage("hoshino-galgame-saves-v1", Object.fromEntries(keys.map((key) => [key, null])));
+  for (const key of keys) if (!isValidSaveSlot(slots[key])) slots[key] = null;
+  return slots;
+}
+
+function isValidSaveSlot(slot) {
+  const run = slot?.run;
+  const version = slot?.storyDataVersion ?? 1;
+  if (!Number.isInteger(version) || version < 1 || version > STORY_DATA_VERSION) return false;
+  const legacy = version < STORY_DATA_VERSION;
+  const chapterData = Number.isInteger(run?.chapterIndex) ? STORY[run.chapterIndex] : null;
+  const validChapter = legacy
+    ? Number.isInteger(run?.chapterIndex) && run.chapterIndex >= 0 &&
+      run.chapterIndex < LEGACY_CHAPTER_ORDER.length
+    : Boolean(chapterData);
+  const validNodeIndex = Number.isInteger(run?.nodeIndex) && run.nodeIndex >= -1 &&
+    (legacy ? run.nodeIndex <= 700 : run.nodeIndex <= chapterData.nodes.length);
+  if (!validChapter || !validNodeIndex || !Array.isArray(run.history) ||
+      !run.history.every((entry) => entry && typeof entry === "object" &&
+        typeof entry.speaker === "string" && typeof entry.text === "string" &&
+        typeof entry.chapter === "string")) return false;
+  if (run.injected && (run.injected.type !== "line" || typeof run.injected.text !== "string" ||
+      typeof run.injected.speaker !== "string")) return false;
+  return typeof slot.label === "string" && typeof slot.date === "string" && typeof slot.savedAt === "string";
 }
 
 function writeSaveSlot(key) {
@@ -1086,10 +1181,8 @@ function fastForward(allowUnread) {
     }
     const node = activeRun.injected || chapterData.nodes[activeRun.nodeIndex];
     if (!node || node.type === "choice") break;
-    const key = activeRun.injected
-      ? "injected-" + activeRun.chapterIndex + "-" + activeRun.nodeIndex
-      : activeRun.chapterIndex + "-" + activeRun.nodeIndex;
-    if (!allowUnread && !progress.readKeys.includes(key)) {
+    const key = runNodeReadKey(activeRun);
+    if (!allowUnread && !hasReadRunNode(key, node)) {
       confirmModal("遇到未讀內容", "跳過功能即將略過尚未讀過的台詞。", "繼續跳過", () => {
         fastForward(true);
       });

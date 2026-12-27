@@ -2,7 +2,7 @@
 
 企劃版本：1.0  
 知識庫版本：1.1  
-製作狀態：Gemini 已生成春、夏、秋、冬四首原創純器樂 BGM，按章節季節播放；BGM 發布權利仍為 `unverified`。其他場景使用 Web Audio 合成備援。Fish Audio 日文 AI 語音共 250 條已接入遊戲：原有主線／生日篇 159 條，新增 10 篇日常 91 條；全部使用「星野」/Fish Audio Drama 3，生成狀態為 `generated_pending_review`。逐句授權仍為 `unverified`，需人工審查發布範圍與音質。SE 與錄製配音未提供。
+製作狀態：Gemini 已生成春、夏、秋、冬四首原創純器樂 BGM，按章節季節播放；BGM 發布權利仍為 `unverified`。其他場景使用 Web Audio 合成備援。Fish Audio 日文 AI 語音共 250 條已接入遊戲：原有主線／生日篇 159 條，新增 10 篇日常 91 條；全部使用「星野」/Fish Audio Drama 3，生成狀態為 `generated_pending_review`。逐句授權仍為 `unverified`，需人工審查發布範圍與音質。獨立環境音效／SE 尚未提供。
 
 ## 音樂方向
 

@@ -33,6 +33,7 @@
 | EXP-0017 | engine_ui | 非同步載圖時避免舊場景與佔位立繪閃現 | active | 2026-12-20 | `src/background-art.js`、`src/portrait.js`、`src/cg-assets.js` |
 | EXP-0018 | art_live2d | 將 Gemini 雨季與海濱步道背景接到相符場景 | active | 2026-12-23 | `src/background-art.js`、`assets/runtime_manifest.json`、`docs/background-art.md` |
 | EXP-0019 | audio_vo | 匯入多個 Fish Audio 音色並保留逐句來源 | active | 2026-12-25 | `scripts/import-fish-voices.mjs`、`assets/fish-audio-production.json` |
+| EXP-0020 | audio_vo | 用 Gemini 生成並接入首支 BGM | active | 2026-12-25 | `src/recorded-audio.js`、`assets/gemini-bgm-production.json`、`docs/audio-assets.md` |
 | EXP-0021 | art_live2d | 初識教室 CG 沿用既有回憶錨點接入正文 | active | 2026-12-25 | `src/cg-assets.js`、`assets/runtime_manifest.json`、`docs/cg-assets.md` |
 
 卡片位於 `experience/engine_ui/`、`experience/story_consistency/`、`experience/research_snapshots/`、`experience/art_live2d/` 及 `experience/audio_vo/`。驗證器檢查索引內卡片檔案、唯一 ID、欄位、日期、狀態和 reusable scope。
@@ -47,7 +48,7 @@
 
 章節重玩安全除了人工回到主線確認，也要把「是否允許寫入」拆成可測的純狀態操作；本輪以 `persistMainRun`、`createSaveSlot`、`restoreSaveSlot` 鎖定主線游標與手動欄位隔離，並由建置契約確保新模組會進 Pages（EXP-0001）。
 
-企劃限定的語氣選項應在資料校驗時拒絕未知欄位，否則未來可能悄悄加入路線、好感度或結局旗標；目前全劇 22 個選項只使用 label/text/speaker/expression，`validate-story` 會阻擋分支欄位（EXP-0001）。
+企劃限定的語氣選項應在資料校驗時拒絕未知欄位，否則未來可能悄悄加入路線、好感度或結局旗標；目前全劇 21 個選擇節點、42 個選項只使用 label/text/speaker/expression，`validate-story` 會阻擋分支欄位（EXP-0001）。
 
 場景連續性需同時核對內文移動、當前 `scene` 與 `memory.background`：三月收尾原本已說沿路回家，卻仍停在公園背景；在回家台詞前切至夕映坂，並將回憶背景設為 road，劇情文字不變（EXP-0002）。
 

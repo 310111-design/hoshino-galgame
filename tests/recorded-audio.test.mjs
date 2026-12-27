@@ -37,7 +37,10 @@ test("background music switches without stale failures replacing the current tra
   assert.equal(fake.tracks.length, 1);
   assert.equal(fake.tracks[0].volume, 0.6);
   player.setMusic("sea.mp3", 0.4);
+  assert.equal(fake.tracks[0].paused, false);
+  await new Promise((resolve) => setTimeout(resolve, 460));
   assert.equal(fake.tracks[0].paused, true);
+  assert.equal(fake.tracks[1].volume, 0.4);
   fake.tracks[0].reject();
   await Promise.resolve();
   assert.deepEqual(failed, []);

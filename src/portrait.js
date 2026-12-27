@@ -21,6 +21,7 @@ const BAREFOOT = '海浪一層一層退回去。星野把鞋提在手上，沿�
 const NS = 'http://www.w3.org/2000/svg';
 const states = new WeakMap();
 const imageCache = new Map();
+const PORTRAIT_LOAD_TIMEOUT_MS = 8000;
 
 // Nothing is stored in saves: the current chapter/cursor always reconstructs it.
 export function portraitForNode(chapter, index, expression) {
@@ -61,8 +62,18 @@ function preload(src, document) {
   if (imageCache.has(src)) return imageCache.get(src);
   const promise = new Promise(resolve => {
     const image = new document.defaultView.Image();
-    image.onload = () => resolve(true);
-    image.onerror = () => resolve(false);
+    let settled = false;
+    const finish = (ready) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      image.onload = null;
+      image.onerror = null;
+      resolve(ready);
+    };
+    const timer = setTimeout(() => finish(false), PORTRAIT_LOAD_TIMEOUT_MS);
+    image.onload = () => finish(true);
+    image.onerror = () => finish(false);
     image.src = src;
   });
   imageCache.set(src, promise);
