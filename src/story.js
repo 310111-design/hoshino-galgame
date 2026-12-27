@@ -713,7 +713,7 @@ export const MEMORIES = STORY.flatMap((chapter) =>
 );
 
 export const GAME_COPY = {
-  title: "小鳥遊星野篇",
+  title: "放學後，與星野同行",
   subtitle: "一起走過四季",
   setting: "汐見市 · 汐見丘高校"
 };
