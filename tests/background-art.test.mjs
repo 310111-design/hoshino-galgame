@@ -97,6 +97,45 @@ test("the browser preload waits for decode before showing a background", async (
   assert.equal(stage.dataset.sceneLoading, undefined);
 });
 
+test("a stalled decode falls back to the loaded background", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const decoding = deferred();
+  let image;
+  class SlowDecodeImage {
+    constructor() { image = this; }
+    set src(value) { this.url = value; }
+    decode() { return decoding.promise; }
+  }
+  const stage = { dataset: {}, ownerDocument: { defaultView: { Image: SlowDecodeImage } } };
+  const pending = renderBackgroundArt(stage, "shiomi-cinema-lobby-overcast");
+  await Promise.resolve();
+  image.onload();
+  assert.equal(stage.dataset.sceneLoading, "true");
+  t.mock.timers.tick(1000);
+  assert.equal(await pending, true);
+  assert.equal(stage.dataset.sceneArt, "shiomi-cinema-lobby-overcast");
+  assert.equal(stage.dataset.sceneLoading, undefined);
+  decoding.resolve();
+  await Promise.resolve();
+  assert.equal(stage.dataset.sceneArt, "shiomi-cinema-lobby-overcast");
+});
+
+test("a decode error still falls back cleanly", async () => {
+  let image;
+  class InvalidImage {
+    constructor() { image = this; }
+    set src(value) { this.url = value; }
+    decode() { return Promise.reject(new Error("decode failed")); }
+  }
+  const stage = { dataset: {}, ownerDocument: { defaultView: { Image: InvalidImage } } };
+  const pending = renderBackgroundArt(stage, "wisteria-crossroads-spring-dusk");
+  await Promise.resolve();
+  image.onload();
+  assert.equal(await pending, false);
+  assert.equal(stage.dataset.sceneArt, "");
+  assert.equal(stage.dataset.sceneLoading, undefined);
+});
+
 test("a browser image constructor failure falls back without leaving a loading cover", async () => {
   class BrokenImage { constructor() { throw new Error("unavailable"); } }
   const stage = { dataset: {}, ownerDocument: { defaultView: { Image: BrokenImage } } };

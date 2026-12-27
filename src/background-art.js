@@ -175,12 +175,13 @@ const BACKGROUNDS = new Set([
 const stageStates = new WeakMap();
 const imageCache = new Map();
 const BACKGROUND_LOAD_TIMEOUT_MS = 8000;
+const BACKGROUND_DECODE_FALLBACK_MS = 1000;
 
-// CSS background images start loading only when their selector matches. Load and
-// decode first so switching the selector cannot expose the old scene while the
-// new image is still downloading. A stalled request or decode must also
-// release the cover. Failed loads are retried after leaving and returning to
-// the scene, rather than on every line of dialogue.
+// CSS background images start loading only when their selector matches. Preload
+// before switching the selector so the old scene is not exposed while the new
+// image is still downloading. A stalled request or decoder must also release
+// the cover. Failed loads are retried after leaving and returning to the scene,
+// rather than on every line of dialogue.
 function preloadBackground(src, document) {
   if (imageCache.has(src)) return imageCache.get(src);
   const promise = new Promise((resolve) => {
@@ -188,19 +189,33 @@ function preloadBackground(src, document) {
     if (!ImageConstructor) { resolve(false); return; }
     const image = new ImageConstructor();
     let settled = false;
+    let decodeTimer = 0;
     const finish = (ready) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
+      clearTimeout(decodeTimer);
       image.onload = null;
       image.onerror = null;
       resolve(ready);
     };
     const timer = setTimeout(() => finish(false), BACKGROUND_LOAD_TIMEOUT_MS);
-    image.onload = async () => {
-      try {
-        if (typeof image.decode === "function") await image.decode();
+    image.onload = () => {
+      if (typeof image.decode !== "function") {
         finish(true);
+        return;
+      }
+      try {
+        const decoding = image.decode();
+        if (!decoding || typeof decoding.then !== "function") {
+          finish(true);
+          return;
+        }
+        // Some browsers can stall decode() even after onload. The resource is
+        // already fetched, so let the CSS background paint after a short grace
+        // period instead of treating a slow decoder as a failed network load.
+        decodeTimer = setTimeout(() => finish(true), BACKGROUND_DECODE_FALLBACK_MS);
+        Promise.resolve(decoding).then(() => finish(true), () => finish(false));
       } catch {
         finish(false);
       }
