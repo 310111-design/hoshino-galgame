@@ -2099,7 +2099,8 @@
       "source_filename": "星野-2026-12-25-23-02-今日は時間ある？特に予定は入れないつもりだったんだけど、今はちょっと楽しみになってきた。.mp3",
       "file": "./assets/audio/vo/birthday-2.mp3",
       "license_status": "unverified",
-      "status": "generated_pending_review",
+      "status": "excluded_from_game",
+      "removal_reason": "訊息節點改為純文字，不再使用訊息語音。",
       "match_method": "normalized exact",
       "match_score": 1
     },
@@ -2115,7 +2116,8 @@
       "source_filename": "星野-2026-12-25-23-02-うん。でもあまり早くから始めないでね。歩きながら眠っちゃうくらい歩かせるのもやめてね。.mp3",
       "file": "./assets/audio/vo/birthday-4.mp3",
       "license_status": "unverified",
-      "status": "generated_pending_review",
+      "status": "excluded_from_game",
+      "removal_reason": "訊息節點改為純文字，不再使用訊息語音。",
       "match_method": "normalized exact",
       "match_score": 1
     },

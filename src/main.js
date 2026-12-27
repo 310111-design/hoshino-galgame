@@ -483,9 +483,7 @@ function renderChapterTitle(chapterData) {
 function preloadLineVoice(chapterData, nodeIndex, injected = null) {
   if (!settings.voiceEnabled || settings.voice <= 0) return;
   const node = injected || chapterData.nodes[nodeIndex];
-  if (!node || !["line", "message"].includes(node.type)) return;
-  const speaker = node.type === "message" ? node.from : node.speaker;
-  if (speaker !== "星野") return;
+  if (!node || node.type !== "line" || node.speaker !== "星野") return;
   const key = voiceKeyFor(chapterData, nodeIndex, injected, personalize);
   recordedAudio.preloadVoice(AUDIO_MANIFEST.voices[key]);
 }
@@ -657,7 +655,6 @@ function showMessage(node, chapterData) {
   bubble.textContent = text;
   $("dialog-text").append(bubble);
   recordNode(key, chapterData, node.from === "你" ? "主角的 LINE" : "星野的 LINE", text, "message");
-  if (node.from === "星野") speakLine({ type: "line", speaker: "星野" }, text, chapterData);
   $("portrait-wrap").hidden = true;
   if (!activeRun.injected) {
     $("toast-message").textContent = text;
