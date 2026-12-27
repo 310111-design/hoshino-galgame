@@ -65,9 +65,31 @@ export async function validateFishAudioProduction() {
     for (const field of ["text", "provider", "model", "voice_preset", "spoken_language", "status", "license_status"]) {
       if (typeof entry[field] !== "string" || !entry[field]) errors.push(`${at}: missing ${field}`);
     }
-    if (!new Set(["planned", "generated_pending_review", "verified"]).has(entry.status)) errors.push(`${at}: invalid status`);
+    if (!new Set(["planned", "generated_pending_review", "verified", "excluded_from_game"]).has(entry.status)) errors.push(`${at}: invalid status`);
     if (!new Set(["unverified", "verified"]).has(entry.license_status)) errors.push(`${at}: invalid license_status`);
     if (entry.status === "verified" && entry.license_status !== "verified") errors.push(`${at}: verified audio requires verified license_status`);
+
+    if (entry.status === "excluded_from_game") {
+      if (!entry.removal_reason) errors.push(`${at}: excluded entry is missing removal_reason`);
+      if (typeof entry.file !== "string" || !entry.file) {
+        errors.push(`${at}: excluded entry is missing its removed file path`);
+        continue;
+      }
+      if (voices[entry.key]) errors.push(`${at}: excluded entry is still in src/audio-manifest.js`);
+      const relative = entry.file.replace(/^\.\//u, "");
+      const filePath = path.resolve(sourceRoot, relative);
+      if (!filePath.startsWith(audioDir + path.sep)) {
+        errors.push(`${at}: audio path must stay inside src/assets/audio/vo`);
+        continue;
+      }
+      try {
+        await readFile(filePath);
+        errors.push(`${at}: excluded audio file must be removed from ${entry.file}`);
+      } catch (error) {
+        if (error.code !== "ENOENT") errors.push(`${at}: ${entry.file}: ${error.message}`);
+      }
+      continue;
+    }
 
     if (entry.status === "planned") {
       if (entry.file) errors.push(`${at}: planned entries must not have an audio file`);
@@ -111,8 +133,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
     const pending = manifest.entries.filter((entry) => entry.status !== "verified").length;
     const production = JSON.parse(await readFile(productionPath, "utf8"));
-    const generated = production.entries.filter((entry) => entry.status !== "planned").length;
-    const pendingRights = production.entries.filter((entry) => entry.license_status !== "verified").length;
+    const generated = production.entries.filter((entry) => ["generated_pending_review", "verified"].includes(entry.status)).length;
+    const pendingRights = production.entries.filter((entry) => entry.status !== "excluded_from_game" && entry.license_status !== "verified").length;
     process.stdout.write(`Voice pilot manifest valid: ${manifest.entries.length} entries; ${pending} pending external recording/licensing review.\n`);
     process.stdout.write(`Fish Audio production valid: ${generated}/${production.entries.length} audio files registered; ${pendingRights} pending rights review.\n`);
   }
