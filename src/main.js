@@ -130,6 +130,8 @@ function showHome() {
   clearTimers();
   $("home-screen").hidden = false;
   $("game-screen").hidden = true;
+  // Leaving the game clears a failed/pending target so chapter replay can retry it.
+  renderBackgroundArt($("stage"), "");
   $("modal-host").replaceChildren();
   updateContinueButton();
 }
