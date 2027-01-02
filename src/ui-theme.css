@@ -345,9 +345,14 @@ button:focus-visible, input:focus-visible, select:focus-visible,
 }
 
 @media (max-width: 900px) and (orientation: landscape) {
-  .home-content { padding: clamp(14px, 2.5vh, 24px); }
-  .home-content::before { margin-bottom: 6px; }
-  .home-intro { margin: 8px 0 12px; }
+  .home-content { padding: clamp(10px, 2vh, 18px); }
+  .home-content::before { margin-bottom: 4px; }
+  .home-content h1 { font-size: clamp(1.4rem, 5vh, 2.2rem); }
+  .home-intro { margin: 6px 0 10px; font-size: .9rem; line-height: 1.45; }
+  .home-actions .button { min-height: 38px; }
+  .home-footnote { margin-top: 8px; }
+  .home-illustration { right: 5%; height: 82vh; width: min(44vw, 310px); }
+  .home-footer { right: 10px; bottom: 6px; padding: 3px 8px; font-size: .68rem; }
 }
 
 @media (max-height: 560px) and (orientation: landscape) {
@@ -355,6 +360,19 @@ button:focus-visible, input:focus-visible, select:focus-visible,
   .reading-area { padding-top: 4px; }
   .dialog-box { min-height: 112px; padding-top: 8px; }
   .home-content::before { display: none; }
+  .modal-panel { padding: 14px 18px; }
+  .modal-header { margin-bottom: 10px; padding-bottom: 8px; }
+  .modal-copy { margin: 6px 0 10px; font-size: .88rem; }
+  .modal-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .modal-list > .button-primary { grid-column: 1 / -1; }
+}
+
+/* Narrow portrait screens: compact settings rows so action buttons stay reachable. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .setting-row { padding: 8px 0; }
+  .modal-panel { padding: 16px 18px; }
+  .modal-header { margin-bottom: 12px; padding-bottom: 9px; }
+  .modal-buttons { margin-top: 12px; }
 }
 
 /* Compact portrait windows must leave room for both a visible stage and

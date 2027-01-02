@@ -34,7 +34,7 @@ const defaults = {
 const defaultSettings = {
   music: 0.22,
   effects: 0.55,
-  voice: 0,
+  voice: 0.85,
   voiceEnabled: false,
   textSize: 1,
   textSpeed: 38,
@@ -224,16 +224,13 @@ function startNewGame() {
 }
 
 function askPlayerName() {
-  if (progress.playerName) {
-    beginNewGame(progress.playerName);
-    return;
-  }
   const body = makeModal("先告訴星野怎麼稱呼你", "姓名只用於少數對話稱呼，不會影響劇情走向。");
   const input = el("input", "text-field");
   input.type = "text";
   input.maxLength = 16;
   input.autocomplete = "nickname";
   input.placeholder = "輸入你的姓名";
+  input.value = progress.playerName || "";
   input.setAttribute("aria-label", "玩家姓名");
   const actions = el("div", "modal-buttons");
   actions.append(makeButton("使用預設稱呼", () => beginNewGame("你"), "button button-quiet"));
@@ -246,13 +243,23 @@ function askPlayerName() {
 }
 
 function beginNewGame(name) {
+  const preservedMemories = Array.isArray(progress.unlockedMemories) ? [...progress.unlockedMemories] : [];
+  const preservedUnlockedChapters = Array.isArray(progress.unlockedChapters) && progress.unlockedChapters.length
+    ? [...progress.unlockedChapters] : ["prologue"];
+  const preservedCompletedChapters = Array.isArray(progress.completedChapters) ? [...progress.completedChapters] : [];
+  const preservedReadKeys = Array.isArray(progress.readKeys) ? [...progress.readKeys] : [];
   progress = structuredClone(defaults);
   progress.storyDataVersion = STORY_DATA_VERSION;
   progress.started = true;
   progress.playerName = name || "你";
+  progress.unlockedMemories = preservedMemories;
+  progress.unlockedChapters = preservedUnlockedChapters;
+  progress.completedChapters = preservedCompletedChapters;
+  progress.readKeys = preservedReadKeys;
   activeRun = { chapterIndex: 0, nodeIndex: -1, injected: null, history: [] };
   progress.mainRun = activeRun;
   replayMode = false;
+  setAutoPlayback(false);
   persistProgress();
   showGame();
   beginAudio();
@@ -1040,6 +1047,7 @@ function openPauseMenu() {
 
 function openSettings() {
   const body = makeModal("遊戲設定", "顯示、播放與音量只保存在這台裝置的瀏覽器中。");
+  const rangeInputs = {};
   const settingsList = [
     ["音樂音量", "music"],
     ["音效音量", "effects"],
@@ -1060,6 +1068,7 @@ function openSettings() {
     input.setAttribute("aria-label", label);
     const value = el("span", "setting-value", formatSettingValue(key, settings[key]));
     input.setAttribute("aria-valuetext", value.textContent);
+    rangeInputs[key] = { input, value };
     input.addEventListener("input", () => {
       settings[key] = Number(input.value);
       value.textContent = formatSettingValue(key, settings[key]);
@@ -1068,6 +1077,10 @@ function openSettings() {
       if (key === "textSpeed" && isTyping) {
         const node = activeRun.injected || STORY[activeRun.chapterIndex].nodes[activeRun.nodeIndex];
         if (node?.text) startTypewriter(personalize(node.text));
+      }
+      if (key === "autoDelay" && settings.autoPlay) {
+        clearAutoTimer();
+        startAutoTimer();
       }
       if (key === "music" && !$("game-screen").hidden) beginAudio();
       if (key === "voice") {
@@ -1092,8 +1105,15 @@ function openSettings() {
   voiceToggle.setAttribute("aria-label", "啟用日文角色語音");
   voiceToggle.addEventListener("change", () => {
     settings.voiceEnabled = voiceToggle.checked;
-    if (settings.voiceEnabled) preloadRunVoices();
-    else {
+    if (settings.voiceEnabled) {
+      if (Number(settings.voice) <= 0 && rangeInputs.voice) {
+        settings.voice = 0.85;
+        rangeInputs.voice.input.value = "0.85";
+        rangeInputs.voice.value.textContent = formatSettingValue("voice", 0.85);
+        rangeInputs.voice.input.setAttribute("aria-valuetext", rangeInputs.voice.value.textContent);
+      }
+      preloadRunVoices();
+    } else {
       stopLineVoice();
       recordedAudio.clearVoicePreloads();
     }

@@ -109,7 +109,7 @@ async function main() {
   const oldAudioModule = await import(`${pathToFileURL(audioManifestPath).href}?v=${Date.now()}`);
   const voices = { ...(oldAudioModule.AUDIO_MANIFEST.voices || {}) };
   const bgm = { ...(oldAudioModule.AUDIO_MANIFEST.bgm || {}) };
-  const productionEntries = [];
+  const productionEntries = (oldProduction.entries || []).filter((entry) => entry.status === "excluded_from_game");
   let replacedFiles = 0;
   await mkdir(audioDir, { recursive: true });
   for (const entry of script.entries) {

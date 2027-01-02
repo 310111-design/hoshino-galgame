@@ -40,7 +40,7 @@ test("real variations have their own files and activate only within their anchor
   const chapter = STORY.find((item) => item.id === "confession");
   const base = { id: "base", label: "原畫", src: "./assets/cg/confession.webp", alt: "告白" };
   const variation = { id: "hands", label: "牽手", src: "./assets/cg/confession-hands.webp", alt: "兩人牽手",
-    fromText: "遠處第一朵煙火在海灣上方綻開。星野伸出手，我握住了她的手。" };
+    fromText: "遠處夜空傳來一聲輕響，第一朵煙火在海灣上方綻開。星野笑著朝我伸出手，我自然地握住了她微涼的指尖。" };
   const assets = { confession: [base, variation] };
   assert.equal(getCGForNode(chapter, byText(chapter, "我也喜歡你。以後回家可以繼續一起走嗎？"), assets).variant.id, "base");
   assert.equal(getCGForNode(chapter, byText(chapter, variation.fromText), assets).variant.id, "hands");

@@ -47,7 +47,7 @@ export const CG_ASSETS = {
     label: "夕映坂的告白",
     src: "./assets/cg/confession-sunset.webp",
     alt: "日落的夕映坂上，穿深藍色浴衣的星野害羞地望向主角",
-    fromText: "話說出口以後，周圍的聲音好像都遠了一點。",
+    fromText: "話說出口以後，連山坡下祭典的喧鬧聲都像退遠了一點。星野停下腳步，低頭看著手裡的蘋果糖，耳根悄悄紅了。",
     throughText: "嗯。那就說好了。"
   }],
   date: [{

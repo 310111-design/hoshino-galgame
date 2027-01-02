@@ -70,9 +70,8 @@
       "duration_seconds": 173.792,
       "status": "generated_pending_review",
       "license_status": "unverified",
-      "runtime_playlist_status": "not_in_seasonal_manifest",
-      "mapped_backgrounds": ["classroom", "road", "park", "sea"],
-      "notes": "The Gemini player exposed this 1024x1024 MP4 media asset. Choosing the MP3-only export did not produce a local MP3 file, so the retrieved MP4 container is used. Confirm Google account-plan terms and public distribution rights before changing license_status.",
+      "runtime_playlist_status": "removed_from_src_assets",
+      "notes": "The Gemini player exposed this 1024x1024 MP4 media asset. It was not used in the seasonal playlist and was removed from src/assets/audio/bgm/ to avoid bundling an unused 13.15 MB file into GitHub Pages. Provenance metadata is preserved here."
       "prompt": "請在這個對話中為《小鳥遊星野篇》生成一段可直接下載的原創視覺小說背景音樂音檔。曲名「海風與星光」：溫暖、清新、帶些慵懶停頓的海濱青春日常主題，柔和鋼琴為主，搭配輕指彈木吉他、稀疏鐘琴與很淡的弦樂；中慢板，旋律簡潔、可記憶但完全原創，舒適循環播放，開頭與結尾可無縫銜接，適合長時間對話場景。純器樂、不要人聲／歌詞／口白／打擊過重／環境音，避免引用或模仿任何現成歌曲、動漫配樂、作曲家或既有作品。請輸出音訊檔（最好 WAV 或 MP3）並提供下載，不要只寫樂譜、MIDI、程式碼或文字描述。"
     }
   ]
