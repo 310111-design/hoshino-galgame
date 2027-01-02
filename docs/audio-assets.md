@@ -19,8 +19,8 @@ Gemini 生成的四首背景音樂已接入遊戲。播放清單依目前章節�
 
 ## Fish Audio 日文角色語音
 
-既有主線及生日篇 159 條，加上新補的 10 篇日常 91 條，目前共 250 條日文語音，均已匯入遊戲清單並使用 Fish Audio「星野」/Drama 3。先前錯用「星野2」/S1 的 20 條已重新生成並替換；生日篇 14 個發聲節點亦已加入。逐句台詞、來源檔、音色和生成狀態見 [`../assets/fish-audio-production.json`](../assets/fish-audio-production.json)。
+原有主線及生日篇 159 條，加上新補的 10 篇日常 91 條，共有 250 個日文語音節點，使用 Fish Audio「星野」/Drama 3。`confession:13` 和 `confession:28` 的繁中台詞已改寫，舊錄音已從遊戲播放清單解除；目前有 248 條語音仍在清單中，這兩句的新版日文台詞等待重錄。先前錯用「星野2」/S1 的 20 條已重新生成並替換；生日篇 14 個發聲節點亦已加入。逐句台詞、來源檔、音色和生成狀態見 [`../assets/fish-audio-production.json`](../assets/fish-audio-production.json)。
 
-新增日常章節的 91 條已逐句生成並發布於遊戲素材目錄。正式站清單包含 250 條，逐句製作狀態均為 `generated_pending_review`，尚未逐句聽檢；所有語音授權狀態維持 `unverified`。Fish Audio 日文語音目前在線上可用。
+新增日常章節的 91 條已逐句生成並發布於遊戲素材目錄。此交接分支的播放清單有 248 條錄音；製作清單另有兩條新版台詞標記為 `planned`，舊 MP3 留在版本庫作為舊稿紀錄但不再播放。其餘已生成的錄音仍標記 `generated_pending_review`，尚未逐句聽檢；所有語音授權狀態維持 `unverified`。本分支未部署 Pages，因此線上版本仍是原先的 250 條語音清單。
 
 語音輸出權利仍標記未核實，逐句音質仍待聽檢。

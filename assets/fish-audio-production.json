@@ -1193,19 +1193,16 @@
     },
     {
       "key": "confession:13",
-      "text": "前も、他のクラスメイトとこうして帰ってたの？",
-      "spoken_text": "前も、他のクラスメイトとこうして帰ってたの？",
+      "text": "そういえばさ……前にもこんなふうに、誰かのペースに合わせてゆっくり帰ったりしてたの？",
       "provider": "Fish Audio",
       "model": "Fish Audio Drama 3",
       "voice_preset": "星野",
       "spoken_language": "ja-JP",
-      "generated_at": "2026-12-24T19:59:16.811Z",
-      "source_filename": "星野-2026-12-25-03-59-前も、他のクラスメイトとこうして帰ってたの？.mp3",
-      "file": "./assets/audio/vo/confession-13.mp3",
       "license_status": "unverified",
-      "status": "generated_pending_review",
-      "match_method": "normalized exact",
-      "match_score": 1
+      "status": "planned",
+      "superseded_file": "./assets/audio/vo/confession-13.mp3",
+      "superseded_spoken_text": "前も、他のクラスメイトとこうして帰ってたの？",
+      "notes": "新しい日本語台詞の再録待ち。既存音檔は旧台詞のためゲーム内マッピングを解除済み。"
     },
     {
       "key": "confession:15",
@@ -1305,19 +1302,16 @@
     },
     {
       "key": "confession:28",
-      "text": "じゃあ今から、もっとたくさん送っちゃうね。",
-      "spoken_text": "じゃあ今から、もっとたくさん送っちゃうね。",
+      "text": "じゃあこれからは、どんなにくだらないことでも送っちゃうからね。",
       "provider": "Fish Audio",
       "model": "Fish Audio Drama 3",
       "voice_preset": "星野",
       "spoken_language": "ja-JP",
-      "generated_at": "2026-12-24T20:03:38.321Z",
-      "source_filename": "星野-2026-12-25-04-03-じゃあ今から、もっとたくさん送っちゃうね。.mp3",
-      "file": "./assets/audio/vo/confession-28.mp3",
       "license_status": "unverified",
-      "status": "generated_pending_review",
-      "match_method": "normalized exact",
-      "match_score": 1
+      "status": "planned",
+      "superseded_file": "./assets/audio/vo/confession-28.mp3",
+      "superseded_spoken_text": "じゃあ今から、もっとたくさん送っちゃうね。",
+      "notes": "新しい日本語台詞の再録待ち。既存音檔は旧台詞のためゲーム内マッピングを解除済み。"
     },
     {
       "key": "first-date:2",
